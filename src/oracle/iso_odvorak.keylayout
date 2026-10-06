@@ -750,7 +750,7 @@
             <key code="34" action="cyrl"/>
             <key code="35" action="laoo"/>
             <key code="36" output="&#x000D;"/>
-            <key code="37" action="kata"/>
+            <key code="37" output=""/>
             <key code="38" action="hebr"/>
             <key code="39" output=""/>
             <key code="40" action="tfng"/>
@@ -1131,7 +1131,6 @@
             <when state="none" output="&#x003E;"/>
             <when state="math" output="≥"/>
             <when state="deva" next="deva" output="ु"/>
-            <when state="math" output="×"/>
         </action>
         <action id="?">
             <when state="none" output="?"/>
@@ -1155,20 +1154,20 @@
             <when state="deva" next="deva" output="ा"/>
             <when state="grek" next="grek" output="Α"/>
             <when state="hrkt" next="hrkt" output="ア"/>
-            <when state="hrkt_b" next="hrkt" output="バ"/>
-            <when state="hrkt_d" next="hrkt" output="ダ"/>
-            <when state="hrkt_g" next="hrkt" output="ガ"/>
-            <when state="hrkt_h" next="hrkt" output="ハ"/>
-            <when state="hrkt_k" next="hrkt" output="カ"/>
-            <when state="hrkt_m" next="hrkt" output="マ"/>
-            <when state="hrkt_n" next="hrkt" output="ナ"/>
-            <when state="hrkt_p" next="hrkt" output="パ"/>
-            <when state="hrkt_r" next="hrkt" output="ラ"/>
-            <when state="hrkt_s" next="hrkt" output="サ"/>
-            <when state="hrkt_t" next="hrkt" output="タ"/>
-            <when state="hrkt_w" next="hrkt" output="ワ"/>
-            <when state="hrkt_y" next="hrkt" output="ヤ"/>
-            <when state="hrkt_z" next="hrkt" output="ザ"/>
+            <when state="hrkt_B" next="hrkt" output="バ"/>
+            <when state="hrkt_D" next="hrkt" output="ダ"/>
+            <when state="hrkt_G" next="hrkt" output="ガ"/>
+            <when state="hrkt_H" next="hrkt" output="ハ"/>
+            <when state="hrkt_K" next="hrkt" output="カ"/>
+            <when state="hrkt_M" next="hrkt" output="マ"/>
+            <when state="hrkt_N" next="hrkt" output="ナ"/>
+            <when state="hrkt_P" next="hrkt" output="パ"/>
+            <when state="hrkt_R" next="hrkt" output="ラ"/>
+            <when state="hrkt_S" next="hrkt" output="サ"/>
+            <when state="hrkt_T" next="hrkt" output="タ"/>
+            <when state="hrkt_W" next="hrkt" output="ワ"/>
+            <when state="hrkt_Y" next="hrkt" output="ヤ"/>
+            <when state="hrkt_Z" next="hrkt" output="ザ"/>
             <when state="latn_e" output="Æ"/>
             <when state="latn_extensions" output="Ɑ"/>
             <when state="latn_rotated_lower" output="Ɐ"/>
@@ -1176,6 +1175,20 @@
             <when state="latn_slash" output="Ⱥ"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ᴀ"/>
             <when state="thaa" next="thaa" output="ާ"/>
+            <when state="hrkt_b" next="hrkt" output="ば"/>
+            <when state="hrkt_d" next="hrkt" output="だ"/>
+            <when state="hrkt_g" next="hrkt" output="が"/>
+            <when state="hrkt_h" next="hrkt" output="は"/>
+            <when state="hrkt_k" next="hrkt" output="か"/>
+            <when state="hrkt_m" next="hrkt" output="ま"/>
+            <when state="hrkt_n" next="hrkt" output="な"/>
+            <when state="hrkt_p" next="hrkt" output="ぱ"/>
+            <when state="hrkt_r" next="hrkt" output="ら"/>
+            <when state="hrkt_s" next="hrkt" output="さ"/>
+            <when state="hrkt_t" next="hrkt" output="た"/>
+            <when state="hrkt_w" next="hrkt" output="わ"/>
+            <when state="hrkt_y" next="hrkt" output="や"/>
+            <when state="hrkt_z" next="hrkt" output="ざ"/>
         </action>
         <action id="B">
             <when state="none" output="B"/>
@@ -1184,7 +1197,7 @@
             <when state="cyrl" next="cyrl" output="Б"/>
             <when state="deva" next="deva" output="भ"/>
             <when state="grek" next="grek" output="Β"/>
-            <when state="hrkt" next="kata_b"/>
+            <when state="hrkt" next="hrkt_B"/>
             <when state="khmr" next="khmr" output="ភ"/>
             <when state="latn_bar" output="Ƀ"/>
             <when state="latn_rotated_lower" output="Q"/>
@@ -1230,7 +1243,7 @@
             <when state="cyrl_stroke" next="cyrl" output="Ђ"/>
             <when state="deva" next="deva" output="ध"/>
             <when state="grek" next="grek" output="Δ"/>
-            <when state="hrkt" next="kata_d"/>
+            <when state="hrkt" next="hrkt_D"/>
             <when state="khmr" next="khmr" output="ធ"/>
             <when state="latn_bar" output="Đ"/>
             <when state="latn_rotated_lower" output="P"/>
@@ -1254,18 +1267,18 @@
             <when state="cyrl_i" next="cyrl" output="Є"/>
             <when state="grek" next="grek" output="Ε"/>
             <when state="hrkt" next="hrkt" output="エ"/>
-            <when state="kata_b" next="hrkt" output="ベ"/>
-            <when state="kata_d" next="hrkt" output="デ"/>
-            <when state="kata_g" next="hrkt" output="ゲ"/>
-            <when state="kata_h" next="hrkt" output="ヘ"/>
-            <when state="kata_k" next="hrkt" output="ケ"/>
-            <when state="kata_m" next="hrkt" output="メ"/>
-            <when state="kata_n" next="hrkt" output="ネ"/>
-            <when state="kata_p" next="hrkt" output="ペ"/>
-            <when state="kata_r" next="hrkt" output="レ"/>
-            <when state="kata_s" next="hrkt" output="セ"/>
-            <when state="kata_t" next="hrkt" output="テ"/>
-            <when state="kata_z" next="hrkt" output="ゼ"/>
+            <when state="hrkt_B" next="hrkt" output="ベ"/>
+            <when state="hrkt_D" next="hrkt" output="デ"/>
+            <when state="hrkt_G" next="hrkt" output="ゲ"/>
+            <when state="hrkt_H" next="hrkt" output="ヘ"/>
+            <when state="hrkt_K" next="hrkt" output="ケ"/>
+            <when state="hrkt_M" next="hrkt" output="メ"/>
+            <when state="hrkt_N" next="hrkt" output="ネ"/>
+            <when state="hrkt_P" next="hrkt" output="ペ"/>
+            <when state="hrkt_R" next="hrkt" output="レ"/>
+            <when state="hrkt_S" next="hrkt" output="セ"/>
+            <when state="hrkt_T" next="hrkt" output="テ"/>
+            <when state="hrkt_Z" next="hrkt" output="ゼ"/>
             <when state="latn_extensions" output="Ɛ"/>
             <when state="latn_rotated_lower" output="Ə"/>
             <when state="latn_rotated_upper" output="Ǝ"/>
@@ -1274,6 +1287,18 @@
             <when state="mong" next="mong" output="ᠧ"/>
             <when state="tfng" next="tfng" output="ⵄ"/>
             <when state="thaa" next="thaa" output="ޭ"/>
+            <when state="hrkt_b" next="hrkt" output="べ"/>
+            <when state="hrkt_d" next="hrkt" output="で"/>
+            <when state="hrkt_g" next="hrkt" output="げ"/>
+            <when state="hrkt_h" next="hrkt" output="へ"/>
+            <when state="hrkt_k" next="hrkt" output="け"/>
+            <when state="hrkt_m" next="hrkt" output="め"/>
+            <when state="hrkt_n" next="hrkt" output="ね"/>
+            <when state="hrkt_p" next="hrkt" output="ぺ"/>
+            <when state="hrkt_r" next="hrkt" output="れ"/>
+            <when state="hrkt_s" next="hrkt" output="せ"/>
+            <when state="hrkt_t" next="hrkt" output="て"/>
+            <when state="hrkt_z" next="hrkt" output="ぜ"/>
         </action>
         <action id="F">
             <when state="none" output="F"/>
@@ -1298,7 +1323,7 @@
             <when state="cyrl_stroke" next="cyrl" output="Ғ"/>
             <when state="deva" next="deva" output="घ"/>
             <when state="grek" next="grek" output="Γ"/>
-            <when state="hrkt" next="kata_g"/>
+            <when state="hrkt" next="hrkt_G"/>
             <when state="khmr" next="khmr" output="ឃ"/>
             <when state="laoo" next="laoo" output="ຄ"/>
             <when state="latn_bar" output="Ǥ"/>
@@ -1318,7 +1343,7 @@
             <when state="cyrl" next="cyrl" output="Х"/>
             <when state="cyrl_descender" next="cyrl" output="Ҳ"/>
             <when state="grek" next="grek" output="Η"/>
-            <when state="hrkt" next="kata_h"/>
+            <when state="hrkt" next="hrkt_H"/>
             <when state="latn_bar" output="Ħ"/>
             <when state="latn_extensions" output="Ƕ"/>
             <when state="latn_rotated_lower" output="Ɥ"/>
@@ -1333,25 +1358,38 @@
             <when state="cyrl" next="cyrl" output="И"/>
             <when state="cyrl_1" next="cyrl" output="І"/>
             <when state="cyrl_2" next="cyrl" output="Ј"/>
+            <when state="cyrl_i" next="cyrl" output="Ї"/>
             <when state="grek" next="grek" output="Ι"/>
             <when state="hrkt" next="hrkt" output="イ"/>
-            <when state="kata_b" next="hrkt" output="ビ"/>
-            <when state="kata_d" next="hrkt" output="ヂ"/>
-            <when state="kata_g" next="hrkt" output="ギ"/>
-            <when state="kata_h" next="hrkt" output="ヒ"/>
-            <when state="kata_k" next="hrkt" output="キ"/>
-            <when state="kata_m" next="hrkt" output="ミ"/>
-            <when state="kata_n" next="hrkt" output="ニ"/>
-            <when state="kata_p" next="hrkt" output="ピ"/>
-            <when state="kata_r" next="hrkt" output="リ"/>
-            <when state="kata_s" next="hrkt" output="シ"/>
-            <when state="kata_t" next="hrkt" output="チ"/>
-            <when state="kata_z" next="hrkt" output="ジ"/>
+            <when state="hrkt_B" next="hrkt" output="ビ"/>
+            <when state="hrkt_D" next="hrkt" output="ヂ"/>
+            <when state="hrkt_G" next="hrkt" output="ギ"/>
+            <when state="hrkt_H" next="hrkt" output="ヒ"/>
+            <when state="hrkt_K" next="hrkt" output="キ"/>
+            <when state="hrkt_M" next="hrkt" output="ミ"/>
+            <when state="hrkt_N" next="hrkt" output="ニ"/>
+            <when state="hrkt_P" next="hrkt" output="ピ"/>
+            <when state="hrkt_R" next="hrkt" output="リ"/>
+            <when state="hrkt_S" next="hrkt" output="シ"/>
+            <when state="hrkt_T" next="hrkt" output="チ"/>
+            <when state="hrkt_Z" next="hrkt" output="ジ"/>
             <when state="latn_bar" output="Ɨ"/>
             <when state="latn_extensions" output="Ɪ"/>
             <when state="latn_rotated_upper" output="I"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ɪ"/>
             <when state="thaa" next="thaa" output="ީ"/>
+            <when state="hrkt_b" next="hrkt" output="び"/>
+            <when state="hrkt_d" next="hrkt" output="ぢ"/>
+            <when state="hrkt_g" next="hrkt" output="ぎ"/>
+            <when state="hrkt_h" next="hrkt" output="ひ"/>
+            <when state="hrkt_k" next="hrkt" output="き"/>
+            <when state="hrkt_m" next="hrkt" output="み"/>
+            <when state="hrkt_n" next="hrkt" output="に"/>
+            <when state="hrkt_p" next="hrkt" output="ぴ"/>
+            <when state="hrkt_r" next="hrkt" output="り"/>
+            <when state="hrkt_s" next="hrkt" output="し"/>
+            <when state="hrkt_t" next="hrkt" output="ち"/>
+            <when state="hrkt_z" next="hrkt" output="じ"/>
         </action>
         <action id="J">
             <when state="none" output="J"/>
@@ -1393,7 +1431,7 @@
             <when state="geor" output="ქ"/>
             <when state="grek" next="grek" output="Κ"/>
             <when state="hebr" next="hebr" output="ך"/>
-            <when state="hrkt" next="kata_k"/>
+            <when state="hrkt" next="hrkt_K"/>
             <when state="hebr_dagesh" output="ךּ"/>
             <when state="khmr" next="khmr" output="ខ"/>
             <when state="latn_bar" output="Ꝁ"/>
@@ -1428,7 +1466,7 @@
             <when state="cyrl" next="cyrl" output="М"/>
             <when state="grek" next="grek" output="Μ"/>
             <when state="hebr" next="hebr" output="ם‎"/>
-            <when state="hrkt" next="kata_m"/>
+            <when state="hrkt" next="hrkt_M"/>
             <when state="latn_hook_palatal" output="Ɱ"/>
             <when state="latn_rotated_lower" output="Ɯ"/>
             <when state="latn_rotated_upper" output="ꟽ"/>
@@ -1446,7 +1484,7 @@
             <when state="deva" next="deva" output="ङ"/>
             <when state="grek" next="grek" output="Ν"/>
             <when state="hebr" next="hebr" output="ן"/>
-            <when state="hrkt" next="kata_n"/>
+            <when state="hrkt" next="hrkt_N"/>
             <when state="khmr" next="khmr" output="ង"/>
             <when state="latn_hook_palatal" output="Ŋ"/>
             <when state="latn_slash" output="Ꞥ"/>
@@ -1463,25 +1501,26 @@
             <when state="armn" output="Օ"/>
             <when state="cyrl" next="cyrl" output="О"/>
             <when state="cyrl_1" next="cyrl" output="Ҩ"/>
+            <when state="cyrl_i" next="cyrl" output="Ё"/>
             <when state="cyrl_stroke" next="cyrl" output="Ө"/>
             <when state="deva" next="deva" output="ू"/>
             <when state="grek" next="grek" output="Ο"/>
             <when state="hrkt" next="hrkt" output="オ"/>
-            <when state="kata_b" next="hrkt" output="ボ"/>
-            <when state="kata_d" next="hrkt" output="ド"/>
-            <when state="kata_g" next="hrkt" output="ゴ"/>
-            <when state="kata_h" next="hrkt" output="ホ"/>
-            <when state="kata_k" next="hrkt" output="コ"/>
-            <when state="kata_m" next="hrkt" output="モ"/>
-            <when state="kata_n" next="hrkt" output="ノ"/>
-            <when state="kata_p" next="hrkt" output="ポ"/>
-            <when state="kata_r" next="hrkt" output="ロ"/>
-            <when state="kata_s" next="hrkt" output="ソ"/>
-            <when state="kata_t" next="hrkt" output="ト"/>
-            <when state="kata_w" next="hrkt" output="ヲ"/>
-            <when state="kata_y" next="hrkt" output="ヨ"/>
-            <when state="kata_z" next="hrkt" output="ゾ"/>
-            <when state="kata_l" next="hrkt" output="ォ"/>
+            <when state="hrkt_B" next="hrkt" output="ボ"/>
+            <when state="hrkt_D" next="hrkt" output="ド"/>
+            <when state="hrkt_G" next="hrkt" output="ゴ"/>
+            <when state="hrkt_H" next="hrkt" output="ホ"/>
+            <when state="hrkt_K" next="hrkt" output="コ"/>
+            <when state="hrkt_M" next="hrkt" output="モ"/>
+            <when state="hrkt_N" next="hrkt" output="ノ"/>
+            <when state="hrkt_P" next="hrkt" output="ポ"/>
+            <when state="hrkt_R" next="hrkt" output="ロ"/>
+            <when state="hrkt_S" next="hrkt" output="ソ"/>
+            <when state="hrkt_T" next="hrkt" output="ト"/>
+            <when state="hrkt_W" next="hrkt" output="ヲ"/>
+            <when state="hrkt_Y" next="hrkt" output="ヨ"/>
+            <when state="hrkt_Z" next="hrkt" output="ゾ"/>
+            <when state="hrkt_L" next="hrkt" output="ォ"/>
             <when state="latn_bar" output="Ɵ"/>
             <when state="latn_e" output="Œ"/>
             <when state="latn_extensions" output="Ɔ"/>
@@ -1491,6 +1530,20 @@
             <when state="latn_small_caps" next="latn_small_caps" output="ᴏ"/>
             <when state="mong" next="mong" output="ᠥ"/>
             <when state="thaa" next="thaa" output="ޯ"/>
+            <when state="hrkt_b" next="hrkt" output="ぼ"/>
+            <when state="hrkt_d" next="hrkt" output="ど"/>
+            <when state="hrkt_g" next="hrkt" output="ご"/>
+            <when state="hrkt_h" next="hrkt" output="ほ"/>
+            <when state="hrkt_k" next="hrkt" output="こ"/>
+            <when state="hrkt_m" next="hrkt" output="も"/>
+            <when state="hrkt_n" next="hrkt" output="の"/>
+            <when state="hrkt_p" next="hrkt" output="ぽ"/>
+            <when state="hrkt_r" next="hrkt" output="ろ"/>
+            <when state="hrkt_s" next="hrkt" output="そ"/>
+            <when state="hrkt_t" next="hrkt" output="と"/>
+            <when state="hrkt_w" next="hrkt" output="を"/>
+            <when state="hrkt_y" next="hrkt" output="よ"/>
+            <when state="hrkt_z" next="hrkt" output="ぞ"/>
         </action>
         <action id="P">
             <when state="none" output="P"/>
@@ -1505,7 +1558,7 @@
             <when state="grek" next="grek" output="Π"/>
             <when state="hebr" next="hebr" output="ף"/>
             <when state="hebr_dagesh" output="פּ"/>
-            <when state="hrkt" next="kata_p"/>
+            <when state="hrkt" next="hrkt_P"/>
             <when state="khmr" next="khmr" output="ផ"/>
             <when state="latn_bar" output="Ᵽ"/>
             <when state="latn_rotated_lower" output="d"/>
@@ -1537,7 +1590,7 @@
             <when state="geor" output="ღ"/>
             <when state="grek" next="grek" output="Ρ"/>
             <when state="khmr" next="khmr" output="ផ"/>
-            <when state="hrkt" next="kata_r"/>
+            <when state="hrkt" next="hrkt_R"/>
             <when state="latn_bar" output="Ᵽ"/>
             <when state="latn_rotated_lower" output="d"/>
             <when state="latn_rotated_upper" output="d"/>
@@ -1556,7 +1609,7 @@
             <when state="cyrl_1" next="cyrl" output="Ҫ"/>
             <when state="geor" output="შ"/>
             <when state="grek" next="grek" output="Σ"/>
-            <when state="hrkt" next="kata_s"/>
+            <when state="hrkt" next="hrkt_S"/>
             <when state="laoo" next="laoo" output="ຊ"/>
             <when state="latn_extensions" output="ẞ"/>
             <when state="latn_rotated_lower" output="S"/>
@@ -1578,7 +1631,7 @@
             <when state="geor" output="თ"/>
             <when state="grek" next="grek" output="Τ"/>
             <when state="khmr" next="khmr" output="ថ"/>
-            <when state="hrkt" next="kata_t"/>
+            <when state="hrkt" next="hrkt_T"/>
             <when state="latn_bar" output="Ŧ"/>
             <when state="latn_extensions" output="Þ"/>
             <when state="latn_rotated_lower" output="Ʇ"/>
@@ -1599,25 +1652,38 @@
             <when state="cyrl_i" next="cyrl" output="Ю"/>
             <when state="grek" next="grek" output="Υ"/>
             <when state="hrkt" next="hrkt" output="ウ"/>
-            <when state="kata_b" next="hrkt" output="ブ"/>
-            <when state="kata_d" next="hrkt" output="ヅ"/>
-            <when state="kata_g" next="hrkt" output="グ"/>
-            <when state="kata_h" next="hrkt" output="フ"/>
-            <when state="kata_k" next="hrkt" output="ク"/>
-            <when state="kata_m" next="hrkt" output="ム"/>
-            <when state="kata_n" next="hrkt" output="ヌ"/>
-            <when state="kata_p" next="hrkt" output="プ"/>
-            <when state="kata_r" next="hrkt" output="ル"/>
-            <when state="kata_s" next="hrkt" output="ス"/>
-            <when state="kata_t" next="hrkt" output="ツ"/>
-            <when state="kata_y" next="hrkt" output="ユ"/>
-            <when state="kata_z" next="hrkt" output="ズ"/>
+            <when state="hrkt_B" next="hrkt" output="ブ"/>
+            <when state="hrkt_D" next="hrkt" output="ヅ"/>
+            <when state="hrkt_G" next="hrkt" output="グ"/>
+            <when state="hrkt_H" next="hrkt" output="フ"/>
+            <when state="hrkt_K" next="hrkt" output="ク"/>
+            <when state="hrkt_M" next="hrkt" output="ム"/>
+            <when state="hrkt_N" next="hrkt" output="ヌ"/>
+            <when state="hrkt_P" next="hrkt" output="プ"/>
+            <when state="hrkt_R" next="hrkt" output="ル"/>
+            <when state="hrkt_S" next="hrkt" output="ス"/>
+            <when state="hrkt_T" next="hrkt" output="ツ"/>
+            <when state="hrkt_Y" next="hrkt" output="ユ"/>
+            <when state="hrkt_Z" next="hrkt" output="ズ"/>
             <when state="latn_bar" output="Ʉ"/>
             <when state="latn_extensions" output="Ʊ"/>
             <when state="latn_rotated_lower" output="N"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ᴜ"/>
             <when state="mong" next="mong" output="ᠦ"/>
             <when state="thaa" next="thaa" output="ޫ"/>
+            <when state="hrkt_b" next="hrkt" output="ぶ"/>
+            <when state="hrkt_d" next="hrkt" output="づ"/>
+            <when state="hrkt_g" next="hrkt" output="ぐ"/>
+            <when state="hrkt_h" next="hrkt" output="ふ"/>
+            <when state="hrkt_k" next="hrkt" output="く"/>
+            <when state="hrkt_m" next="hrkt" output="む"/>
+            <when state="hrkt_n" next="hrkt" output="ぬ"/>
+            <when state="hrkt_p" next="hrkt" output="ぷ"/>
+            <when state="hrkt_r" next="hrkt" output="る"/>
+            <when state="hrkt_s" next="hrkt" output="す"/>
+            <when state="hrkt_t" next="hrkt" output="つ"/>
+            <when state="hrkt_y" next="hrkt" output="ゆ"/>
+            <when state="hrkt_z" next="hrkt" output="ず"/>
         </action>
         <action id="V">
             <when state="none" output="V"/>
@@ -1646,6 +1712,7 @@
             <when state="sinh" next="sinh" output="ඨ"/>
             <when state="tfng" next="tfng" output="ⵯ"/>
             <when state="thai" next="thai" output="ฐ"/>
+            <when state="hrkt" next="hrkt_W"/>
         </action>
         <action id="X">
             <when state="none" output="X"/>
@@ -1678,6 +1745,7 @@
             <when state="latn_rotated_upper" output="⅄"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ʏ"/>
             <when state="tfng" next="tfng" output="ⵖ"/>
+            <when state="hrkt" next="hrkt_Y"/>
         </action>
         <action id="Z">
             <when state="none" output="Z"/>
@@ -1703,6 +1771,7 @@
             <when state="taml" next="taml" output="ட"/>
             <when state="tfng" next="tfng" output="ⵥ"/>
             <when state="thai" next="thai" output="ฒ"/>
+            <when state="hrkt" next="hrkt_Z"/>
         </action>
         <action id="\">
             <when state="none" output="\"/>
@@ -1812,6 +1881,20 @@
             <when state="tfng" next="tfng" output="ⴰ"/>
             <when state="thaa" next="thaa" output="ަ"/>
             <when state="thai" next="thai" output="อ"/>
+            <when state="hrkt_B" next="hrkt" output="バ"/>
+            <when state="hrkt_D" next="hrkt" output="ダ"/>
+            <when state="hrkt_G" next="hrkt" output="ガ"/>
+            <when state="hrkt_H" next="hrkt" output="ハ"/>
+            <when state="hrkt_K" next="hrkt" output="カ"/>
+            <when state="hrkt_M" next="hrkt" output="マ"/>
+            <when state="hrkt_N" next="hrkt" output="ナ"/>
+            <when state="hrkt_P" next="hrkt" output="パ"/>
+            <when state="hrkt_R" next="hrkt" output="ラ"/>
+            <when state="hrkt_S" next="hrkt" output="サ"/>
+            <when state="hrkt_T" next="hrkt" output="タ"/>
+            <when state="hrkt_W" next="hrkt" output="ワ"/>
+            <when state="hrkt_Y" next="hrkt" output="ヤ"/>
+            <when state="hrkt_Z" next="hrkt" output="ザ"/>
         </action>
         <action id="alt+X">
             <when state="none" output="͓"/>
@@ -1988,6 +2071,7 @@
         </action>
         <action id="ctrl+i">
             <when state="none" next="cans"/>
+            <when state="cyrl" next="cyrl_i"/>
         </action>
         <action id="ctrl+j">
             <when state="none" next="hrkt"/>
@@ -2110,6 +2194,18 @@
             <when state="taml" next="taml" output="ஏ"/>
             <when state="tfng" next="tfng" output="ⴻ"/>
             <when state="thaa" next="thaa" output="ެ"/>
+            <when state="hrkt_B" next="hrkt" output="ベ"/>
+            <when state="hrkt_D" next="hrkt" output="デ"/>
+            <when state="hrkt_G" next="hrkt" output="ゲ"/>
+            <when state="hrkt_H" next="hrkt" output="ヘ"/>
+            <when state="hrkt_K" next="hrkt" output="ケ"/>
+            <when state="hrkt_M" next="hrkt" output="メ"/>
+            <when state="hrkt_N" next="hrkt" output="ネ"/>
+            <when state="hrkt_P" next="hrkt" output="ペ"/>
+            <when state="hrkt_R" next="hrkt" output="レ"/>
+            <when state="hrkt_S" next="hrkt" output="セ"/>
+            <when state="hrkt_T" next="hrkt" output="テ"/>
+            <when state="hrkt_Z" next="hrkt" output="ゼ"/>
         </action>
         <action id="f">
             <when state="none" output="f"/>
@@ -2229,6 +2325,7 @@
             <when state="cyrl" next="cyrl" output="и"/>
             <when state="cyrl_1" next="cyrl" output="і"/>
             <when state="cyrl_2" next="cyrl" output="ј"/>
+            <when state="cyrl_i" next="cyrl" output="ї"/>
             <when state="deva" next="deva" output="इ"/>
             <when state="geez" output="ኢ"/>
             <when state="geez_b" output="ቢ"/>
@@ -2284,6 +2381,18 @@
             <when state="tfng" next="tfng" output="ⵉ"/>
             <when state="thaa" next="thaa" output="ި"/>
             <when state="thai" next="thai" output="อิ"/>
+            <when state="hrkt_B" next="hrkt" output="ビ"/>
+            <when state="hrkt_D" next="hrkt" output="ヂ"/>
+            <when state="hrkt_G" next="hrkt" output="ギ"/>
+            <when state="hrkt_H" next="hrkt" output="ヒ"/>
+            <when state="hrkt_K" next="hrkt" output="キ"/>
+            <when state="hrkt_M" next="hrkt" output="ミ"/>
+            <when state="hrkt_N" next="hrkt" output="ニ"/>
+            <when state="hrkt_P" next="hrkt" output="ピ"/>
+            <when state="hrkt_R" next="hrkt" output="リ"/>
+            <when state="hrkt_S" next="hrkt" output="シ"/>
+            <when state="hrkt_T" next="hrkt" output="チ"/>
+            <when state="hrkt_Z" next="hrkt" output="ジ"/>
         </action>
         <action id="j">
             <when state="none" output="j"/>
@@ -2466,6 +2575,7 @@
             <when state="armn" output="օ"/>
             <when state="cyrl" next="cyrl" output="о"/>
             <when state="cyrl_1" next="cyrl" output="ҩ"/>
+            <when state="cyrl_i" next="cyrl" output="ё"/>
             <when state="cyrl_stroke" next="cyrl" output="ө"/>
             <when state="deva" next="deva" output="ु"/>
             <when state="geez" output="ኡ"/>
@@ -2520,6 +2630,21 @@
             <when state="mong" next="mong" output="ᠣ"/>
             <when state="tfng" next="tfng" output="ⵧ"/>
             <when state="thaa" next="thaa" output="ޮ"/>
+            <when state="hrkt_B" next="hrkt" output="ボ"/>
+            <when state="hrkt_D" next="hrkt" output="ド"/>
+            <when state="hrkt_G" next="hrkt" output="ゴ"/>
+            <when state="hrkt_H" next="hrkt" output="ホ"/>
+            <when state="hrkt_K" next="hrkt" output="コ"/>
+            <when state="hrkt_M" next="hrkt" output="モ"/>
+            <when state="hrkt_N" next="hrkt" output="ノ"/>
+            <when state="hrkt_P" next="hrkt" output="ポ"/>
+            <when state="hrkt_R" next="hrkt" output="ロ"/>
+            <when state="hrkt_S" next="hrkt" output="ソ"/>
+            <when state="hrkt_T" next="hrkt" output="ト"/>
+            <when state="hrkt_W" next="hrkt" output="ヲ"/>
+            <when state="hrkt_Y" next="hrkt" output="ヨ"/>
+            <when state="hrkt_Z" next="hrkt" output="ゾ"/>
+            <when state="hrkt_L" next="hrkt" output="ォ"/>
         </action>
         <action id="p">
             <when state="none" output="p"/>
@@ -2536,7 +2661,6 @@
             <when state="grek" next="grek" output="π"/>
             <when state="hebr" next="hebr" output="פ"/>
             <when state="hrkt" next="hrkt_p"/>
-            <when state="kata" next="kata_p"/>
             <when state="khmr" next="khmr" output="ផ"/>
             <when state="laoo" next="laoo" output="ປ"/>
             <when state="latn_bar" output="ᵽ"/>
@@ -2587,7 +2711,6 @@
             <when state="grek" next="grek" output="ρ"/>
             <when state="hebr" next="hebr" output="ר"/>
             <when state="hrkt" next="hrkt_r"/>
-            <when state="kata" next="kata_r"/>
             <when state="khmr" next="khmr" output="រ"/>
             <when state="laoo" next="laoo" output="ຣ"/>
             <when state="latn_bar" output="ɍ"/>
@@ -2622,7 +2745,6 @@
             <when state="grek" next="grek" output="σ"/>
             <when state="hebr" next="hebr" output="ש"/>
             <when state="hrkt" next="hrkt_s"/>
-            <when state="kata" next="kata_s"/>
             <when state="khmr" next="khmr" output="ស"/>
             <when state="laoo" next="laoo" output="ສ"/>
             <when state="latn_extensions" output="ß"/>
@@ -2773,6 +2895,19 @@
             <when state="taml" next="taml" output="உ"/>
             <when state="tfng" next="tfng" output="ⵓ"/>
             <when state="thaa" next="thaa" output="ު"/>
+            <when state="hrkt_B" next="hrkt" output="ブ"/>
+            <when state="hrkt_D" next="hrkt" output="ヅ"/>
+            <when state="hrkt_G" next="hrkt" output="グ"/>
+            <when state="hrkt_H" next="hrkt" output="フ"/>
+            <when state="hrkt_K" next="hrkt" output="ク"/>
+            <when state="hrkt_M" next="hrkt" output="ム"/>
+            <when state="hrkt_N" next="hrkt" output="ヌ"/>
+            <when state="hrkt_P" next="hrkt" output="プ"/>
+            <when state="hrkt_R" next="hrkt" output="ル"/>
+            <when state="hrkt_S" next="hrkt" output="ス"/>
+            <when state="hrkt_T" next="hrkt" output="ツ"/>
+            <when state="hrkt_Y" next="hrkt" output="ユ"/>
+            <when state="hrkt_Z" next="hrkt" output="ズ"/>
         </action>
         <action id="v">
             <when state="none" output="v"/>
@@ -2834,7 +2969,6 @@
             <when state="geor" output="წ"/>
             <when state="grek" next="grek" output="ω"/>
             <when state="hrkt" next="hrkt_w"/>
-            <when state="kata" next="kata_w"/>
             <when state="khmr" next="khmr" output="ដ"/>
             <when state="latn_extensions" output="ɯ"/>
             <when state="latn_rotated_lower" output="ʍ"/>
@@ -2882,7 +3016,6 @@
             <when state="geor" output="ყ"/>
             <when state="grek" next="grek" output="ψ"/>
             <when state="hrkt" next="hrkt_y"/>
-            <when state="kata" next="kata_y"/>
             <when state="khmr" next="khmr" output="យ"/>
             <when state="laoo" next="laoo" output="ຢ"/>
             <when state="latn_bar" output="ɏ"/>
@@ -3020,20 +3153,20 @@
         <when state="hrkt_w" output="を"/>
         <when state="hrkt_y" output="ゆ"/>
         <when state="hrkt_z" output="ず"/>
-        <when state="kata_b" output="ブ"/>
-        <when state="kata_d" output="ド"/>
-        <when state="kata_g" output="グ"/>
-        <when state="kata_h" output="フ"/>
-        <when state="kata_k" output="ク"/>
-        <when state="kata_m" output="ム"/>
-        <when state="kata_n" output="ノ"/>
-        <when state="kata_p" output="プ"/>
-        <when state="kata_r" output="ル"/>
-        <when state="kata_s" output="ス"/>
-        <when state="kata_t" output="ト"/>
-        <when state="kata_w" output="ワ"/>
-        <when state="kata_y" output="ユ"/>
-        <when state="kata_z" output="ズ"/>
+        <when state="hrkt_B" output="ブ"/>
+        <when state="hrkt_D" output="ド"/>
+        <when state="hrkt_G" output="グ"/>
+        <when state="hrkt_H" output="フ"/>
+        <when state="hrkt_K" output="ク"/>
+        <when state="hrkt_M" output="ム"/>
+        <when state="hrkt_N" output="ノ"/>
+        <when state="hrkt_P" output="プ"/>
+        <when state="hrkt_R" output="ル"/>
+        <when state="hrkt_S" output="ス"/>
+        <when state="hrkt_T" output="ト"/>
+        <when state="hrkt_W" output="ワ"/>
+        <when state="hrkt_Y" output="ユ"/>
+        <when state="hrkt_Z" output="ズ"/>
         <when state="khmr" output="អ"/>
         <when state="laoo" output="ອ"/>
         <when state="latn_bar" output="-"/>
