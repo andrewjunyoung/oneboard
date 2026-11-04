@@ -15,6 +15,10 @@ const NavBar: React.FC = () => {
         <div className="nav-links">
           <Link to="/cjkv" className="nav-link">Asian Languages</Link>
         </div>
+        <div className="nav-links">
+          {/* Static pages (src/web/public/oracle/), built by npm run pages: outside the router */}
+          <a href="/oracle/cheatsheet.html" className="nav-link">Cheatsheet</a>
+        </div>
       </div>
     </nav>
   );
