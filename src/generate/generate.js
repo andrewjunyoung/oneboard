@@ -281,7 +281,10 @@ function main() {
 
     const xmlOutput = generateKeyboardLayoutXML(keyboardConfig);
 
-    const outputFilename = `output/${keyboardConfig.name.replace(/\s+/g, "_")}.keylayout`;
+    // Generated keylayouts go in outputs/keylayouts/, at the project root.
+    const outputDir = new URL("../../outputs/keylayouts/", import.meta.url);
+    fs.mkdirSync(outputDir, { recursive: true });
+    const outputFilename = new URL(`${keyboardConfig.name.replace(/\s+/g, "_")}.keylayout`, outputDir).pathname;
     fs.writeFileSync(outputFilename, xmlOutput);
 
     console.log(
