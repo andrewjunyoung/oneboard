@@ -1,0 +1,26 @@
+[
+  {
+    "id": "memoize",
+    "prompt": "Create src/cjk/src/memo.ts exporting a generic memoize function that works with functions of any arity and argument types, caching results by argument list. Also export a version with an LRU size limit."
+  },
+  {
+    "id": "config-loader",
+    "prompt": "Create src/cjk/src/config.ts exporting loadConfig(path) that reads a JSON file shaped like {\"dictPath\": string, \"maxKeyLen\": number, \"swaps\"?: {[from: string]: string}} and validates it at runtime, throwing a helpful error when the file is invalid."
+  },
+  {
+    "id": "event-emitter",
+    "prompt": "Create src/cjk/src/events.ts with a small event emitter where each event name maps to its own payload type, supporting on, off, once and emit."
+  },
+  {
+    "id": "deep-merge",
+    "prompt": "Create src/cjk/src/merge.ts exporting deepMerge(target, source) that recursively merges plain objects and concatenates arrays, returning a new object without mutating its inputs."
+  },
+  {
+    "id": "csv-to-json",
+    "prompt": "Write scripts/cjk/csv_to_json.ts that reads a CSV file (use the helpers in src/cjk/src/csv.ts), optionally keeps only the columns given with --columns a,b,c, converts numeric-looking fields to numbers when --numbers is passed, and prints the result as JSON."
+  },
+  {
+    "id": "group-helpers",
+    "prompt": "Add exported groupBy, countBy and partition helpers to src/cjk/src/text.ts, and use countBy to simplify an existing piece of code in scripts/cjk/ if there is a natural place for it."
+  }
+]

@@ -23,11 +23,11 @@ const KeyboardLegend = () => {
           gap: "5px",
         }}
         onMouseEnter={(e) => {
-          const tooltip = e.currentTarget.querySelector(".tooltip");
+          const tooltip = e.currentTarget.querySelector<HTMLElement>(".tooltip");
           if (tooltip) tooltip.style.display = "block";
         }}
         onMouseLeave={(e) => {
-          const tooltip = e.currentTarget.querySelector(".tooltip");
+          const tooltip = e.currentTarget.querySelector<HTMLElement>(".tooltip");
           if (tooltip) tooltip.style.display = "none";
         }}
       >
@@ -79,11 +79,11 @@ const KeyboardLegend = () => {
           gap: "5px",
         }}
         onMouseEnter={(e) => {
-          const tooltip = e.currentTarget.querySelector(".tooltip");
+          const tooltip = e.currentTarget.querySelector<HTMLElement>(".tooltip");
           if (tooltip) tooltip.style.display = "block";
         }}
         onMouseLeave={(e) => {
-          const tooltip = e.currentTarget.querySelector(".tooltip");
+          const tooltip = e.currentTarget.querySelector<HTMLElement>(".tooltip");
           if (tooltip) tooltip.style.display = "none";
         }}
       >

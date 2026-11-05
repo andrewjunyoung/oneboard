@@ -1,6 +1,6 @@
 import * as path from "path";
 import { NodejsBuild } from "deploy-time-build";
-import { aws_iam as iam } from "aws-cdk-lib";
+import { aws_iam as iam, aws_lambda as lambda } from "aws-cdk-lib";
 import * as cdk from "aws-cdk-lib";
 import {
   CloudFrontToS3,
@@ -20,7 +20,6 @@ export class MainStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
 
-    // Import existing certificate
     const certificate = acm.Certificate.fromCertificateArn(
       this,
       "CustomCertificate",
@@ -55,9 +54,7 @@ export class MainStack extends cdk.Stack {
             responsePagePath: "/index.html",
           },
         ],
-        // webAclId: geoMatchWebAcl.attrArn,
         certificate: certificate,
-        // domainNames: ["respell.ocooltech.com"],
       },
     };
 
@@ -67,7 +64,6 @@ export class MainStack extends cdk.Stack {
       cloudFrontToS3Props
     );
 
-    // Build and deploy website
     const build = new NodejsBuild(this, "BuildWebsite", {
       assets: [
         {
@@ -85,8 +81,6 @@ export class MainStack extends cdk.Stack {
         },
       ],
       destinationBucket: s3Bucket!,
-      // memoryLimit=1024,  // Increase from default 128MB to 1024MB
-      // timeout=Duration.minutes(15)  // Increase timeout from default 5 minutes
       distribution: cloudFrontWebDistribution!,
       outputSourceDirectory: "./src/web/dist",
       buildCommands: [
@@ -100,13 +94,12 @@ export class MainStack extends cdk.Stack {
       },
     });
 
-    // Add explicit IAM permissions to ensure the Lambda function can start CodeBuild
-    const customResourceHandler = build.node.findChild('CustomResourceHandler') as any;
+    const customResourceHandler = build.node.findChild('CustomResourceHandler') as lambda.SingletonFunction;
     if (customResourceHandler && customResourceHandler.role) {
       customResourceHandler.role.addToPrincipalPolicy(new iam.PolicyStatement({
         effect: iam.Effect.ALLOW,
         actions: ['codebuild:StartBuild', 'codebuild:BatchGetBuilds'],
-        resources: ['*'], // We need wildcard since the project ARN is created dynamically
+        resources: ['*'],
       }));
     }
   }

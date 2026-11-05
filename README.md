@@ -1,4 +1,4 @@
-# Sýmβoard
+# Oneβoard
 
 Type anything.
 

@@ -1,11 +1,9 @@
 #!/usr/bin/env -S npx tsx
-/** Table + isometric bar chart of how many chars have each pinyin reading.
-Run with: npm run cjk:pinyin */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { loadSinograms } from "../src/cjk/src/sinograms.ts";
-import { cmp, fixed, grouped, htmlEscape, isMain } from "../src/cjk/src/text.ts";
-import type { Pinyin, Sinogram } from "../src/cjk/src/types/types.tsx";
+import { loadSinograms } from "../src/cjk/sinograms.ts";
+import { cmp, fixed, grouped, htmlEscape, isMain } from "../src/cjk/text.ts";
+import type { Pinyin, Sinogram } from "../src/cjk/types/types.tsx";
 import { ROOT } from "./graph.ts";
 
 const CHAR_DB = join(ROOT, "data/char_db.csv");
@@ -20,7 +18,6 @@ const FINALS = ["a", "o", "e", "er", "ai", "ei", "ao", "ou", "an", "en", "ang", 
 const TONES = [1, 2, 3, 4, 5];
 const TONE_NAMES: Record<number, string> = { 1: "tone 1", 2: "tone 2", 3: "tone 3", 4: "tone 4", 5: "neutral" };
 
-// y/w spellings for zero-initial syllables, mapped to their underlying final.
 const ZERO_INITIAL = new Map([["yi", "i"], ["yin", "in"], ["ying", "ing"], ["wu", "u"], ["yu", "ü"], ["yue", "üe"],
   ["yuan", "üan"], ["yun", "ün"], ["you", "iou"], ["wei", "uei"], ["wen", "uen"], ["weng", "ueng"]]);
 const CONTRACTED = new Map([["iu", "iou"], ["ui", "uei"], ["un", "uen"]]);
@@ -29,10 +26,9 @@ const invert = (m: Map<string, string>) => new Map([...m].map(([k, v]) => [v, k]
 
 type Reading = [initial: string, final: string, tone: number];
 type Tones = Map<number, Sinogram[]>;
-type Cells = Map<string, Tones>;  // keyed by cellKey(initial, final)
+type Cells = Map<string, Tones>;
 const cellKey = (initial: string, final: string) => `${initial}|${final}`;
 
-/** 'zhong4' -> ['zh', 'ong', 4]. No tone digit means neutral. null if unparseable. */
 function parseReading(reading: Pinyin): Reading | null {
   const m = reading.toLowerCase().replaceAll("u:", "ü").replaceAll("v", "ü").match(/^([a-zü]+)([1-5]?)$/);
   if (!m) return null;
@@ -50,7 +46,6 @@ function parseReading(reading: Pinyin): Reading | null {
   return FINALS.includes(final) ? [initial, final, tone] : null;
 }
 
-/** Return [cells, unparseable readings]. */
 function countReadings(charDb = CHAR_DB): [Cells, Pinyin[]] {
   const cells: Cells = new Map();
   const bad: Pinyin[] = [];
@@ -74,7 +69,6 @@ function countReadings(charDb = CHAR_DB): [Cells, Pinyin[]] {
   return [cells, bad];
 }
 
-/** Spell an initial + final the way pinyin writes it, e.g. ('', 'iou') -> 'you'. */
 function syllable(initial: string, final: string): string {
   if (!initial) {
     const spelled = invert(ZERO_INITIAL).get(final);
@@ -97,13 +91,12 @@ function tooltip(initial: string, final: string, tones: Tones): string {
 }
 
 function buildChart(cells: Cells): string {
-  const s = 15;                      // cell edge
+  const s = 15;
   const c = s * Math.cos(30 * (Math.PI / 180)), d = s / 2;
   const maxTotal = Math.max(...[...cells.values()].map(totalOf));
   const zScale = 240 / maxTotal;
   const ni = INITIALS.length, nj = FINALS.length;
   const ox = nj * c + 70;
-  // Leave just enough headroom above the tallest bar's top (plus its label).
   let oy = -Infinity;
   for (let i = 0; i < ni; i++) {
     for (let j = 0; j < nj; j++) {
@@ -116,17 +109,14 @@ function buildChart(cells: Cells): string {
   const height = oy + (ni + nj) * d + 50;
 
   const xy = (i: number, j: number, z = 0): [number, number] => [ox + (i - j) * c, oy + (i + j) * d - z];
-  // Points are rounded to 0.1 first, as the label positions are read back from them.
   const at = (i: number, j: number, z = 0) => xy(i, j, z).map(v => parseFloat(fixed(v, 1)));
   const pt = (i: number, j: number, z = 0) => xy(i, j, z).map(v => fixed(v, 1)).join(",");
   const f1 = (v: number) => fixed(v, 1);
 
   const out = [`<svg viewBox="0 0 ${fixed(width, 0)} ${fixed(height, 0)}" role="img" ` +
                `aria-label="Isometric bar chart of chars per pinyin initial, final and tone">`];
-  // Floor grid.
   for (let i = 0; i <= ni; i++) out.push(`<polyline class="grid" points="${pt(i, 0)} ${pt(i, nj)}"/>`);
   for (let j = 0; j <= nj; j++) out.push(`<polyline class="grid" points="${pt(0, j)} ${pt(ni, j)}"/>`);
-  // Axis labels along the two front edges.
   INITIALS.forEach((initial, i) => {
     const [x, y] = at(i + 0.5, nj + 0.4);
     out.push(`<text class="lab" x="${f1(x - 2)}" y="${f1(y + 10)}" text-anchor="end">${initial || "Ø"}</text>`);
@@ -140,10 +130,11 @@ function buildChart(cells: Cells): string {
   [x, y] = at(ni + 2.4, nj / 2);
   out.push(`<text class="axis" x="${f1(x + 20)}" y="${f1(y + 18)}">final</text>`);
 
-  // Bars, back to front so nearer prisms paint over farther ones.
   const g = 0.14;
   const order: [number, number][] = [];
-  for (let i = 0; i < ni; i++) for (let j = 0; j < nj; j++) order.push([i, j]);
+  for (let i = 0; i < ni; i++) {
+    for (let j = 0; j < nj; j++) order.push([i, j]);
+  }
   order.sort((a, b) => a[0] + a[1] - (b[0] + b[1]) || a[0] - b[0]);
   const tops: [number, number, number][] = [];
   for (const [i, j] of order) {
@@ -157,8 +148,10 @@ function buildChart(cells: Cells): string {
       if (!h) continue;
       const z0 = z, z1 = z + h;
       const cls = `t${t}`;
-      out.push(`<polygon class="${cls} l" points="${pt(i0, j1, z0)} ${pt(i1, j1, z0)} ${pt(i1, j1, z1)} ${pt(i0, j1, z1)}"/>`);
-      out.push(`<polygon class="${cls} r" points="${pt(i1, j0, z0)} ${pt(i1, j1, z0)} ${pt(i1, j1, z1)} ${pt(i1, j0, z1)}"/>`);
+      const left = [pt(i0, j1, z0), pt(i1, j1, z0), pt(i1, j1, z1), pt(i0, j1, z1)].join(" ");
+      const right = [pt(i1, j0, z0), pt(i1, j1, z0), pt(i1, j1, z1), pt(i1, j0, z1)].join(" ");
+      out.push(`<polygon class="${cls} l" points="${left}"/>`);
+      out.push(`<polygon class="${cls} r" points="${right}"/>`);
       z = z1;
       last = cls;
     }
@@ -167,7 +160,6 @@ function buildChart(cells: Cells): string {
     tops.push([z, i, j]);
   }
 
-  // Direct-label the tallest few bars, skipping any that would collide.
   const placed: [number, number][] = [];
   tops.sort((a, b) => b[0] - a[0] || b[1] - a[1] || b[2] - a[2]);
   for (const [z, i, j] of tops.slice(0, 6)) {
@@ -196,12 +188,30 @@ function buildTable(cells: Cells): string {
   return `<table><thead><tr><th></th>${head}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
 }
 
-const LIGHT = { "--surface": "#fcfcfb", "--text-1": "#0b0b0b", "--text-2": "#52514e", "--text-3": "#8a8984",
-  "--grid": "#e4e3df", "--t1": "#2a78d6", "--t2": "#eb6834", "--t3": "#1baf7a",
-  "--t4": "#eda100", "--t5": "#e87ba4" };
-const DARK = { "--surface": "#1a1a19", "--text-1": "#ffffff", "--text-2": "#c3c2b7", "--text-3": "#8f8e86",
-  "--grid": "#383835", "--t1": "#3987e5", "--t2": "#d95926", "--t3": "#199e70",
-  "--t4": "#c98500", "--t5": "#d55181" };
+const LIGHT = {
+  "--surface": "#fcfcfb",
+  "--text-1": "#0b0b0b",
+  "--text-2": "#52514e",
+  "--text-3": "#8a8984",
+  "--grid": "#e4e3df",
+  "--t1": "#2a78d6",
+  "--t2": "#eb6834",
+  "--t3": "#1baf7a",
+  "--t4": "#eda100",
+  "--t5": "#e87ba4",
+};
+const DARK = {
+  "--surface": "#1a1a19",
+  "--text-1": "#ffffff",
+  "--text-2": "#c3c2b7",
+  "--text-3": "#8f8e86",
+  "--grid": "#383835",
+  "--t1": "#3987e5",
+  "--t2": "#d95926",
+  "--t3": "#199e70",
+  "--t4": "#c98500",
+  "--t5": "#d55181",
+};
 
 function buildHtml(cells: Cells, bad: Pinyin[]): string {
   const toneTotals = new Map(TONES.map(t => [t, [...cells.values()].reduce((s, v) => s + (v.get(t)?.length ?? 0), 0)]));

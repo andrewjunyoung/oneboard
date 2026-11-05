@@ -1,10 +1,11 @@
 import { useState } from "react";
+import type { JSX } from "react";
 import styles from "./CjkvPage.module.css";
 
 const downloadableName = "CjkvDict";
 const downloadable = `/${downloadableName}`;
 
-export default function CjkvPage() {
+export default function CjkvPage(): JSX.Element {
   const [inputValue, setInputValue] = useState("");
 
   const handleDownload = () => {
@@ -22,7 +23,7 @@ export default function CjkvPage() {
       });
   };
 
-  const mapping = {
+  const mapping: Record<string, string> = {
     "a--d": "会",
     "va--d": "绘",
     "a--dl": "刽",

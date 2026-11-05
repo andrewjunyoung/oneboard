@@ -1,12 +1,11 @@
 #!/usr/bin/env -S npx tsx
 import { readFileSync, writeFileSync } from "node:fs";
-import { isMain, linesKeepEnds, replaceAll, reprDict, strip } from "../../src/cjk/src/text.ts";
+import { isMain, linesKeepEnds, replaceAll, reprDict, strip } from "../../src/cjk/text.ts";
 
 const subs = new Map<string, string>();
-const overrides = new Set(["讠|訁"]);  // (char, analysis) pairs, joined with "|"
+const overrides = new Set(["讠|訁"]);
 const isOverride = (char: string, analysis: string) => overrides.has(`${char}|${analysis}`);
 
-/** arr[i], throwing like Python's IndexError when it's out of range. */
 function at<T>(arr: T[], i: number): T {
   if (i >= arr.length) throw new RangeError("list index out of range");
   return arr[i];
@@ -73,7 +72,7 @@ function main(inputPath: string, outputPath: string, restructure = false): void 
       }
       for (const [sub, code] of composition) reanalysis = replaceAll(reanalysis, sub, code);
 
-      if (reanalysis.includes("\u00a0/") || reanalysis.includes("(")) {  // a no-break space, as in the analyses
+      if (reanalysis.includes("\u00a0/") || reanalysis.includes("(")) {
         console.log("/(", n, reanalysis);
         outputLines.push(`/(: ${line}`);
         return;

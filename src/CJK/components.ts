@@ -1,50 +1,33 @@
-/**
- * Every encoded object: each stroke, component, radical shortcut and positional form,
- * with the key it types as. Generated from data/token_db.csv with index.ts's key rules
- * (as of 2026-11-03), then hardcoded: when a key moves in index.ts, update it here.
- */
 import type { Sinogram } from "./types/types.tsx";
 
-/** Encoded objects: anything with a key of its own. */
 export class EncodedObject {
   constructor(
-    readonly keystroke: string,  // The key it types as inside a longer key, e.g. "a" (人) or "ad" (金)
-    readonly sinogram: Sinogram,  // The hanzi it stands for
+    readonly keystroke: string,
+    readonly sinogram: Sinogram,
   ) {}
 }
 
-/** An encoded object with a Latin lookalike: everything but radical shortcuts. */
 export class LookalikeObject extends EncodedObject {
   constructor(
     keystroke: string,
     sinogram: Sinogram,
-    readonly latinLookalike: string,  // A Latin spelling of the key: for now, always the key in caps
+    readonly latinLookalike: string,
   ) {
     super(keystroke, sinogram);
   }
 }
 
-/** A single stroke: - (一), i (丨), / (丿), \ (丶), v (any bend), s (㇉). */
 export class Stroke extends LookalikeObject {}
 
-/** A component with its own key, e.g. 口 o, 言 1, 力 p'. */
 export class Component extends LookalikeObject {}
 
-/** A semantically important base character, e.g. 口, 木, 言. */
 export class RootComponent extends Component {}
 
-/**
- * A shape encoded only for the program's convenience, e.g. a compound stroke or a
- * katakana lookalike, rather than for what it means.
- */
 export class NonRootComponent extends Component {}
 
-/** A radical shortcut: two keys ending in d, e.g. 金 ad, 鳥 /dT. */
 export class Radical extends EncodedObject {}
 
-/** A component's form beside the rest (_) or above or below it (|), e.g. 亻 a_, 艹 h|. */
 export class PositionalForm extends LookalikeObject {}
-// Strokes: anything without a key of its own is typed stroke by stroke.
 export const STROKES: readonly Stroke[] = [
     new Stroke("-", "㇀", "-"),
     new Stroke("-", "一", "-"),
@@ -62,8 +45,6 @@ export const STROKES: readonly Stroke[] = [
     new Stroke("v", "乛", "V"),
 ];
 
-// Components: all RootComponent for now; move the convenience ones to NonRootComponent.
-// Their key inside a longer key. Typed alone, a key that's also a single-key char takes d first (口 is do).
 export const COMPONENTS: readonly Component[] = [
     new NonRootComponent("/jva", "我", "/JVA"),
     new NonRootComponent("/s4", "殳", "/S4"),
@@ -276,7 +257,6 @@ export const COMPONENTS: readonly Component[] = [
     new RootComponent("z", "女", "6"),
 ];
 
-// Radical shortcuts: two keys, ending in d.
 export const RADICALS: readonly Radical[] = [
     new Radical("/d", "鸟"),
     new Radical("/dT", "鳥"),
@@ -309,7 +289,6 @@ export const RADICALS: readonly Radical[] = [
     new Radical("yn", "𦥑"),
 ];
 
-// Positional forms: the plain form's key, then _ beside the rest or | above or below it, then T if traditional.
 export const POSITIONAL_FORMS: readonly PositionalForm[] = [
     new PositionalForm("/p_", "犭", "/P_"),
     new PositionalForm("1_", "讠", "i_"),

@@ -4,7 +4,6 @@ import fs from "fs";
 import { exec } from "child_process";
 import { fileURLToPath } from "url";
 
-// Get __dirname equivalent in ESM
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -12,10 +11,8 @@ let mainWindow;
 let bundledLayoutPath;
 
 function createWindow() {
-  // Set path to bundled layout file
   bundledLayoutPath = path.join(__dirname, "../static/iso_odvorak.keylayout");
 
-  // If packaged:
   if (app.isPackaged) {
     bundledLayoutPath = path.join(
       process.resourcesPath,
@@ -35,7 +32,6 @@ function createWindow() {
   });
 
   mainWindow.loadFile(path.join(__dirname, "index.html"));
-  // mainWindow.webContents.openDevTools(); // Uncomment for debugging
 }
 
 app.whenReady().then(createWindow);
@@ -52,13 +48,10 @@ app.on("activate", () => {
   }
 });
 
-// Handle installation for macOS
 ipcMain.on("install-keyboard-mac", (event, layoutPath) => {
   try {
-    // If layoutPath is null, use the bundled layout
     const sourcePath = layoutPath || bundledLayoutPath;
 
-    // Create user's Keyboard Layouts directory if it doesn't exist
     const userKeyboardDir = path.join(
       app.getPath("home"),
       "Library/Keyboard Layouts"
@@ -68,7 +61,6 @@ ipcMain.on("install-keyboard-mac", (event, layoutPath) => {
       fs.mkdirSync(userKeyboardDir, { recursive: true });
     }
 
-    // Copy the .keylayout file to the user's Keyboard Layouts directory
     const layoutFileName = path.basename(sourcePath);
     const destPath = path.join(userKeyboardDir, layoutFileName);
 
@@ -87,9 +79,7 @@ ipcMain.on("install-keyboard-mac", (event, layoutPath) => {
   }
 });
 
-// Handle installation for Windows
 ipcMain.on("install-keyboard-windows", (event, layoutPath) => {
-  // For Windows, we would need to register the layout with Windows
   event.reply("installation-result", {
     success: false,
     message:
@@ -97,7 +87,6 @@ ipcMain.on("install-keyboard-windows", (event, layoutPath) => {
   });
 });
 
-// Handle file selection
 ipcMain.handle("select-layout-file", async () => {
   const result = await dialog.showOpenDialog({
     properties: ["openFile"],

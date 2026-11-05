@@ -1,5 +1,4 @@
 #!/usr/bin/env -S npx tsx
-/** Repo sanity tests. Run with: npm test */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -8,10 +7,10 @@ import { basename, join, relative } from "node:path";
 import { describe, test } from "node:test";
 import { parseDictFile, readDictionaries, replaceEntries } from "../scripts/cjk/install_dict.ts";
 import { RADICAL_ABBREVIATIONS } from "../src/cjk/index.ts";
-import { KANGXI_RADICALS } from "../src/cjk/src/types/kangxi.tsx";
-import { readCsv } from "../src/cjk/src/csv.ts";
-import { commonChars, loadSinograms } from "../src/cjk/src/sinograms.ts";
-import { cmp, cpLen, lines } from "../src/cjk/src/text.ts";
+import { KANGXI_RADICALS } from "../src/cjk/types/kangxi.tsx";
+import { readCsv } from "../src/cjk/csv.ts";
+import { commonChars, loadSinograms } from "../src/cjk/sinograms.ts";
+import { cmp, cpLen, lines } from "../src/cjk/text.ts";
 import * as bpe from "./bpe.ts";
 import * as graph from "./graph.ts";
 import * as pinyinGraph from "./pinyin_graph.ts";
@@ -26,19 +25,16 @@ const KEYLAYOUTS = [
 const CHAR_DB = join(ROOT, "data/char_db.csv");
 const EXPECTED_CHAR_DB_ROWS = 24802;
 
-// Longest input needed to type any char. Lower this as shortcuts improve.
 const MAX_INPUT_LEN = 14;
 
 const rel = (p: string) => relative(ROOT, p);
 
-/** Values that occur more than once, in first-seen order. */
 function dupes<T>(xs: T[]): T[] {
   const counts = new Map<T, number>();
   for (const x of xs) counts.set(x, (counts.get(x) ?? 0) + 1);
   return [...counts].filter(([, n]) => n > 1).map(([x]) => x);
 }
 
-/** Python-style repr of a list of number pairs, e.g. [(1, 2), (3, 4)]. */
 const pairs = (xs: [number, number][]) => "[" + xs.map(([a, b]) => `(${a}, ${b})`).join(", ") + "]";
 
 interface Element {
@@ -47,7 +43,6 @@ interface Element {
   children: Element[];
 }
 
-/** Element and all its descendants with this tag, in document order. */
 function* iter(el: Element, tag: string): Generator<Element> {
   if (el.tag === tag) yield el;
   for (const child of el.children) yield* iter(child, tag);
@@ -63,7 +58,6 @@ function decodeAttr(raw: string): string {
   });
 }
 
-/** Just enough of an XML parser for keylayouts: elements and attributes. */
 function parseXml(text: string): Element {
   const stack: Element[] = [];
   let root: Element | undefined;
@@ -95,8 +89,6 @@ function parseXml(text: string): Element {
 }
 
 function parseKeylayout(path: string): Element {
-  // Keylayouts are XML 1.1 and use control-character refs (&#x0008; etc.)
-  // that XML 1.0 parsers reject, so swap those for a placeholder first.
   let text = readFileSync(path, "utf-8");
   text = text.replace('<?xml version="1.1"', '<?xml version="1.0"');
   text = text.replace(/&#([xX][0-9A-Fa-f]+|\d+);/g, (m, s: string) => {
@@ -107,7 +99,6 @@ function parseKeylayout(path: string): Element {
   return parseXml(text);
 }
 
-/** Static checks for the things that make macOS silently reject a layout. */
 function checkKeylayout(path: string): void {
   const root = parseKeylayout(path);
   assert.equal(root.tag, "keyboard");
@@ -188,8 +179,6 @@ for src in list {
 const hasSwift = process.platform === "darwin" && spawnSync("which", ["swift"]).status === 0;
 const sleep = (ms: number) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
-/** Installs a uniquely-named copy into ~/Library/Keyboard Layouts and checks
-macOS registers it. macOS drops unparseable layouts silently, so absence = rejected. */
 function probeKeylayout(path: string): void {
   const name = `OneboardTest${process.pid}`;
   let text = readFileSync(path, "utf-8");
@@ -442,7 +431,6 @@ describe("DictCoverageTest", () => {
 
   test("i only appears in radical abbreviations", () => {
     const starts = RADICAL_ABBREVIATIONS.map(r => r.abbreviation[0]).join("").replace(/[\\\]^-]/g, "\\$&");
-    // Repeat compression can run up to the first key of an abbreviation: \\v/\\v/i -> \\v/2i.
     const stray = new RegExp(`(^|[^${starts}2"])i`);
     for (const dict of ["dict.txt", "smol_dict.txt", "stroke_dict.txt"]) {
       const keys = lines(readFileSync(join(ROOT, "outputs/dicts", dict), "utf-8")).map(line => line.split("\t")[0]);
@@ -592,7 +580,6 @@ describe("DictCoverageTest", () => {
 
   test("stroke_dict covers char_db", () => {
     const inDict = typeable("stroke_dict.txt");
-    // Not sinograms, so they have no strokes: a bopomofo and a katakana component.
     assert.deepEqual(rows.map(r => r.character).filter(char => !inDict.has(char)), ["ㄣ", "ユ"]);
   });
 
@@ -605,7 +592,6 @@ describe("DictCoverageTest", () => {
 });
 
 describe("InstallDictTest", () => {
-  // Two dictionaries with unknown fields, built by hand: id = 1, name = 3, entries = 4.
   const string = (field: number, s: string) => Buffer.concat([Buffer.from([field * 8 + 2, Buffer.byteLength(s)]), Buffer.from(s)]);
   const message = (field: number, parts: Buffer[]) => {
     const body = Buffer.concat(parts);
