@@ -1,6 +1,26 @@
 import { scriptMap } from "../../types/Script";
+import type { ParsedKeylayout } from "./parser";
 
-export function processSpecialCharacter(text) {
+export interface KeyLocation {
+  keyPress: string | null;
+  code: string;
+}
+
+export interface DeadKeyInfo {
+  state: string | null;
+  press: string | null;
+  code: string | null;
+}
+
+export interface KeySequence extends KeyLocation {
+  deadKey: DeadKeyInfo | null;
+}
+
+function isScriptCode(text: string): text is keyof typeof scriptMap {
+  return text in scriptMap;
+}
+
+export function processSpecialCharacter(text: string): string {
   switch (text) {
     case "U+0022;":
       return '"';
@@ -17,7 +37,12 @@ export function processSpecialCharacter(text) {
   }
 }
 
-export const getKeyOutputForLayer = (keylayout, currState, layerNum, code) => {
+export const getKeyOutputForLayer = (
+  keylayout: ParsedKeylayout | null,
+  currState: string,
+  layerNum: number,
+  code: number
+): string => {
   if (
     !keylayout ||
     !keylayout.keyMaps[layerNum] ||
@@ -29,9 +54,7 @@ export const getKeyOutputForLayer = (keylayout, currState, layerNum, code) => {
   const keyData = keylayout.keyMaps[layerNum][code];
   let text = keyData.output || "";
 
-  // If we have a selected state (not "default" or empty), only show keys that produce output in that state
   if (currState && currState !== "default" && currState !== "") {
-    // If the key has an action, check if it produces output in the selected state
     if (keyData.action && keylayout.actions[keyData.action]) {
       const stateAction = keylayout.actions[keyData.action].find(
         (condition) => condition.state === currState
@@ -40,18 +63,13 @@ export const getKeyOutputForLayer = (keylayout, currState, layerNum, code) => {
       if (stateAction && stateAction.output) {
         return processSpecialCharacter(stateAction.output);
       } else {
-        // This key doesn't produce output in the selected state
         return "";
       }
     } else {
-      // Key doesn't have an action, so it can't produce state-specific output
       return "";
     }
   } else {
-    // Regular behavior for default/none state
-    // If it has an action, check what to display
     if (keyData.action && keylayout.actions[keyData.action]) {
-      // Check if it's a dead key
       const isDeadKeyAction = keylayout.actions[keyData.action].some(
         (condition) =>
           condition.state === "none" &&
@@ -73,13 +91,12 @@ export const getKeyOutputForLayer = (keylayout, currState, layerNum, code) => {
           );
           const terminatorOutput = terminator ? terminator.output : "";
 
-          if (text in scriptMap) {
+          if (isScriptCode(text)) {
             return `${scriptMap[text].getShortDisplayText()}`;
           }
           return `${terminatorOutput}`;
         }
       } else {
-        // Find the output for the "none" state
         const noneStateAction = keylayout.actions[keyData.action].find(
           (condition) => condition.state === "none"
         );
@@ -98,7 +115,12 @@ export const getKeyOutputForLayer = (keylayout, currState, layerNum, code) => {
   }
 };
 
-export const isKeyDead = (keylayout, currState, layerNum, code) => {
+export const isKeyDead = (
+  keylayout: ParsedKeylayout | null,
+  currState: string,
+  layerNum: number,
+  code: number
+): boolean => {
   if (
     !keylayout ||
     !keylayout.keyMaps[layerNum] ||
@@ -109,11 +131,8 @@ export const isKeyDead = (keylayout, currState, layerNum, code) => {
 
   const keyData = keylayout.keyMaps[layerNum][code];
 
-  // If the key has an action and that action exists in the actions map
   if (keyData.action && keylayout.actions[keyData.action]) {
-    // If we have a selected state (not "default" or empty), check if it's dead in that state
     if (currState && currState !== "default" && currState !== "") {
-      // Check if this state leads to a next state (making it a dead key)
       return keylayout.actions[keyData.action].some(
         (condition) =>
           condition.state === currState &&
@@ -121,7 +140,6 @@ export const isKeyDead = (keylayout, currState, layerNum, code) => {
           condition.next
       );
     } else {
-      // Default behavior - check the "none" state
       return keylayout.actions[keyData.action].some(
         (condition) =>
           condition.state === "none" &&
@@ -134,7 +152,7 @@ export const isKeyDead = (keylayout, currState, layerNum, code) => {
   return false;
 };
 
-export function getModifierString(indexKey) {
+export function getModifierString(indexKey: string): string | null {
   switch (indexKey) {
     case "1":
       return "shift";
@@ -151,14 +169,17 @@ export function getModifierString(indexKey) {
   }
 }
 
-export function findKeyForState(keylayout, targetState) {
+export function findKeyForState(
+  keylayout: ParsedKeylayout | null,
+  targetState: string | null
+): KeyLocation | null {
   if (!keylayout) return null;
 
   for (const indexKey in keylayout.keyMaps) {
     const keyMap = keylayout.keyMaps[indexKey];
     for (const keyCode in keyMap) {
       const keyData = keyMap[keyCode];
-      const action = keylayout.actions[keyData.action];
+      const action = keylayout.actions[String(keyData.action)];
 
       if (!action) continue;
 
@@ -171,11 +192,7 @@ export function findKeyForState(keylayout, targetState) {
         ) {
           return {
             keyPress: getModifierString(indexKey),
-            code: getKeyOutputForLayer(
-              keylayout,
-              Number(indexKey),
-              Number(keyCode)
-            ),
+            code: "",
           };
         }
       }
@@ -185,7 +202,11 @@ export function findKeyForState(keylayout, targetState) {
   return null;
 }
 
-export function findDeadKeySequence(keylayout, currState, searchOutput) {
+export function findDeadKeySequence(
+  keylayout: ParsedKeylayout | null,
+  currState: string,
+  searchOutput: string
+): KeySequence | null {
   if (!keylayout) return null;
 
   for (const indexKey in keylayout.keyMaps) {

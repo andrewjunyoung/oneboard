@@ -4,7 +4,6 @@ function extractKeyMapSetFromXML(filePath) {
   try {
     const xmlContent = fs.readFileSync(filePath, "utf8");
 
-    // Extract the keyMapSet content using regex
     const keyMapSetMatch = /<keyMapSet id="ANSI">([\s\S]*?)<\/keyMapSet>/i.exec(
       xmlContent
     );
@@ -22,7 +21,6 @@ function extractKeyMapSetFromXML(filePath) {
 function generateKeyboardLayoutXML(config) {
   const keyMapSet = extractKeyMapSetFromXML("./data/dvorak.xml");
 
-  // Create a mapping of qwertyTriggerKeys to the corresponding language state actions
   const triggerKeyMap = {};
   config.states.forEach((state, index) => {
     if (state.triggerState && state.qwertyTriggerKey) {
@@ -30,11 +28,8 @@ function generateKeyboardLayoutXML(config) {
     }
   });
 
-  // Generate keyMap for index="6" (Control key combinations)
   let keyMap6 = '<keyMap index="6">\n';
 
-  // Add keys for a-z with appropriate actions based on triggerKeys
-  // Using correct macOS key codes for QWERTY layout in decimal
   const qwertyKeyMap = {
     q: "12",
     w: "13",
@@ -94,7 +89,6 @@ function generateKeyboardLayoutXML(config) {
   };
   const keyMap = dvorakKeyMap;
 
-  // Generate key elements for all letters
   for (const [char, code] of Object.entries(keyMap)) {
     if (triggerKeyMap[char]) {
       keyMap6 += `        <key code="${code}" action="${triggerKeyMap[char]}"/>\n`;
@@ -103,7 +97,6 @@ function generateKeyboardLayoutXML(config) {
     }
   }
 
-  // Add keys for 0-9 with empty output
   const numberCodes = [
     "29",
     "18",
@@ -115,24 +108,22 @@ function generateKeyboardLayoutXML(config) {
     "26",
     "28",
     "25",
-  ]; // 0-9 in order
+  ];
   for (const code of numberCodes) {
     keyMap6 += `        <key code="${code}" output=""/>\n`;
   }
 
-  // Add other common keys with empty output
-  // These would be punctuation and special keys
-  keyMap6 += `        <key code="36" output=""/>\n`; // =
-  keyMap6 += `        <key code="39" output=""/>\n`; // -
-  keyMap6 += `        <key code="51" output=""/>\n`; // [
-  keyMap6 += `        <key code="48" output=""/>\n`; // ]
-  keyMap6 += `        <key code="57" output=""/>\n`; // ;
-  keyMap6 += `        <key code="65" output=""/>\n`; // ,
-  keyMap6 += `        <key code="67" output=""/>\n`; // .
-  keyMap6 += `        <key code="66" output=""/>\n`; // /
-  keyMap6 += `        <key code="68" output=""/>\n`; // \
-  keyMap6 += `        <key code="54" output=""/>\n`; // return
-  keyMap6 += `        <key code="73" output=""/>\n`; // space
+  keyMap6 += `        <key code="36" output=""/>\n`;
+  keyMap6 += `        <key code="39" output=""/>\n`;
+  keyMap6 += `        <key code="51" output=""/>\n`;
+  keyMap6 += `        <key code="48" output=""/>\n`;
+  keyMap6 += `        <key code="57" output=""/>\n`;
+  keyMap6 += `        <key code="65" output=""/>\n`;
+  keyMap6 += `        <key code="67" output=""/>\n`;
+  keyMap6 += `        <key code="66" output=""/>\n`;
+  keyMap6 += `        <key code="68" output=""/>\n`;
+  keyMap6 += `        <key code="54" output=""/>\n`;
+  keyMap6 += `        <key code="73" output=""/>\n`;
 
   keyMap6 += "    </keyMap>";
 
@@ -174,7 +165,7 @@ function generateKeyboardLayoutXML(config) {
     <actions>`;
 
   for (let i = 0; i < 26; i++) {
-    const char = String.fromCharCode(97 + i); // 'a' starts at 97 in ASCII
+    const char = String.fromCharCode(97 + i);
     xml += `
         <action id="${char}">
             <when state="none" output="${char}"/>`;
@@ -192,7 +183,7 @@ function generateKeyboardLayoutXML(config) {
   }
 
   for (let i = 0; i < 26; i++) {
-    const char = String.fromCharCode(65 + i); // 'A' starts at 65 in ASCII
+    const char = String.fromCharCode(65 + i);
     xml += `
         <action id="${char}">
             <when state="none" output="${char}"/>`;
@@ -265,7 +256,6 @@ function main() {
   try {
     const keyboardConfig = readConfigFromFile("./test/config.json");
 
-    // Validate the new properties
     keyboardConfig.states.forEach((state, index) => {
       if (state.triggerState && !state.qwertyTriggerKey) {
         console.warn(
@@ -281,21 +271,20 @@ function main() {
 
     const xmlOutput = generateKeyboardLayoutXML(keyboardConfig);
 
-    // Generated keylayouts go in outputs/keylayouts/, at the project root.
     const outputDir = new URL("../../outputs/keylayouts/", import.meta.url);
     fs.mkdirSync(outputDir, { recursive: true });
     const outputFilename = new URL(`${keyboardConfig.name.replace(/\s+/g, "_")}.keylayout`, outputDir).pathname;
     fs.writeFileSync(outputFilename, xmlOutput);
 
+    const stateCount = keyboardConfig.states.length;
     console.log(
-      `Keyboard layout for "${keyboardConfig.name}" with ${keyboardConfig.states.length} language states successfully generated.`
+      `Keyboard layout for "${keyboardConfig.name}" with ${stateCount} language states successfully generated.`
     );
     console.log(`Output saved to: ${outputFilename}`);
     console.log(
       `States: ${keyboardConfig.states.map((state) => state.name).join(", ")}`
     );
 
-    // Log trigger keys information
     const triggerInfo = keyboardConfig.states
       .filter((state) => state.triggerState && state.qwertyTriggerKey)
       .map((state) => `${state.name}: Ctrl+${state.qwertyTriggerKey}`);

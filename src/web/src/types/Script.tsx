@@ -16,7 +16,6 @@ export class Script {
   }
 }
 
-// Create languages directly as a map
 export const scriptMap = {
   arab: new Script("arab", "🇸🇦", "ابجد", "arabic", "العربية"),
   armn: new Script("armn", "🇦🇲", "աբգդ", "armenian", "հայերեն"),

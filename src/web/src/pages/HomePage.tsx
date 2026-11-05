@@ -4,6 +4,11 @@ import styles from "./HomePage.module.css";
 const downloadableName = "Oneboard Installer-1.0.0-arm64.dmg";
 const downloadable = `/${downloadableName}`;
 
+const circlePath = [
+  "M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12",
+  "C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z",
+].join("");
+
 function HomePage() {
   const greetings = [
     { text: "Hello", language: "English" },
@@ -46,12 +51,11 @@ function HomePage() {
       });
   };
 
-  // Generate random positions and styles for the symbols
   const getRandomSymbolStyle = (index: number) => {
-    const size = 30 + Math.random() * 70; // Font size between 30px and 100px
+    const size = 30 + Math.random() * 70;
     const left = Math.random() * 100;
     const top = Math.random() * 100;
-    const rotate = Math.random() * 20 - 10; // Rotate between -10 and 10 degrees
+    const rotate = Math.random() * 20 - 10;
     const delay = Math.random() * 10;
 
     return {
@@ -65,9 +69,7 @@ function HomePage() {
 
   return (
     <div className={styles.container}>
-      {/* Animated background gradient */}
       <div className={styles.backgroundGradient}>
-        {/* Greeting background */}
         <div className={styles.greetingBackground}>
           {greetings.map((greeting, i) => (
             <div key={i} className={styles.greeting} style={getRandomSymbolStyle(i)}>
@@ -77,7 +79,6 @@ function HomePage() {
         </div>
       </div>
 
-      {/* Decorative elements */}
       <div className={styles.floatingCircles}>
         {[...Array(15)].map((_, i) => (
           <div
@@ -93,10 +94,8 @@ function HomePage() {
         ))}
       </div>
 
-      {/* Static subtle glow effect */}
       <div className={styles.spotlight}></div>
 
-      {/* Main content */}
       <div className={styles.content}>
         <div className={styles.contentWrapper}>
           <h1 className={styles.mainHeading}>Oneβóard</h1>
@@ -142,7 +141,7 @@ function HomePage() {
                   strokeLinejoin="round"
                 />
                 <path
-                  d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"
+                  d={circlePath}
                   stroke="currentColor"
                   strokeWidth="2"
                 />

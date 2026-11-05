@@ -1,18 +1,16 @@
 #!/usr/bin/env -S npx tsx
-/** Graph how many keystrokes each char needs, as HTML pages where clicking a bar
-lists every char at that length. Run with: npm run cjk:graph */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readCsv } from "../src/cjk/src/csv.ts";
-import { chars, cmp, cpLen, fixed, grouped, isMain, lines, pct, xmlEscape } from "../src/cjk/src/text.ts";
-import type { Sinogram } from "../src/cjk/src/types/types.tsx";
+import { readCsv } from "../src/cjk/csv.ts";
+import { chars, cmp, cpLen, fixed, grouped, isMain, lines, pct, xmlEscape } from "../src/cjk/text.ts";
+import type { Sinogram } from "../src/cjk/types/types.tsx";
 import { keyUsageSection } from "./key_usage.ts";
 import { cheatsheetPage } from "./learn.ts";
 import { comparisonPage } from "./comparison.ts";
 import { keyShapes } from "../src/cjk/index.ts";
-import { isIdc } from "../src/cjk/src/sinograms.ts";
-import { ALL, LookalikeObject } from "../src/cjk/src/components.ts";
+import { isIdc } from "../src/cjk/sinograms.ts";
+import { ALL, LookalikeObject } from "../src/cjk/components.ts";
 
 export const ROOT = resolve(fileURLToPath(import.meta.url), "../..");
 export const SMOL_DICT = join(ROOT, "outputs/dicts/smol_dict.txt");
@@ -22,37 +20,39 @@ const GRAPH_BARE = join(ROOT, "src/web/public/oracle/keystrokes_no_XYST.html");
 const CHEATSHEET = join(ROOT, "src/web/public/oracle/cheatsheet.html");
 const COMPARISON = join(ROOT, "src/web/public/oracle/comparison.html");
 
-// The pages, as nav tabs. They're static pages of the website, served from /oracle/ (src/web/public/oracle/),
-// so paths are relative and the pages link to each other; the first tab goes back to the site.
-const PAGES: [file: string, label: string][] = [["keystrokes.html", "Stats"], ["cheatsheet.html", "Cheatsheet"], ["comparison.html", "Comparison"]];
+const PAGES: [file: string, label: string][] = [
+  ["keystrokes.html", "Stats"],
+  ["cheatsheet.html", "Cheatsheet"],
+  ["comparison.html", "Comparison"],
+];
 
-/** The nav bar shared by every page, with `active` (a file name) marked as current. */
 export function nav(active: string): string {
   return `<style>
 nav.tabs{display:flex;gap:4px;margin:0 0 20px;border-bottom:1px solid var(--grid)}
-nav.tabs a{padding:8px 12px;color:var(--text-2);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs a{padding:8px 12px;color:var(--text-2);text-decoration:none;` +
+    `border-bottom:2px solid transparent;margin-bottom:-1px}
 nav.tabs a:hover{color:var(--text-1)}
 nav.tabs a[aria-current=page]{color:var(--text-1);border-bottom-color:var(--series);font-weight:600}
 </style><nav class="tabs" aria-label="Pages"><a href="/">← Oneboard</a>` +
-    PAGES.map(([file, label]) => `<a href="${file}"${file === active ? ' aria-current="page"' : ""}>${label}</a>`).join("") + "</nav>";
+    PAGES.map(([file, label]) => {
+      const current = file === active ? ' aria-current="page"' : "";
+      return `<a href="${file}"${current}>${label}</a>`;
+    }).join("") + "</nav>";
 }
-const MODIFIERS = "'YST";  // left out of the second graph
-const GOAL = 5;  // README: each character takes at most 5 keystrokes
-const KEYS = 46;  // input keys available
-const CAPPED_LENGTHS = [1, 2, 3];  // key lengths marked with their physical maximum
-const SAMPLES = 10;  // sample chars shown on every bar past the goal
+const MODIFIERS = "'YST";
+const GOAL = 5;
+const KEYS = 46;
+const CAPPED_LENGTHS = [1, 2, 3];
+const SAMPLES = 10;
 
-/** Fewest keystrokes that could give every char its own key: first n with keys**n > nChars. */
 export function logicalLimit(nChars: number, keys = KEYS): number {
   let n = 1;
   while (keys ** n <= nChars) n++;
   return n;
 }
 
-/** A key's length in keystrokes. A final T (traditional marker) isn't counted. */
 export const keyLen = (key: string): number => cpLen(key.replace(/T$/, ""));
 
-/** Map each char to its shortest key. */
 export function shortestCodes(dictPath = SMOL_DICT): Map<Sinogram, string> {
   const codes = new Map<Sinogram, string>();
   for (const line of lines(readFileSync(dictPath, "utf-8"))) {
@@ -65,15 +65,10 @@ export function shortestCodes(dictPath = SMOL_DICT): Map<Sinogram, string> {
   return codes;
 }
 
-/** Map each char to the length of its shortest key. */
 export function shortestKeys(dictPath = SMOL_DICT): Map<Sinogram, number> {
   return new Map([...shortestCodes(dictPath)].map(([c, k]) => [c, keyLen(k)]));
 }
 
-/**
- * Each encoded object's Latin lookalike (src/components.ts), by sinogram. Radicals have
- * none. A sinogram listed twice keeps its first lookalike.
- */
 export function latinLookalikes(): Map<Sinogram, string> {
   const lookalikes = new Map<Sinogram, string>();
   for (const o of ALL) {
@@ -82,28 +77,25 @@ export function latinLookalikes(): Map<Sinogram, string> {
   return lookalikes;
 }
 
-/**
- * Each char's decomposition (char_db's composition column), with every part written as
- * its Latin lookalike where it has one, without the layout chars: 擂 (⿰扌⿱⻗田) is J_ 4D| 6.
- */
 export function decompositions(codes: Map<Sinogram, string>, charDb = CHAR_DB): Map<Sinogram, string> {
   const lookalikes = latinLookalikes();
   const out = new Map<Sinogram, string>();
   for (const row of readCsv(charDb).rows) {
     if (!codes.has(row.character)) continue;
-    if (row.composition) out.set(row.character, chars(row.composition).filter(c => !isIdc(c)).map(c => lookalikes.get(c) ?? c).join(" "));
-    else if (lookalikes.has(row.character)) out.set(row.character, lookalikes.get(row.character)!);  // A component itself (口 O)
+    if (row.composition) {
+      const parts = chars(row.composition).filter(c => !isIdc(c)).map(c => lookalikes.get(c) ?? c);
+      out.set(row.character, parts.join(" "));
+    } else if (lookalikes.has(row.character)) {
+      out.set(row.character, lookalikes.get(row.character)!);
+    }
   }
   return out;
 }
 
-/** Corpus count per char, used only to pick recognisable sample chars. */
 function charCounts(charDb = CHAR_DB): Map<Sinogram, number> {
   return new Map(readCsv(charDb).rows.filter(r => r.count).map(r => [r.character, parseFloat(r.count)]));
 }
 
-/** If typing stopped after `cap` keys: every cap-key prefix with a longer key
-under it, mapped to all its chars (the leaves you'd have to choose between). */
 export function branchesPast(codes: Map<Sinogram, string>, cap = GOAL): Map<string, Sinogram[]> {
   const branches = new Map<string, Sinogram[]>();
   for (const [c, k] of codes) {
@@ -123,7 +115,6 @@ function niceStep(top: number): number {
   return 10000;
 }
 
-/** Map key length to its chars, most common first. */
 function charsByLength(codes: Map<Sinogram, string>, freq = new Map<Sinogram, number>()): Map<number, Sinogram[]> {
   const byLength = new Map<number, Sinogram[]>();
   const sorted = [...codes.keys()].sort((a, b) => (freq.get(b) ?? 0) - (freq.get(a) ?? 0) || cmp(a, b));
@@ -135,7 +126,11 @@ function charsByLength(codes: Map<Sinogram, string>, freq = new Map<Sinogram, nu
   return byLength;
 }
 
-function buildSvg(codes: Map<Sinogram, string>, freq?: Map<Sinogram, number>, title = "Keystrokes needed per character"): string {
+function buildSvg(
+  codes: Map<Sinogram, string>,
+  freq?: Map<Sinogram, number>,
+  title = "Keystrokes needed per character",
+): string {
   const counts = new Map<number, number>();
   for (const k of codes.values()) counts.set(keyLen(k), (counts.get(keyLen(k)) ?? 0) + 1);
   const maxLength = Math.max(...counts.keys());
@@ -151,7 +146,7 @@ function buildSvg(codes: Map<Sinogram, string>, freq?: Map<Sinogram, number>, ti
   const plotW = width - left - right, plotH = height - top - bottom;
   const maxCount = Math.max(...counts.values());
   const step = niceStep(maxCount);
-  const yMax = Math.ceil(Math.trunc(maxCount * 1.1) / step) * step;  // headroom for the marker labels
+  const yMax = Math.ceil(Math.trunc(maxCount * 1.1) / step) * step;
   const band = plotW / lengths.length;
   const barW = Math.min(24, band - 2);
 
@@ -203,20 +198,16 @@ function buildSvg(codes: Map<Sinogram, string>, freq?: Map<Sinogram, number>, ti
     const cx = left + band * i + band / 2;
     const x0 = cx - barW / 2;
     if (n) {
-      // Clickable column behind everything; the page lists its chars.
       cols.push(`<rect class="col" data-len="${length}" x="${f1(left + band * i)}" y="${top - 8}" ` +
                 `width="${f1(band)}" height="${plotH + 8}"><title>${length} keys: ${grouped(n)} chars ` +
                 `- click to list them</title></rect>`);
       const h = base - y(n);
       const rr = Math.min(r, h, barW / 2);
-      // Rounded data end, square at the baseline.
       const d = `M${f1(x0)},${base} V${f1(base - h + rr)} Q${f1(x0)},${f1(base - h)} ${f1(x0 + rr)},${f1(base - h)} ` +
                 `H${f1(x0 + barW - rr)} Q${f1(x0 + barW)},${f1(base - h)} ${f1(x0 + barW)},${f1(base - h + rr)} ` +
                 `V${base} Z`;
       const examples = byLength.get(length)!.slice(0, SAMPLES);
       out.push(`<path class="bar" d="${d}"/>`);
-      // Sample chars stacked above the count on the longest-key bars;
-      // hovering one shows its key in a box to the left.
       if (sampled.has(length)) {
         chars(examples.join("")).reverse().forEach((c, k) => {
           const ty = base - h - 24 - 14 * k;
@@ -235,8 +226,6 @@ function buildSvg(codes: Map<Sinogram, string>, freq?: Map<Sinogram, number>, ti
     out.push(`<text class="t2" x="${f1(cx)}" y="${base + 18}" text-anchor="middle">${length}</text>`);
   });
 
-  // Only KEYS^n keys exist of length n. The limit soon leaves the y axis, so
-  // those are labelled at the top of the plot rather than drawn to scale.
   for (const length of CAPPED_LENGTHS) {
     const cap = KEYS ** length, x0 = left + band * (length - 1), cx = x0 + band / 2;
     const n = counts.get(length) ?? 0;
@@ -245,9 +234,11 @@ function buildSvg(codes: Map<Sinogram, string>, freq?: Map<Sinogram, number>, ti
                `max ${grouped(cap)} ↑</text>`);
       continue;
     }
-    out.push(`<line class="cap" x1="${f1(cx - barW / 2 - 3)}" x2="${f1(cx + barW / 2 + 3)}" y1="${f1(y(cap))}" y2="${f1(y(cap))}"/>`);
-    const clearOfCount = y(n) - 20;  // The bar's own count sits just above the bar
-    out.push(`<text class="t1 capt" x="${f1(cx + barW / 2 + 3)}" y="${f1(Math.min(y(cap) - 5, clearOfCount))}" text-anchor="end">` +
+    out.push(`<line class="cap" x1="${f1(cx - barW / 2 - 3)}" x2="${f1(cx + barW / 2 + 3)}" ` +
+             `y1="${f1(y(cap))}" y2="${f1(y(cap))}"/>`);
+    const clearOfCount = y(n) - 20;
+    const capY = f1(Math.min(y(cap) - 5, clearOfCount));
+    out.push(`<text class="t1 capt" x="${f1(cx + barW / 2 + 3)}" y="${capY}" text-anchor="end">` +
              `max ${grouped(cap)}</text>`);
   }
 
@@ -265,7 +256,8 @@ const PAGE = String.raw`<!doctype html>
 <title>Keystroke Distribution</title>
 <style>
 :root{color-scheme:light;--page:#fcfcfb;--text-1:#0b0b0b;--text-2:#52514e;--grid:#e4e3df;--series:#2a78d6}
-@media (prefers-color-scheme: dark){:root{color-scheme:dark;--page:#1a1a19;--text-1:#ffffff;--text-2:#c3c2b7;--grid:#383835;--series:#3987e5}}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--page:#1a1a19;--text-1:#ffffff;` +
+String.raw`--text-2:#c3c2b7;--grid:#383835;--series:#3987e5}}
 body{margin:0;padding:24px 16px;background:var(--page);color:var(--text-1);font:14px system-ui,sans-serif}
 main{max-width:720px;margin:0 auto}
 svg{display:block;width:100%;height:auto}
@@ -355,7 +347,8 @@ const ALPHA = [...used].sort((a, b) => RANK(a) - RANK(b) || (a < b ? -1 : 1));
 const N = ALPHA.length;
 document.getElementById("treehint").textContent =
   N + " sectors per ring, one per key (" + ALPHA.join("") + "). Rings go outwards one keystroke at a time. " +
-  "Solid = that prefix types the char; faded = most common char further down. Click a sector to zoom in, the centre to go back.";
+  "Solid = that prefix types the char; faded = most common char further down. ` +
+String.raw`Click a sector to zoom in, the centre to go back.";
 
 const cv = document.getElementById("tree"), ctx = cv.getContext("2d"), tip = document.getElementById("tip");
 const treeSection = document.getElementById("treesec");
@@ -412,7 +405,8 @@ function draw() {
   ctx.beginPath(); ctx.arc(geo.cx, geo.cy, r0 - 2, 0, 2 * Math.PI);
   ctx.fillStyle = col("--page"); ctx.fill(); ctx.strokeStyle = col("--grid"); ctx.stroke();
   ctx.fillStyle = col("--text-1"); ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.font = "15px ui-monospace, monospace"; ctx.fillText(path.join("") || "start", geo.cx, geo.cy - (root.chars.length ? 10 : 0));
+  ctx.font = "15px ui-monospace, monospace"; ` +
+String.raw`ctx.fillText(path.join("") || "start", geo.cx, geo.cy - (root.chars.length ? 10 : 0));
   if (root.chars.length) { ctx.font = "20px system-ui, sans-serif"; ctx.fillText(root.chars[0], geo.cx, geo.cy + 14); }
   document.getElementById("crumb").textContent = path.length ? "· " + path.join("") + "…" : "";
 }
@@ -481,15 +475,16 @@ document.getElementById("q").addEventListener("input", ev => {
 </script></body></html>
 `;
 
-/** JSON of {length: [[char, key], ...]} in insertion order, spaced like Python's json.dumps. */
 function dataJson(data: Map<number, string[][]>): string {
   const str = (s: string) => JSON.stringify(s);
   return "{" + [...data].map(([n, rows]) =>
     `"${n}": [` + rows.map(r => "[" + r.map(str).join(", ") + "]").join(", ") + "]").join(", ") + "}";
 }
 
-/** Average keys per char as you type: weighted by corpus count, and with every char equal. */
-export function averageKeys(codes: Map<Sinogram, string>, freq: Map<Sinogram, number>) {
+export function averageKeys(
+  codes: Map<Sinogram, string>,
+  freq: Map<Sinogram, number>,
+): { weighted: number; equal: number } {
   let keys = 0, uses = 0;
   for (const [c, k] of codes) {
     const n = freq.get(c) ?? 0;
@@ -503,11 +498,18 @@ export function averageKeys(codes: Map<Sinogram, string>, freq: Map<Sinogram, nu
 function statsHtml(codes: Map<Sinogram, string>, freq: Map<Sinogram, number>): string {
   const { weighted, equal } = averageKeys(codes, freq);
   return `<section id="stats" aria-label="Average keys per char">` +
-    `<div><b>${fixed(weighted, 2)}</b><span>keys per char you type, weighted by how often each char is used</span></div>` +
-    `<div><b>${fixed(equal, 2)}</b><span>keys per char, every char equal (${grouped(codes.size)} chars)</span></div></section>`;
+    `<div><b>${fixed(weighted, 2)}</b>` +
+    "<span>keys per char you type, weighted by how often each char is used</span></div>" +
+    `<div><b>${fixed(equal, 2)}</b>` +
+    `<span>keys per char, every char equal (${grouped(codes.size)} chars)</span></div></section>`;
 }
 
-function buildHtml(codes: Map<Sinogram, string>, freq: Map<Sinogram, number>, title: string, active = "keystrokes.html"): string {
+function buildHtml(
+  codes: Map<Sinogram, string>,
+  freq: Map<Sinogram, number>,
+  title: string,
+  active = "keystrokes.html",
+): string {
   const byLength = charsByLength(codes, freq);
   const data = new Map([...byLength].map(([n, cs]) => [n, cs.map(c => [c, codes.get(c)!])]));
   const past = [...data.keys()].filter(n => n > GOAL);
@@ -521,7 +523,6 @@ function buildHtml(codes: Map<Sinogram, string>, freq: Map<Sinogram, number>, ti
     .replace("__START__", String(start));
 }
 
-/** Write the graph page; keys are measured with the `ignore` chars removed. */
 function buildGraph(dictPath = SMOL_DICT, outPath = GRAPH, ignore = ""): string {
   let codes = shortestCodes(dictPath);
   let title = "Keystrokes needed per character";
@@ -534,7 +535,6 @@ function buildGraph(dictPath = SMOL_DICT, outPath = GRAPH, ignore = ""): string 
   return outPath;
 }
 
-/** Every page: both graphs (keys as typed, and without the X/Y/S/T modifiers), the cheatsheet and the comparison. */
 export function buildGraphs(dictPath = SMOL_DICT): string[] {
   mkdirSync(dirname(CHEATSHEET), { recursive: true });
   writeFileSync(CHEATSHEET, cheatsheetPage(nav(basename(CHEATSHEET))));

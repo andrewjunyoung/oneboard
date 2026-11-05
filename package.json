@@ -6,8 +6,9 @@
   "type": "module",
   "main": "src/wizard/main.js",
   "scripts": {
-    "dev": "cd src/web && vite",
-    "build": "cd src/web && vite build",
+    "pages": "tsx tests/graph.ts && tsx tests/pinyin_graph.ts",
+    "dev": "npm run pages && cd src/web && vite",
+    "build": "npm run pages && cd src/web && vite build",
     "lint": "cd src/web && eslint .",
     "preview": "cd src/web && vite preview",
     "start": "electron ./src/wizard/main.js",
@@ -35,11 +36,15 @@
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^15.15.0",
     "ts-node": "^10.9.1",
+    "tsx": "^4.23.15",
     "typescript": "^5.0.4",
     "vite": "^6.2.0"
   },
   "build": {
     "appId": "com.o.oneboard",
+    "directories": {
+      "output": "outputs/installer"
+    },
     "productName": "Oneboard Installer",
     "mac": {
       "category": "public.app-category.utilities",
@@ -50,7 +55,10 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
     },
-    "files": ["**/*", "src/wizard/assets/oneboard.keylayout"],
+    "files": [
+      "**/*",
+      "src/wizard/assets/oneboard.keylayout"
+    ],
     "extraResources": [
       {
         "from": "src/static",

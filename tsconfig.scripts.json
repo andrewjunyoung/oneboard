@@ -1,0 +1,17 @@
+{
+  // Type-checks the CJK tooling (oracle, scripts and tests). Run with: npm run typecheck:cjk
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "jsx": "preserve",
+    "types": ["node"],
+    "skipLibCheck": true
+  },
+  "include": ["src/cjk/**/*.ts", "src/cjk/types/*.tsx", "scripts/cjk/*.ts", "tests/*.ts"]
+}

@@ -6,9 +6,9 @@ export enum Stroke {
   hooked,
 }
 
-export type keystroke = string; // Assert length 1.
+export type keystroke = string;
 
-export type Sinogram = string; // Assert length 1.
+export type Sinogram = string;
 
 export type Pinyin = string;
 

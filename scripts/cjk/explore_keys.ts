@@ -1,27 +1,18 @@
 #!/usr/bin/env -S npx tsx
-/**
- * Explores uses for the 1 and 2 keys, alone and in combination. Every option is
- * rebuilt with the real gen-dict + smol pass and scored with all chars equal.
- *
- *   npx tsx scripts/cjk/explore_keys.ts            Singles, then the full grid
- *   npx tsx scripts/cjk/explore_keys.ts --top 30
- *
- * Dimensions:
- *   repeat  what 2 does: text (today: a repeated 2+ key unit), tok (a token equal to
- *           the one before it), back (a token equal to any earlier one), with or
- *           without the text rule as well, or none (2 is free, triples keep ").
- *   one     what 1 does: stroke (today: ㇉), or free (㇉ types as v).
- *   k1, k2  a component abbreviated to the free 1 or 2 key.
- *   skip    1 as a skip key for chars over the goal: the first a keys, 1, the last b.
- *
- * Writes outputs/analysis/key_options.csv.
- */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { formatCsv } from "../../src/cjk/src/csv.ts";
-import { compressDuplications, genDict, KEY_RULES, MULTI_TOKEN_ABBREVIATIONS, normalizeKey, shortenKeys, SKIP_KEY } from "../../src/cjk/index.ts";
+import { formatCsv } from "../../src/cjk/csv.ts";
+import {
+  compressDuplications,
+  genDict,
+  KEY_RULES,
+  MULTI_TOKEN_ABBREVIATIONS,
+  normalizeKey,
+  shortenKeys,
+  SKIP_KEY,
+} from "../../src/cjk/index.ts";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const OUT = join(ROOT, "outputs/analysis/key_options.csv");
@@ -33,14 +24,19 @@ const len = (s: string) => [...s].length;
 const escape = (s: string) => s.replace(/[\\^$.*+?()[\]{}|/-]/g, "\\$&");
 const typed = (code: string) => len(normalizeKey("_" + code)) - 1;
 
-// Components worth a single key, from find_radicals.ts.
 const COMPONENTS: Record<string, string> = {
-  "=.o": "一口", "0.=": "士", "a.=": "亼", "h.=": "廿", "-/-": "疒", "9\\'": "夂", "nh": "罒皿", "//r": "斤",
+  "=.o": "一口",
+  "0.=": "士",
+  "a.=": "亼",
+  "h.=": "廿",
+  "-/-": "疒",
+  "9\\'": "夂",
+  "nh": "罒皿",
+  "//r": "斤",
 };
 
 const triplesOnly = (s: string) => s.replace(/(.{2,}|.)\1\1/gu, '$1"');
 
-/** 2 for a token (2+ typed keys) that repeats the previous token, or any earlier one. */
 function repeatTokens(back: boolean) {
   return (tokens: string[]) => {
     const seen: string[] = [];
@@ -54,7 +50,6 @@ function repeatTokens(back: boolean) {
   };
 }
 
-/** ㇉ (1) types as v, freeing 1. */
 const freeOne = (tokens: string[]) => tokens.map(t => t.replace(/1/g, "v"));
 
 const abbreviation = (run: string, target: string): [RegExp, string] => [
@@ -77,7 +72,9 @@ function build(o: Option) {
   if (o.repeat.startsWith("back")) steps.push(repeatTokens(true));
   KEY_RULES.tokens = steps.length ? (t => steps.reduce((acc, f) => f(acc), t)) : undefined;
   KEY_RULES.compress = o.repeat === "text" || o.repeat.endsWith("+text") ? compressDuplications : triplesOnly;
-  const pushed = [o.k1 && abbreviation(o.k1, "1"), o.k2 && abbreviation(o.k2, "2")].filter(Boolean) as [RegExp, string][];
+  const pushed: [RegExp, string][] = [];
+  if (o.k1) pushed.push(abbreviation(o.k1, "1"));
+  if (o.k2) pushed.push(abbreviation(o.k2, "2"));
   MULTI_TOKEN_ABBREVIATIONS.push(...pushed);
   try {
     const dict = quiet(() => genDict());
@@ -91,11 +88,6 @@ function build(o: Option) {
   }
 }
 
-/**
- * Gives each char over the goal a skip key: its first a keys, 1, then its last b
- * (a trailing T stays). Shapes are tried in order; a skip key is only used if no
- * other char gets it or already has it.
- */
 function skipKeys(dict: string[][], smol: string[][], shapes: string): string[][] {
   const full = new Map(dict.map(([key, char]) => [char, key]));
   const taken = new Set(smol.map(([key]) => key));
@@ -113,7 +105,11 @@ function skipKeys(dict: string[][], smol: string[][], shapes: string): string[][
       proposals.get(skip)!.push(char);
     }
     const assigned = new Map<string, string>();
-    for (const [skip, cs] of proposals) if (cs.length === 1 && !taken.has(skip)) { assigned.set(cs[0], skip); taken.add(skip); }
+    for (const [skip, cs] of proposals) {
+      if (cs.length !== 1 || taken.has(skip)) continue;
+      assigned.set(cs[0], skip);
+      taken.add(skip);
+    }
     result = result.map(([key, char, tag]) => [assigned.get(char) ?? key, char, tag]);
   }
   return result;
@@ -136,28 +132,41 @@ function score(smol: string[][]) {
 }
 
 const label = (o: Option) => [
-  `2=${o.repeat}`, `1=${o.one}`, o.k1 && `${COMPONENTS[o.k1]}→1`, o.k2 && `${COMPONENTS[o.k2]}→2`, o.skip && `skip(${o.skip})`,
+  `2=${o.repeat}`,
+  `1=${o.one}`,
+  o.k1 && `${COMPONENTS[o.k1]}→1`,
+  o.k2 && `${COMPONENTS[o.k2]}→2`,
+  o.skip && `skip(${o.skip})`,
 ].filter(Boolean).join("  ");
 
 function main(): void {
   const { values: args } = parseArgs({ options: { top: { type: "string", default: "25" } } });
   const top = parseInt(args.top!, 10);
-  const base: Option = { repeat: "text", one: "stroke", k1: "", k2: "", skip: "3,1|2,2" };  // As gen-dict does today
+  const base: Option = { repeat: "text", one: "stroke", k1: "", k2: "", skip: "3,1|2,2" };
   const baseline = score(build(base));
-  const fmt = (s: ReturnType<typeof score>) =>
-    `${s.mean.toFixed(3)}  ${String(s.over).padStart(4)} (${String(s.over - baseline.over).padStart(4)})  ${String(s.shared - baseline.shared).padStart(4)}`;
-  console.log(`baseline: mean ${baseline.mean.toFixed(3)}, ${baseline.over} over ${GOAL}, ${baseline.shared} chars on shared keys`);
+  const fmt = (s: ReturnType<typeof score>) => {
+    const over = String(s.over).padStart(4);
+    const overDelta = String(s.over - baseline.over).padStart(4);
+    const sharedDelta = String(s.shared - baseline.shared).padStart(4);
+    return `${s.mean.toFixed(3)}  ${over} (${overDelta})  ${sharedDelta}`;
+  };
+  const baselineMean = baseline.mean.toFixed(3);
+  console.log(`baseline: mean ${baselineMean}, ${baseline.over} over ${GOAL}, ${baseline.shared} chars on shared keys`);
 
   const repeats = ["text", "none", "tok", "back", "tok+text", "back+text"];
   const skips = ["", "3,1", "2,2", "3,1|2,2", "3,1|2,2|2,1|1,2"];
   const comps = ["", ...Object.keys(COMPONENTS)];
 
   const options: Option[] = [];
-  for (const repeat of repeats) for (const one of ["stroke", "free"]) for (const skip of skips) {
-    for (const k1 of one === "free" && !skip ? comps : [""]) {
-      for (const k2 of repeat === "none" ? comps : [""]) {
-        if (k1 && k1 === k2) continue;
-        options.push({ repeat, one, k1, k2, skip });
+  for (const repeat of repeats) {
+    for (const one of ["stroke", "free"]) {
+      for (const skip of skips) {
+        for (const k1 of one === "free" && !skip ? comps : [""]) {
+          for (const k2 of repeat === "none" ? comps : [""]) {
+            if (k1 && k1 === k2) continue;
+            options.push({ repeat, one, k1, k2, skip });
+          }
+        }
       }
     }
   }
@@ -166,15 +175,18 @@ function main(): void {
 
   const header = "option                                              mean   over (Δ)     Δshared";
   const show = (rows: typeof results) => rows.forEach(({ o, s }) => console.log(`${label(o).padEnd(50)}  ${fmt(s)}`));
-  const isSingle = (o: Option) =>
-    [o.repeat !== "text", o.one !== "stroke" || !!o.k1, !!o.k2, !!o.skip].filter(Boolean).length <= 1 && !(o.k2 && o.repeat !== "none");
+  const isSingle = (o: Option) => {
+    const changes = [o.repeat !== "text", o.one !== "stroke" || !!o.k1, !!o.k2, !!o.skip];
+    return changes.filter(Boolean).length <= 1 && !(o.k2 && o.repeat !== "none");
+  };
   console.log("\nSingle changes:\n" + header);
   show(results.filter(r => isSingle(r.o) || (r.o.repeat === "none" && r.o.k2 && r.o.one === "stroke" && !r.o.skip))
     .sort((a, b) => a.s.over - b.s.over || a.s.mean - b.s.mean));
   console.log(`\nBest ${top} combinations (no new shared keys), by over ${GOAL}:\n` + header);
-  show(results.filter(r => r.s.shared <= baseline.shared).sort((a, b) => a.s.over - b.s.over || a.s.mean - b.s.mean).slice(0, top));
+  const noNewShared = () => results.filter(r => r.s.shared <= baseline.shared);
+  show(noNewShared().sort((a, b) => a.s.over - b.s.over || a.s.mean - b.s.mean).slice(0, top));
   console.log(`\nBest ${top} by mean:\n` + header);
-  show(results.filter(r => r.s.shared <= baseline.shared).sort((a, b) => a.s.mean - b.s.mean || a.s.over - b.s.over).slice(0, top));
+  show(noNewShared().sort((a, b) => a.s.mean - b.s.mean || a.s.over - b.s.over).slice(0, top));
 
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, formatCsv([["repeat", "one", "k1", "k2", "skip", "mean", "over", "shared"],

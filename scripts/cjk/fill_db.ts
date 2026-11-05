@@ -1,31 +1,17 @@
 #!/usr/bin/env -S npx tsx
-/**
- * Fills the gaps in char_db that keep chars out of the dicts. Run from src/cjk:
- *
- *   npx tsx scripts/cjk/fill_db.ts --ids <ids.txt> --strokes <stroke.dict.yaml>
- *
- * ids.txt is github.com/cjkvi/cjkvi-ids, stroke.dict.yaml is github.com/rime/rime-stroke.
- * Blanks are filled, and two kinds of broken composition are repaired: parts with no
- * token (which leave the char untypeable) are expanded, and compositions that use 竹
- * as a placeholder where the char has none (所, 叟) are rebuilt from the IDS.
- * Run update-encoding and gen-dict afterwards.
- */
 import { appendFileSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { formatCsv, isNA, readCsv, writeCsv, type Row } from "../../src/cjk/src/csv.ts";
-import { commonChars, isStrokes } from "../../src/cjk/src/sinograms.ts";
-import { chars, cpLen, lines } from "../../src/cjk/src/text.ts";
+import { formatCsv, isNA, readCsv, writeCsv, type Row } from "../../src/cjk/csv.ts";
+import { commonChars, isStrokes } from "../../src/cjk/sinograms.ts";
+import { chars, cpLen, lines } from "../../src/cjk/text.ts";
 
 const DATA = fileURLToPath(new URL("../../data/", import.meta.url));
 
-// Stroke spelled as the token for that stroke, for components with no usable IDS.
 const STROKE_TOKENS: Record<string, string> = { "-": "一", i: "丨", j: "丿", l: "丶", v: "乛" };
 
-// Components cjkvi-ids lists as atomic, but which are built from existing tokens.
 const EXTRA_IDS = new Map<string, string>([["衤", "⿰礻丶"]]);
 
-/** cjkvi-ids lines: U+88AB<tab>被<tab>⿰衤皮[GJK]<tab>..., minus the region tags. */
 function loadIds(path: string): Map<string, string[]> {
   const ids = new Map<string, string[]>();
   for (const line of lines(readFileSync(path, "utf-8"))) {
@@ -35,11 +21,6 @@ function loadIds(path: string): Map<string, string[]> {
   return ids;
 }
 
-/**
- * rime-stroke lines: 被<tab>nzspnzs.... Chars with several readings list the
- * CNS11643 (Taiwan) one first, then the PRC one, which is the one we want: it
- * matches char_db 2.8x as often, and the CNS one often splits strokes (这, 对, 时).
- */
 function loadStrokes(path: string): Map<string, string> {
   const spelling: Record<string, string> = { h: "-", s: "i", p: "j", n: "l", z: "v" };
   const readings = new Map<string, Set<string>>();
@@ -90,10 +71,8 @@ for (const row of rows) {
 
 const spelledInStrokes = new Map<string, number>();
 
-// 竹 written as a component of chars that don't contain it, per their IDS.
 const BAMBOO = new Set(["竹", "⺮", "𥫗"]);
 
-/** Whether a char's IDS contains bamboo anywhere, or undefined if it has no IDS. */
 function hasBamboo(char: string, parents = new Set<string>()): boolean | undefined {
   const variants = (ids.get(char) ?? []).filter(v => v !== char);
   if (!variants.length || parents.has(char)) return undefined;
@@ -104,7 +83,6 @@ function hasBamboo(char: string, parents = new Set<string>()): boolean | undefin
 const falseBamboo = new Set(rows.filter(r => !isNA(r.composition) && r.composition.includes("竹")
   && !BAMBOO.has(r.character) && hasBamboo(r.character) === false).map(r => r.character));
 
-/** Expands a char down to tokens, or spells it in strokes if its IDS doesn't get there. */
 function expand(char: string, parents: Set<string>): string | null {
   if (tokens.has(char)) return char;
   if (parents.has(char)) return null;
@@ -145,7 +123,6 @@ for (const char of required) {
   else if (!recorded.has(char)) newDecompositions.push([char, source]);
 }
 
-// Rebuild false-bamboo compositions, then expand any part that has no token.
 const rebuilt: string[] = [], expanded: string[] = [], stillUntypeable: string[] = [];
 for (const row of rows) {
   if (isNA(row.composition)) continue;
@@ -167,7 +144,7 @@ for (const row of rows) {
 }
 
 writeCsv(DATA + "char_db.csv", header, rows);
-appendFileSync(DATA + "decomposition_db.csv", formatCsv(newDecompositions, "\n"));  // Rewriting would drop stray cells
+appendFileSync(DATA + "decomposition_db.csv", formatCsv(newDecompositions, "\n"));
 
 console.log(`char_db: ${rows.length} rows; filled ${strokesFilled} strokes, ${compositionsFilled} compositions`);
 console.log(`No strokes (${noStrokes.length}): ${noStrokes.join("")}`);

@@ -1,6 +1,6 @@
 #!/usr/bin/env -S npx tsx
 import { readFileSync } from "node:fs";
-import { isMain, lines, replaceAll } from "../../src/cjk/src/text.ts";
+import { isMain, lines, replaceAll } from "../../src/cjk/text.ts";
 
 function checkDuplicates(filename: string, ...tokens: string[]): boolean {
   const rows = lines(readFileSync(filename, "utf-8")).map(line => line.trim()).filter(Boolean);

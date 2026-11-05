@@ -1,8 +1,5 @@
 import { fileURLToPath } from "node:url";
 
-// String and number helpers. Keys and chars can be astral (e.g. 𠃍), so lengths,
-// slices and sorting work on code points, not UTF-16 units.
-
 export const chars = (s: string): string[] => Array.from(s);
 
 export const cpLen = (s: string): number => {

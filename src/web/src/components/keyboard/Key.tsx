@@ -1,9 +1,9 @@
-export function isCombiningCharacter(text) {
+export function isCombiningCharacter(text: string | null | undefined): boolean {
   const ranges = [
-    [0x0300, 0x036f], // Combining Diacritical Marks
-    [0x1ab0, 0x1aff], // Combining Diacritical Marks Extended
-    [0x1dc0, 0x1dff], // Combining Diacritical Marks Supplement
-    [0x20d0, 0x20ff], // Combining Diacritical Marks for Symbols
+    [0x0300, 0x036f],
+    [0x1ab0, 0x1aff],
+    [0x1dc0, 0x1dff],
+    [0x20d0, 0x20ff],
   ];
 
   if (!text || text.length === 0) return false;

@@ -1,12 +1,14 @@
 import { useState, useEffect, forwardRef, useImperativeHandle } from "react";
 import KeyboardLegend from "./KeyboardLegend";
 import { loadKeylayoutFile } from "./parser";
+import type { ParsedKeylayout } from "./parser";
 import {
   getKeyOutputForLayer,
   getModifierString,
   findDeadKeySequence,
   isKeyDead,
 } from "./Keylayout";
+import type { KeySequence } from "./Keylayout";
 import { isCombiningCharacter } from "./Key";
 import "./Keyboard.css";
 
@@ -19,41 +21,42 @@ interface KeyProps {
   code?: number;
 }
 
+interface KeyboardKeyProps {
+  code: number;
+  width?: number;
+  height?: number;
+  className?: string;
+}
+
 interface KeyboardHandle {
   searchKeyOutput: (query: string) => void;
 }
 
 const Keyboard = forwardRef<KeyboardHandle, {}>((props, ref) => {
-  // Keyboard display properties.
-  const [keylayout, setKeylayout] = useState<any>(null);
+  const [keylayout, setKeylayout] = useState<ParsedKeylayout | null>(null);
   const [availableStates, setAvailableStates] = useState<string[]>([]);
   const [layer, setLayer] = useState(4);
-  // Options the user can configure.
   const [seeEverything, setSeeEverything] = useState(false);
   const [currState, setCurrState] = useState<string>("");
-  // Key presses.
   const [altPressed, setAltPressed] = useState(false);
   const [controlPressed, setControlPressed] = useState(false);
   const [shiftPressed, setShiftPressed] = useState(false);
-  // Search bar properties
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchResult, setSearchResult] = useState(null);
+  const [searchResult, setSearchResult] = useState<KeySequence | null>(null);
 
-  // Uninteresting wrapper functions
-  const getKeyOutput = (code) => {
+  const getKeyOutput = (code: number) => {
     return getKeyOutputForLayer(keylayout, currState, layer, code);
   };
-  const checkIsDeadKey = (code) => {
+  const checkIsDeadKey = (code: number) => {
     return isKeyDead(keylayout, currState, layer, code);
   };
-  const handleKeyDown = (event) => {
+  const handleKeyDown = (event: KeyboardEvent) => {
     handleKeyPress(event, true);
   };
-  const handleKeyUp = (event) => {
+  const handleKeyUp = (event: KeyboardEvent) => {
     handleKeyPress(event, false);
   };
 
-  // Actual constants
   const keyboardLayout = {
     numberRow: [50, 18, 19, 20, 21, 23, 22, 26, 28, 25, 29, 27, 24],
     topRow: [12, 13, 14, 15, 16, 17, 32, 34, 31, 35, 33, 30],
@@ -61,13 +64,12 @@ const Keyboard = forwardRef<KeyboardHandle, {}>((props, ref) => {
     bottomRow: [6, 7, 8, 9, 11, 45, 46, 43, 47, 44],
   };
 
-  const collectStates = (keylayout) => {
+  const collectStates = (keylayout: ParsedKeylayout | null) => {
     if (!keylayout) return [];
 
     const states = new Set<string>();
 
-    // Add states from actions
-    Object.values(keylayout.actions).forEach((action: any) => {
+    Object.values(keylayout.actions).forEach((action) => {
       action.forEach((condition) => {
         if (condition.next) states.add(condition.next);
         if (condition.state && condition.state !== "none")
@@ -75,7 +77,6 @@ const Keyboard = forwardRef<KeyboardHandle, {}>((props, ref) => {
       });
     });
 
-    // Add states from terminators
     keylayout.terminators.forEach((terminator) => {
       if (terminator.state) states.add(terminator.state);
     });
@@ -83,7 +84,7 @@ const Keyboard = forwardRef<KeyboardHandle, {}>((props, ref) => {
     return Array.from(states).sort();
   };
 
-  const KeyboardKey = ({ code, width = 1, height = 1, className = "" }) => {
+  const KeyboardKey = ({ code, width = 1, height = 1, className = "" }: KeyboardKeyProps) => {
     const keyOutput = getKeyOutput(code);
     const isDead = checkIsDeadKey(code);
     const isCombining = isCombiningCharacter(keyOutput);
@@ -106,7 +107,6 @@ const Keyboard = forwardRef<KeyboardHandle, {}>((props, ref) => {
       );
     }
 
-    // For seeEverything mode
     const layers = [1, 2, 3, 4];
     const keyIsDeadLayers = layers.map((layer) =>
       isKeyDead(keylayout, currState, layer, code)
@@ -116,12 +116,11 @@ const Keyboard = forwardRef<KeyboardHandle, {}>((props, ref) => {
       getKeyOutputForLayer(keylayout, currState, layer, code)
     );
 
-    // Map of layer index to position class. Note the 1-offset.
-    const regionPositions = {
-      0: "nw", // Layer 1
-      1: "se", // Layer 2
-      2: "ne", // Layer 3
-      3: "sw", // Layer 4
+    const regionPositions: Record<number, string> = {
+      0: "nw",
+      1: "se",
+      2: "ne",
+      3: "sw",
     };
 
     return (
@@ -146,7 +145,7 @@ const Keyboard = forwardRef<KeyboardHandle, {}>((props, ref) => {
     );
   };
 
-  const FixedKey = ({ children, width = 1, height = 1, className = "" }) => (
+  const FixedKey = ({ children, width = 1, height = 1, className = "" }: KeyProps) => (
     <div
       className={`key ${className}`}
       style={{
@@ -158,7 +157,7 @@ const Keyboard = forwardRef<KeyboardHandle, {}>((props, ref) => {
     </div>
   );
 
-  function findKeyByOutput(searchOutput) {
+  function findKeyByOutput(searchOutput: string): KeySequence | null {
     if (!keylayout) return null;
 
     for (const indexKey in keylayout.keyMaps) {
@@ -206,7 +205,7 @@ const Keyboard = forwardRef<KeyboardHandle, {}>((props, ref) => {
     setSearchResult(result);
   };
 
-  function handleKeyPress(event, isDown) {
+  function handleKeyPress(event: KeyboardEvent, isDown: boolean) {
     switch (event.key) {
       case "Alt":
         setAltPressed(isDown);
@@ -230,7 +229,7 @@ const Keyboard = forwardRef<KeyboardHandle, {}>((props, ref) => {
   }, []);
 
   useEffect(() => {
-    var layer = 4;
+    let layer = 4;
     if (shiftPressed) {
       layer = 1;
       if (altPressed) {
@@ -241,7 +240,6 @@ const Keyboard = forwardRef<KeyboardHandle, {}>((props, ref) => {
         layer = 2;
       }
     }
-    // Control overrides all other keys
     if (controlPressed) {
       layer = 6;
     }
@@ -315,7 +313,6 @@ const Keyboard = forwardRef<KeyboardHandle, {}>((props, ref) => {
           </div>
         </div>
 
-        {/* Function row */}
         <div className="keyboard-row">
           <FixedKey className="function-key">Esc</FixedKey>
           <div className="key-spacer"></div>
@@ -380,7 +377,6 @@ const Keyboard = forwardRef<KeyboardHandle, {}>((props, ref) => {
           </FixedKey>
         </div>
 
-        {/* Space Row */}
         <div className="keyboard-row">
           <FixedKey
             width={1.5}

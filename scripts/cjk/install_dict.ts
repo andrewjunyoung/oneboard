@@ -1,38 +1,30 @@
 #!/usr/bin/env -S npx tsx
-/**
- * Installs the generated dicts into Google Japanese Input, with no manual import.
- *
- *   npx tsx scripts/cjk/install_dict.ts             Install the default targets
- *   npx tsx scripts/cjk/install_dict.ts --dry-run   Show what would change
- *   npx tsx scripts/cjk/install_dict.ts --rollback  Restore the latest backup
- *   npx tsx scripts/cjk/install_dict.ts --target "My dict=smol_dict.txt"
- *
- * user_dictionary.db is an undocumented protobuf, so only the entries of the named
- * dictionaries are replaced: every other byte is kept. The target dictionaries must
- * already exist. The old file is backed up first, and the IME's converter is
- * restarted afterwards so that it loads the new entries.
- */
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { grouped, isMain, lines } from "../../src/cjk/src/text.ts";
+import { grouped, isMain, lines } from "../../src/cjk/text.ts";
 
 const DB = join(homedir(), "Library/Application Support/Google/JapaneseInput/user_dictionary.db");
 const BACKUPS = join(homedir(), "Library/Application Support/Oneboard/dict_backups");
 const OUTPUT = fileURLToPath(new URL("../../outputs/dicts/", import.meta.url));
 const CONVERTER = "GoogleJapaneseInputConverter";
 
-// What's installed today: dictionary name = file in outputs/dicts.
-// smol_dict.txt: each char's shortest key only (plus skip keys and single-key chars), so a
-// key reaches its char exactly. ime_dict.txt (every full key as well) is the alternative.
 const DEFAULT_TARGETS = ["26NOV01=smol_dict.txt", "Stroke=stroke_dict.txt"];
 
 const POS_CODES: Record<string, number> = { "名詞": 1 };
 
-// Field numbers in the protobuf. Storage holds dictionaries, which hold entries.
 const STORAGE_DICTIONARY = 2;
 const DICTIONARY_NAME = 3, DICTIONARY_ENTRY = 4;
 const ENTRY_KEY = 1, ENTRY_VALUE = 2, ENTRY_COMMENT = 4, ENTRY_POS = 5;
@@ -49,8 +41,8 @@ export interface Entry {
 interface Field {
   number: number;
   wire: number;
-  raw: Buffer;      // The whole field, tag included
-  payload: Buffer;  // The value bytes, without any length prefix
+  raw: Buffer;
+  payload: Buffer;
 }
 
 function readVarint(buf: Buffer, start: number): [number, number] {
@@ -58,7 +50,7 @@ function readVarint(buf: Buffer, start: number): [number, number] {
   for (;;) {
     if (i >= buf.length) throw new Error("truncated varint");
     const byte = buf[i++];
-    value += (byte & 0x7f) * scale;  // Large ids lose precision, but they're only ever copied raw
+    value += (byte & 0x7f) * scale;
     scale *= 128;
     if (byte < 0x80) return [value, i];
   }
@@ -138,7 +130,6 @@ export function readDictionaries(db: Buffer): Map<string, Entry[]> {
   ]));
 }
 
-/** db with one dictionary's entries swapped, and every other byte unchanged. */
 export function replaceEntries(db: Buffer, name: string, entries: Entry[]): Buffer {
   const matches = dictionariesIn(db).filter(dictionary => dictionaryName(dictionary) === name);
   if (matches.length !== 1) {
@@ -152,7 +143,6 @@ export function replaceEntries(db: Buffer, name: string, entries: Entry[]): Buff
   }));
 }
 
-/** A generated dict: key, char, part of speech and comment, tab separated. */
 export function parseDictFile(text: string, path = "dict"): Entry[] {
   return lines(text).map((line, i) => {
     const [key, value, tag, comment = ""] = line.split("\t");
@@ -171,9 +161,12 @@ function parseTarget(target: string): [name: string, path: string] {
 const toLookup = (entries: Entry[]) => new Set(entries.map(e => `${e.key}\t${e.value}\t${e.comment}`));
 
 function describeChange(name: string, before: Entry[], after: Entry[]): string {
-  const old = toLookup(before), updated = toLookup(after);
-  const added = [...updated].filter(e => !old.has(e)).length, removed = [...old].filter(e => !updated.has(e)).length;
-  return `${name}: ${grouped(before.length)} -> ${grouped(after.length)} entries (+${grouped(added)} -${grouped(removed)})`;
+  const old = toLookup(before);
+  const updated = toLookup(after);
+  const added = [...updated].filter(e => !old.has(e)).length;
+  const removed = [...old].filter(e => !updated.has(e)).length;
+  const counts = `${grouped(before.length)} -> ${grouped(after.length)} entries`;
+  return `${name}: ${counts} (+${grouped(added)} -${grouped(removed)})`;
 }
 
 function backup(db: string, backups: string): string {
@@ -188,7 +181,6 @@ function backup(db: string, backups: string): string {
 const listBackups = (backups: string): string[] =>
   existsSync(backups) ? readdirSync(backups).filter(f => f.endsWith(".db")).sort().map(f => join(backups, f)) : [];
 
-/** Swaps the file in atomically, then checks what actually landed on disk. */
 function writeDb(db: string, bytes: Buffer): void {
   const temp = `${db}.oneboard.tmp`;
   writeFileSync(temp, bytes, { mode: statSync(db).mode });
@@ -224,7 +216,9 @@ function install(db: string, backups: string, targets: string[], dryRun: boolean
 
   const result = readDictionaries(updated);
   for (const [name, entries] of expected) {
-    if (result.get(name)?.length !== entries.length) throw new Error(`"${name}" didn't survive re-parsing; nothing written`);
+    if (result.get(name)?.length !== entries.length) {
+      throw new Error(`"${name}" didn't survive re-parsing; nothing written`);
+    }
   }
   if (result.size !== current.size) throw new Error("dictionary count changed; nothing written");
 
@@ -254,11 +248,11 @@ function main(): void {
     options: {
       db: { type: "string", default: DB },
       backups: { type: "string", default: BACKUPS },
-      target: { type: "string", multiple: true },  // name=file, relative to outputs/dicts
+      target: { type: "string", multiple: true },
       "dry-run": { type: "boolean", default: false },
       rollback: { type: "boolean", default: false },
-      from: { type: "string" },  // With --rollback: a specific backup, not the latest
-      list: { type: "boolean", default: false },  // Show the available backups
+      from: { type: "string" },
+      list: { type: "boolean", default: false },
       "no-restart": { type: "boolean", default: false },
     },
   });

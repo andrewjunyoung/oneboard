@@ -1,0 +1,1235 @@
+Layout marker: keys that only differ by their leading marker: 40
+  none dropped its marker · kept: 玥 _j-9; 青 |j-9
+  none dropped its marker · kept: 亓 |-h, 开 |-h; 井 )-h
+  none dropped its marker · kept: 丁 |-i · (𠃍 -i=, 𠃌 -i= has the bare key)
+  none dropped its marker · kept: 扪 _ju; 击 )ju
+  none dropped its marker · kept: 扒 _j8, 刊 _j8; 平 )j8
+  none dropped its marker · kept: 枳 _mo8, 剌 _mo8; 柬 )mo8
+  none dropped its marker · kept: 束 )mo; 杏 |mo
+  none dropped its marker · kept: 荆 _h-h8; 荊 |h-h8
+  none dropped its marker · kept: 雀 |yjd; 惟 _yjd
+  none dropped its marker · kept: 闲 )um; 宋 |um
+  none dropped its marker · kept: 闳 )ur'q; 宏 |ur'q
+  none dropped its marker · kept: 闾 )uoo; 宫 |uoo
+  none dropped its marker · kept: 阛 )unh2ola; 寰 |unh2ola
+  none dropped its marker · kept: 阁 )ug\'o; 客 |ug\'o
+  none dropped its marker · kept: 旰 _ej; 旱 |ej
+  none dropped its marker · kept: 杲 |em; 果 )em
+  none dropped its marker · kept: 貝 |b8 · (贝 b8= has the bare key)
+  none dropped its marker · kept: 景 |e2oy; 晾 _e2oy
+  none dropped its marker · kept: 暈 |en70T; 暉 _en70T
+  none dropped its marker · kept: 晕 |en70; 晖 _en70
+  none dropped its marker · kept: 呐 _ona; 呙 |ona
+  none dropped its marker · kept: 呗 _ob8; 员 |ob8
+  none dropped its marker · kept: 只 |o8; 叭 _o8
+  none dropped its marker · kept: 屺 _iucv; 岂 |iucv
+  none dropped its marker · kept: 午 |f0 · (牛 f0= has the bare key)
+  化 a7= dropped its marker · kept: 仑 |a7
+  none dropped its marker · kept: 翕 |a-ov22; 翖 _a-ov22
+  none dropped its marker · kept: 旭 _9'e; 旮 |9'e
+  none dropped its marker · kept: 勺 )g\ · (夕 g\= has the bare key)
+  none dropped its marker · kept: 凤 )/s4 · (殳 /s4 has the bare key)
+  none dropped its marker · kept: 录 |c-i2a; 隶 )c-i2a
+  none dropped its marker · kept: 鷿 |c/o2h0/dT; 鸊 _c/o2h0/dT
+  none dropped its marker · kept: 弔 )csi; 引 _csi
+  none dropped its marker · kept: 习 )v2 · (彐 v2= has the bare key)
+  none dropped its marker · kept: 标 _m5; 柰 |m5
+  none dropped its marker · kept: 另 |op'; 叻 _op'
+  none dropped its marker · kept: 户 |\c/ · (戶 \c/ has the bare key)
+  none dropped its marker · kept: 兄 |ol · (四 ol= has the bare key)
+  none dropped its marker · kept: 匹 )7l · (兂 7l= has the bare key)
+  none dropped its marker · kept: 枞 _maa; 來 )maa
+
+Skip key [3, 1]: nobody new gets it: 21
+  r-/sd: wanted by 銎, 鞏
+  0-2sd: wanted by 螯, 鏊
+  rvas8: wanted by 顑, 顣
+  ad/s8: wanted by 锧, 鑕
+  fwisd: wanted by 鳘, 緐
+  aigsd: wanted by 絛, 鞗
+  /s/so: wanted by 颱, 颳
+  2/2sd: wanted by 癱, 瘋, 癢, 瘺
+  2/2s8: wanted by 瘌, 癩, 瘉
+  2/2sy: wanted by 癒, 癮, 癔
+  2/2s/: wanted by 痧, 瘍, already 疡's key
+  2/2so: wanted by 痂, 疴
+  8nisdT: wanted by 鷩, 鱉
+  u-hsa: wanted by 蹇, 褰
+  c/osa: wanted by 躄, 襞
+  c/osd: wanted by 鐾, 䴙, 繴
+  qvisd: wanted by 鞪, 蝥, 鍪, 鹜
+  ydgsoT: wanted by 絡, 綹
+  ydgso: wanted by 络, 绺
+  yd2s0T: wanted by 繂, 縴
+  2/2s4: wanted by 癜, already 疫's key
+
+Skip key [2, 2]: nobody new gets it: 2
+  rvsb8: wanted by 顑, 顣
+  adsb8: wanted by 锧, 鑕
+
+Single key: the single-key char wins, the old owners move to d: 34
+  1: 说 wins, 言 訁 讠 → d1
+  2: 就 wins, 二 亠 冫 → d2
+  4: 对 wins, 又 廴 → d4
+  e: 时 wins, 日 → de
+  o: 国 wins, 口 → do
+  r: 不 wins, 厂 丆 → dr
+  t: 地 wins, 土 → dt
+  u: 出 wins, 门 凵 → du
+  v: 了 wins, 那 → dv
+  y: 经 wins, 小 𫶧 心 忄 𭕄 → dy
+  0: 过 wins, 十 𬺰 → d0
+  3: 所 wins, 三 氵 → d3
+  7: 能 wins, 匕 匚 七 → d7
+  8: 来 wins, 刂 八 リ 丷 → d8
+  9: 有 wins, 月 → d9
+  b: 道 wins, 目 → db
+  g: 你 wins, 勹 → dg
+  h: 要 wins, 丌 卄 艹 → dh
+  i: 他 wins, 𠄌 丨 亅 → di
+  j: 我 wins, 干 𰀁 扌 → dj
+  m: 和 wins, 木 朩 → dm
+  p: 为 wins, 刀 → dp
+  q: 会 wins, 厶 龴 → dq
+  x: 这 wins, 㐅 乂 → dx
+  5: 种 wins, 示 礻 → d5
+  6: 在 wins, 田 → d6
+  c: 的 wins, コ ユ → dc
+  f: 后 wins, 卜 𠂉 → df
+  k: 可 wins, 大 → dk
+  l: 到 wins, 儿 → dl
+  n: 以 wins, 冂 冖 → dn
+  s: 是 wins, 收 → ds
+  w: 行 wins, 乜 → dw
+  z: 也 wins, 女 → dz
+
+smol_dict.txt: shared keys (all kept as candidates): 66
+  ): 子 卫 孑
+  )2/: 疗 疖
+  )c0: 丑 肀
+  )g: 勻 匀
+  -: 乛 一
+  -i=: 𠃍 𠃌
+  /s: 几 𠘨
+  \: 丶 乀
+  _/: 稅 税
+  _1: 讹 论
+  _1-T: 訂 订
+  _18T: 說 説
+  _3: 汲 沒
+  _3o: 泗 況
+  _5: 禎 祯
+  _9: 脫 脱
+  _9g: 朐 胊
+  _9v: 胪 臚
+  _\: 郞 郎
+  _\v: 逮 逯
+  _a: 仵 件
+  _ad8T: 釟 釗
+  _adT: 銳 鋭
+  _adyT: 鈔 鉍
+  _af: 侦 偵
+  _j: 摇 搖
+  _j-: 瑶 瑤
+  _j8: 扒 刊
+  _l: 腌 醃
+  _mf: 楨 桢
+  _mo: 枳 剌
+  _muT: 欄 栏
+  _n: 刚 剛
+  _ni: 帧 幀
+  _od: 蛻 蜕
+  _wT: 駝 驼
+  _y8: 悅 悦
+  _yT: 缝 縫
+  a3: 仨 众
+  d0: 十 𬺰
+  d7: 匕 匚 七
+  d8: 刂 八 リ
+  dc: コ ユ
+  dh: 丌 卄
+  di: 𠄌 丨 亅
+  dj: 干 𰀁
+  dr: 厂 丆
+  du: 门 凵
+  dx: 㐅 乂
+  dy: 小 𫶧 心
+  fd|: ⺮ 𥫗
+  fnxT: 鹵 卣
+  i-=: 𠃊 乚
+  j-=: 𠃋 王
+  r-: 乙 工
+  vi=: 卩 了 𠄐
+  |: 亓 开
+  |8o: 兌 兑
+  |\: 導 导
+  |f: 肯 肻
+  |fb: 贞 貞
+  |h: 茲 兹
+  |h-: 菫 堇
+  |he: 菒 菓
+  |hn: 茔 苒
+  |o/: 呂 膂
+
+stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1061
+  ----iv-: 言 訁
+  ----iv---i: 訏 訐
+  ----iv--i: 計 訂
+  ----iv-/--/\: 詄 䛈
+  ----iv-/--i/\: 誄 誅
+  ----iv-/-/\: 訞 䚺
+  ----iv-/-i/\/v: 誘 䛢
+  ----iv-/-v: 託 訖
+  ----iv-//-i: 訢 䛂
+  ----iv-/\-v: 訡 䚷
+  ----iv-/v\: 訉 訋
+  ----iv-/v\iv-: 詻 詺
+  ----iv-/viv-: 訽 䛇
+  ----iv-/vv\: 設 訯
+  ----iv-\\v/v: 䛎 詑
+  ----iv-\v\\: 悥 訫
+  ----iv-iv---: 詛 詚
+  ----iv-iv--i: 䛅 訷
+  ----iv-iv-/\: 詇 䛊
+  ----iv-v-/\: 訣 訳
+  ----iv-v/\: 訙 訒
+  --/\: 天 夫
+  --/\/iv---v\\\\: 鳺 鴌
+  --/i: 开 井 亓
+  --/v: 无 元
+  --/v/iv---v\\\\: 䲮 䲶
+  --i: 于 干 𰀁 亍
+  --i-: 王 𤣩 龶
+  --i---i: 玕 玗
+  --i--i: 玎 幵
+  --i-/--i: 玝 玤
+  --i-/v--: 青 玥
+  --i-/v\: 麦 玖 㺬 玓
+  --i-\: 玉 玊
+  --i-i-v\: 武 㺳
+  --i-iv---: 㺺 珇
+  --i-iv---/\: 責 珼
+  --i-iviv-: 珊 㺾
+  --i-v/iv-: 珈 玿
+  --i-v\: 式 丟
+  --i/\: 未 示 末
+  --i/\--/\: 祆 䃿
+  --i/\--i/\: 祘 祙
+  --i/\iv-/v: 㖝 唜
+  --i\vv\: 迂 迀
+  --iivii-: 盂 㿻
+  --ivvi: 邗 邘
+  --v: 亏 亐
+  --v\: 专 云
+  --v\/iv--/vv\: 魂 䰟
+  --v\\v\: 运 迃
+  -/: 厂 丆 𠂇
+  -/--v/\iv--: 脣 㫳
+  -/\: 大 丈
+  -/\-/\: 㚐 夶
+  -/\-i: 平 夲
+  -/\/\/\: 㚒 夾
+  -/\\: 太 犬
+  -/\\\v\: 达 迏 迖
+  -/i: 丌 廾
+  -/iv-: 石 右
+  -/iv--: 有 百
+  -/iv---/\: 頁 砆
+  -/iv--i: 㕅 矴
+  -/iv-/--i: 㸴 䂜
+  -/iv-/-v: 矻 矺
+  -/iv-//-i: 斫 厛
+  -/iv-/i\---i-: 碓 䧺
+  -/iv-/v/\: 砍 砜
+  -/iv-/v\: 矾 矽
+  -/iv-/vv\: 砐 砓
+  -/iv-iv/\: 泵 砅
+  -/iv-v/: 䂗 劯 厑
+  -/v: 兀 尢
+  -/v--i-: 尪 尫
+  -/v-iv-iv/--ivii-: 尶 尷
+  -/v/: 历 㔫
+  -/v///\: 豕 尨
+  -/v\: 友 尤 歹
+  -/v\-v: 死 㱙
+  -/v\/vv\: 殁 歿
+  -/vv: 匹 厄
+  -\vi\\\\/i\---i-/iv---v\\\\: 鸖 靍
+  -\vi\\\\iv-i-\vv\: 䢮 䨤
+  -i: 十 丁 丅 𬺰
+  -i-: 工 士 土 扌
+  -i---/v: 抚 坃 抏
+  -i---i-/v--: 埥 掅
+  -i---i-vv\i/\: 㨞 塐
+  -i---i/\: 抹 抺
+  -i---v\: 坛 抟
+  -i--/-i--i-: 捱 堐
+  -i--/-i-/v\-: 㨊 堶
+  -i--/-iv-v\/: 㨔 堿
+  -i--/-iv-v\/\v\\: 撼 㙳
+  -i--/-v/-v\/: 㙎 揻
+  -i--/-viv-iv-i-: 㙧 㩅
+  -i--/\--v: 垮 挎
+  -i--/\-iv-i: 掎 埼
+  -i--/\/-vi//v/\: 撅 㙭
+  -i--/\/\/\: 埉 挾
+  -i--/\iv--v: 掩 埯
+  -i--/i--i/\v\/: 墄 摵
+  -i--/iv---v: 埴 㨁
+  -i--/ivi: 㘵 抪
+  -i--/ivii-/\: 㨎 堧
+  -i--/v: 㒫 扤
+  -i--/v//\/\: 㙇 㧻
+  -i--/v/\: 拢 垅 㧔
+  -i--/v\: 扰 扳 坂 抜
+  -i--/v\\: 拔 坺
+  -i--\/-i: 坪 抨
+  -i--\//\iv--i/\: 撩 㙩
+  -i--\vi\\\\-/ivii: 壖 擩
+  -i--i: 打 圢
+  -i--i-: 扛 圭 扗
+  -i--i---v/\: 㙊 掁
+  -i--i--i--i--/v: 墝 撓
+  -i--i--i\: 持 封
+  -i--i--i\/--i: 㨍 犎
+  -i--i-/\/v\: 堎 掕
+  -i--i-/iv--: 堵 㨋
+  -i--i-\/---i\vv\: 墶 撻
+  -i--i-iv--iv-i--v--: 䵷 鼃
+  -i--i-v-i--iv--i\: 壔 擣
+  -i--i-v\/: 㘽 㦳
+  -i--i\: 寺 圷
+  -i--ii--: 坩 拑
+  -i--ii---/\: 㙋 掑
+  -i--ii---/\v: 堪 揕
+  -i--ii--iv-i-/\: 墴 撗
+  -i--ii-/\: 拱 垬
+  -i--ii-iv---i-: 㨷 墐
+  -i--ii-v-i/\: 堞 揲
+  -i--ii\vv/: 捞 𫭼
+  -i--iiv---i/-v: 㨴 墘
+  -i--iv--/\: 埂 挭
+  -i--iv--i-\-i\: 塼 摶
+  -i--iv--i/\: 㨂 埬
+  -i--iv--i\: 捕 埔
+  -i--iv--v/-v: 堰 揠
+  -i--iv--v\/: 域 掝
+  -i--iv-i: 坷 抲
+  -i--iv-iv/--ivii-: 㩜 壏
+  -i--iv-iv\/-i: 塥 搹
+  -i--iv\/-i/\: 堜 揀
+  -i--iv\\\\-/\\: 䭾 駄
+  -i--iv\\\\-/i: 䭶 馵
+  -i--iv\\\\/\/\: 䭸 駁
+  -i--iv\\\\/v\: 䭵 馰
+  -i--iv\\\\iv-/\: 駚 駛
+  -i--iv\\\\v-/\: 駃 駅
+  -i--ivii--i/\: 塛 搮
+  -i--ivii-iv---i: 墰 撢
+  -i--v\-i-: 垤 挃
+  -i--viv: 坉 扽
+  -i--vv\: 㧚 瓨
+  -i-/--//--i: 拼 垪
+  -i-/--/vvi: 垹 挷
+  -i-/--iiii-\\\\: 墲 撫
+  -i-/--v: 㘪 㧉 㧌
+  -i-/-/\: 攻 坆 扷
+  -i-/-/\iv-iviv-: 墧 撟
+  -i-/-\/-\/\-iv-: 㙮 撘
+  -i-/-i: 扦 圲 𠦄
+  -i-/-i/i-v--: 插 揷
+  -i-/-ii--i--: 捶 埵
+  -i-/-iv---/v//: 塲 摥
+  -i-/-iv---i-: 堹 揰
+  -i-/-v: 考 托 圪 圫 扢 扥
+  -i-/-vv\\-: 㙁 挴
+  -i-//-i: 折 圻 抍
+  -i-//-i\: 拆 坼
+  -i-//-iv-: 垢 㧨
+  -i-//\\-i/\: 埰 採
+  -i-//\\/i-v--: 塪 搯
+  -i-//\\v--i: 埩 掙
+  -i-//\\vi-: 垺 捊
+  -i-//viv-: 耇 耉
+  -i-/\: 扒 圦 扖
+  -i-/\--/\vv: 埢 捲
+  -i-/\-/\ivii-: 塧 搤
+  -i-/\-/v\\vv: 揄 堬
+  -i-/\-iv-ii: 埨 掄
+  -i-/\-iv/v---i\: 撙 墫 壿
+  -i-/\-v/\: 挑 垗
+  -i-/\/-i/\iv-i-: 播 墦
+  -i-/\\/-i\: 捋 埒 埓
+  -i-/\\v: 坅 扲
+  -i-/\\v\: 拎 坽
+  -i-/\\v\v\\: 捻 埝
+  -i-/\iv-/v: 㙂 挩
+  -i-/\v/: 扮 抡 坋 𫭢
+  -i-/\v\v//v//: 㨣 塕
+  -i-/\vi/\/v\: 㨑 堫
+  -i-/i-i-: 坵 拞
+  -i-/i-v--/v: 堄 掜
+  -i-/i-vvv\: 埏 挻
+  -i-/i\---i-: 推 堆
+  -i-/iiv--i/\: 㨐 堢
+  -i-/iv----i-: 堭 揘
+  -i-/iv---v\\\\: 㨶 䲧 䲨
+  -i-/iv--/-i: 捭 埤
+  -i-/iv--\-/v/-/\: 墽 撽
+  -i-/iv--v: 䎞 乽
+  -i-/iv--v\\\\: 塢 摀
+  -i-/iv-v-\vv\: 塠 搥
+  -i-/iv\/-i/\-/\: 墺 擙
+  -i-/v--: 均 抈 抣
+  -i-/v-//v\---iv-: 㙴 擔
+  -i-/v-/vv: 㧪 垝
+  -i-/v-i/\: 垛 垜 挅 挆
+  -i-/v-v-: 抵 坻
+  -i-/v/\: 坎 扻
+  -i-/v/i-v--: 掐 埳
+  -i-/v/iv-: 㖈 䎛
+  -i-/v/v--i: 埆 捔
+  -i-/v/viiv-i-: 㨨 塯
+  -i-/v\: 执 巩 圴 扚
+  -i-/v\---i: 埄 捀
+  -i-/v\---i\vv\: 塳 摓
+  -i-/v\/--i: 挚 㧬
+  -i-/v\/-i/\: 掬 䅃
+  -i-/v\/v\: 垑 拸
+  -i-/v\\/v\\: 堋 掤
+  -i-/viv--: 指 㧦
+  -i-/viv\: 坡 披
+  -i-/vv\: 投 圾 㘬 坄 扱 抅
+  -i-\-/: 扩 圹
+  -i-\-/-ii--iv-i-/\: 壙 擴
+  -i-\-/\: 坟 抆
+  -i-\-/\/\-i: 埣 捽
+  -i-\-/v: 抗 坑
+  -i-\-/v--iiv-: 塘 搪
+  -i-\-/vii-v/v/: 塶 摝
+  -i-\-/viv-/v/\: 㙥 㨰
+  -i-\-\/-: 拉 垃
+  -i-\-\/-/v\--v-v---: 壠 攏
+  -i-\-\/-iv-: 培 掊
+  -i-\-\/-iv--: 揞 堷
+  -i-\-\/-iv---i-: 撞 墥
+  -i-\-\/-iv--/v: 境 摬
+  -i-\-\/\v\-/v: 塝 搒
+  -i-\-iv-iv---ii-/v/\: 壤 攘
+  -i-\-iv-iviv-: 搞 塙
+  -i-\-iv-vi-/-/\: 墩 撴
+  -i-\-iv-vi-vi: 㨯 墎
+  -i-\-iviv--iv---: 擅 壇
+  -i-\-v/: 坊 㧍
+  -i-\-v//\: 垓 㧡
+  -i-\-vv//i\---i-: 㙲 擁
+  -i-\/--i: 幸 拌 坢
+  -i-\/-i/\v/-: 搂 𪣻
+  -i-\//\\//\: 埮 掞
+  -i-\/iv---i: 掸 𫮃
+  -i-\\i-/v\\-: 堩 揯
+  -i-\\v--/v: 垸 捖
+  -i-\\v-i: 拧 坾
+  -i-\\v-i-/\: 埞 掟
+  -i-\\v-iv---: 揎 塇
+  -i-\\v/\-i-: 控 埪
+  -i-\\v/\/\iv-: 塎 搈
+  -i-\\v/v: 坨 坹 抭 拕
+  -i-\\v/v-/\\: 堗 揬
+  -i-\\v/v\vv: 埦 捥
+  -i-\v-/iv-ii: 揙 𡎚
+  -i-\v-iv---i: 堚 揮
+  -i-\v-vi-/vv\: 毂 㝅
+  -i-\v/v-i/\: 探 堔
+  -i-\v\\: 志 抋
+  -i-i---i\: 垰 挊
+  -i-i--i: 芋 芉
+  -i-i--i-i--i--i: 墷 撶
+  -i-i--i-i-/iv--\: 墸 擆
+  -i-i--i/\-iv-: 塔 搭
+  -i-i--i/\v\: 埱 掓
+  -i-i--iiv---/\: 摸 塻
+  -i-i--iiv-iv-/i\---i-: 㩲 壦
+  -i-i-i-: 址 扯
+  -i-i-i-i//: 埗 捗
+  -i-i-iv-: 拈 坫
+  -i-i-v--i-/\: 㨗 萐
+  -i-i-v/-v/\/-i: 㙤 摢
+  -i-i-v/-viv-i-ivii-: 壚 攎
+  -i-i/\: 艾 䒔
+  -i-i\: 扑 圤
+  -i-i\/-/v: 垙 挄
+  -i-i\/\viv-iv-i-: 壋 擋
+  -i-ii\/-\/---/\: 墣 撲
+  -i-iv-: 吉 扣 㧇 䒒
+  -i-iv---: 担 坦 坥 抯
+  -i-iv---/\: 貢 㠬 垻
+  -i-iv---/v//: 場 揚
+  -i-iv---i-: 埋 捏 埕 㘿 挰 捚
+  -i-iv---i-/\: 提 堤
+  -i-iv---i/\: 堁 捰
+  -i-iv--/v//: 埸 掦
+  -i-iv--i: 押 坤 抻
+  -i-iv--iv--iv--: 墹 𢵧
+  -i-iv--iv-iv/-: 塿 摟
+  -i-iv--ivii-v\: 墁 摱
+  -i-iv--v/v/: 堒 掍
+  -i-iv--v\-v\-: 塌 搨
+  -i-iv-/\-: 㘻 㧢
+  -i-iv-/v\-: 捐 埍
+  -i-iv-i-iv-i-iv-i-: 㙼 攂
+  -i-iv-iiv--: 㧽 堌
+  -i-iv-iv-: 垌 挏 捛
+  -i-iv-iv---/\: 塤 損
+  -i-iv-iv-iv---i: 墠 撣
+  -i-iv-iv/\: 损 埙 埚
+  -i-iv/\: 贡 坝 汞
+  -i-iv/\-ivii-: 塭 搵
+  -i-iv\/-ivi: 堈 掆
+  -i-ivi-/ivii: 揣 㙐
+  -i-ivi/i\---i-: 摧 墔
+  -i-iviv-: 坰 垇
+  -i-ivviviv-: 堝 𢰸
+  -i-v: 扎 丐
+  -i-v--\vivi: 埽 掃
+  -i-v-//--//--i: 摒 塀
+  -i-v-/\: 块 抉
+  -i-v-/\-/\/--i: 墀 摨
+  -i-v-/iv-\-\/--i: 擗 壀
+  -i-v-/ivivi: 掘 堀
+  -i-v-/v/: 坭 㘲 抳
+  -i-v-i: 㔺 扟
+  -i-v-v: 圮 圯
+  -i-v-v-v: 抿 垊
+  -i-v-v/i: 拂 坲
+  -i-v/: 功 扔 㓛 㘦 㧅 扏 扐
+  -i-v//: 场 扬
+  -i-v/iv---v/\: 塡 搷
+  -i-v/v/: 批 抛 㘩
+  -i-v/v//iv--: 揩 堦
+  -i-v/v/v//v\-: 㙝 搚
+  -i-v\-/i: 拚 弆
+  -i-v\-v\-/\///: 摎 𪤗
+  -i-v\/--/\: 埃 挨
+  -i-v\//\v-v/vv\: 墢 撥
+  -i-v\/v/v\: 埈 捘
+  -i-v\\//-iv-\/-: 墱 撜
+  -i-v\iv-: 抬 坮
+  -i-v\iv--i: 捅 埇
+  -i-v\v/: 劫 刧
+  -i-v\v\v\/\///: 墋 摻
+  -i-v\vi: 却 抒
+  -i-vi-/\/v\-: 壻 揟
+  -i-viv: 地 扡
+  -i-vv\\-: 拇 坶
+  -i-vv\v: 㘭 抝
+  -i-vv\v/: 拗 坳
+  -i/\: 木 朩
+  -i/\--i/\: 标 柰
+  -i/\-i-: 杜 杠 杢
+  -i/\-i/\/v\: 梦 梵
+  -i/\-i/\\v\: 䢞 椘
+  -i/\-v-v: 柜 枇
+  -i/\/--i: 杵 㭋 㭌 杽
+  -i/\/-/\: 枚 枖
+  -i/\/-v: 杔 杚
+  -i/\//-i: 析 枡
+  -i/\/\-v/\: 桃 䘮
+  -i/\/\/\-i-: 㭫 桽
+  -i/\/i-v: 㭊 杹
+  -i/\/i\---i-: 椎 㮅
+  -i/\/v\: 极 杓 杋 杦
+  -i/\/v\-: 枃 枬
+  -i/\/v\-vi: 栙 桝
+  -i/\/viv--: 栒 栺
+  -i/\\vv/\: 柡 栐
+  -i/\iv--: 杳 枏
+  -i/\iv---: 相 查
+  -i/\iv--iv--iv--: 橸 橺
+  -i/\iv-/\: 枳 柍
+  -i/\iv-i-: 柚 柟
+  -i/\iv-iv-iv-: 榀 楍
+  -i/\iv/\: 枘 㭎
+  -i/\v/: 㭁 朷 朸 朹 朼
+  -i/\v/iv-: 枷 柖
+  -i/\vi-: 李 杍
+  -i\: 下 寸
+  -i\\v\: 过 辻
+  -ii: 卄 艹
+  -ii---/\/v--: 期 朞
+  -ii---i: 芈 𦍋
+  -ii-/v/\: 茂 茏
+  -ii-iv--/-/\: 散 㪚
+  -ii-iv--i/vv\: 靸 䩓 䩔
+  -ii-iv--iv/\: 靭 靱
+  -ii-v: 世 䒓
+  -ii\v/v\: 䒮 䒯
+  -iiv-/v--/iv---v\\\\: 鶘 鶦
+  -iiv-/vv/: 勀 勊
+  -iiv-v: 芎 芑
+  -iv---i/v: 軌 䡄
+  -iv---iiv-i-: 軸 䡒
+  -iv--v: 乬 巪
+  -iv-iv: 臣 㐓
+  -iv-ivv\/--i: 㹂 掔
+  -iv/v--/v\iv-: 酪 酩
+  -iv/v--v/: 䣥 䣦
+  -ivi: 帀 巿
+  -ivi/\-ivi/\: 棘 棗
+  -ivi\vv\: 䢌 迊
+  -ivii-: 襾 覀
+  -v: 七 匚
+  -vi-v: 轧 㐏
+  -vi/\: 东 㐪
+  /---v-i: 针 钉
+  /---v/v\: 钓 钒 钑
+  /---v/v\iv-: 铭 铬
+  /---v\-/v: 钪 钫
+  /---viv---: 钼 钽
+  /---viv--i: 钾 𬬹
+  /---viv-i-: 铀 钿
+  /---viv-iv-: 铜 铝
+  /---viv/\: 钢 钠 钡
+  /---vv: 钇 钆
+  /--/\: 失 矢
+  /--i: 手 午 牛 丰
+  /--i/--i/--i: 掱 犇
+  /--i/\: 朱 耒
+  /--i/\vi: 邾 䣂
+  /--i\-/v: 牥 牨
+  /--iviii: 制 㓡
+  /--v: 气 毛
+  /--v\//\\//\: 毯 氮
+  /--viv/\: 㲑 氝
+  /--vv/: 氖 㔕 㲌
+  /-/\: 夭 攵
+  /-\/-\--i: 竿 竽
+  /-\/-\-i-vi: 筇 笻
+  /-\/-\/--i/\: 䇬 筙
+  /-\/-\/v\: 笈 竼 笂
+  /-\/-\iv---: 笪 笡
+  /-\/-\iv---/\: 筽 筫
+  /-\/-\ivii-: 笧 笽
+  /-\/-\v/iv-: 笤 笳
+  /-i-: 壬 牜 𡈼 𠂒
+  /-i-v/: 牝 牞
+  /-i-v/\/iv---v\\\\: 鵝 鵞
+  /-i/\: 禾 尓
+  /-i/\-/v\ivi: 嵇 嵆
+  /-i/\-v-v: 秕 秬
+  /-i/\/-i: 秊 䄭 秊
+  /-i/\/-i/\: 称 秝
+  /-i/\/v: 秀 秃 禿 䄧
+  /-i/\\-/v: 秔 䄱
+  /-i/\iv-: 和 㕿
+  /-i/\iv-/\: 积 秧
+  /-i/\iv-i-/v\-: 䅢 稩
+  /-i/\iv-iv-: 秱 稆
+  /-i/\ivi: 㟀 秈
+  /-i/\vi-: 季 秄
+  /-v: 乞 乇
+  ///iv//--i: 挈 㸷
+  //i/vv\: 役 彶
+  //v\-\/viv-: 船 䑦
+  //v\-\/vv\: 般 䑥
+  //v\-\vi: 䑠 郍
+  /\: 人 入 八 㐅 乂 𠆢
+  /\--/\: 关 龹
+  /\--/\v/: 券 劵
+  /\--i/\: 余 佘
+  /\--i/\iv-i-: 畲 畬
+  /\--i\/-: 金 釒
+  /\--i\/---i: 釪 釬
+  /\--i\/---i-v\: 鉽 銩
+  /\--i\/--i: 針 釘
+  /\--i\/--i-: 釭 釷
+  /\--i\/--i-/-v: 銠 銬
+  /\--i\/--v-v: 鉅 鈚
+  /\--i\/-/--/\: 鉄 鉃
+  /\--i\/-/--i/\: 銇 銖
+  /\--i\/-/-i/\/v: 鋵 銹
+  /\--i\/-/-v: 䤜 釳
+  /\--i\/-/\: 釟 釞
+  /\--i\/-/v\: 釣 釩 釸 釻
+  /\--i\/-/v\iv-: 銘 鉻
+  /\--i\/-/viv-: 鉤 鉛
+  /\--i\/-/vv\: 鈎 鈒 鈠
+  /\--i\/-\v/v: 鈂 䤟
+  /\--i\/-iv---: 鉏 鉬 鉭
+  /\--i\/-iv---i-: 鋰 鋥
+  /\--i\/-iv---v/v: 㐥 錕
+  /\--i\/-iv--i: 鉀 鉮
+  /\--i\/-iv--iv--: 錩 鍆
+  /\--i\/-iv-/\: 鉂 鉙 鉠
+  /\--i\/-iv-i-: 鈾 鈿
+  /\--i\/-iv/\: 鈉 淾
+  /\--i\/-v: 釔 釓
+  /\--i\/-v-/\: 鈌 鈬
+  /\--i\/-v-iv-: 鈻 鉰
+  /\--i\/-v/: 釛 釢 釖 釚
+  /\-/v\vi: 郄 㕁
+  /\-iv-/--i: 拿 㧱
+  /\-iv-iv-/\/\v/\: 劒 劔
+  /\-iv-v//v//: 翕 翖
+  /\/\: 从 父 爻
+  /\/\--i\/-: 釜 釡
+  /\/\/\/\: 㸚 𠈌
+  /\/\iv--/v\: 㞃 谹
+  /\\: 义 亽
+  /\\/-i/\: 采 籴
+  /\\v--v\: 侌 飠
+  /\\v--v\/-v: 飥 䬣
+  /\iv/\: 氽 汆
+  /\v: 㐈 亾 兦
+  /\v\: 公 乏
+  /\v\/iv---v\\\\: 䲲 鴔
+  /i--i: 㐵 仠
+  /i--i-iv---/\: 債 賃
+  /i--v\: 传 伝
+  /i--vi: 印 伟
+  /i-/\: 仗 㐲
+  /i-/iv-: 佑 佦
+  /i-i: 什 仃
+  /i-i-: 丘 仕 仜
+  /i-i-v\vi: 㑢 郔
+  /i-v---i-/vv\: 毁 毀
+  /i-v\ivi: 岱 帒
+  /i-vv\: 延 佤
+  /i/--i: 件 仵 㐿 仹
+  /i/--i/\: 侏 㑍
+  /i/-i-/v: 凭 侁
+  /i/-v: 仡 仛
+  /i/\v/: 份 伦
+  /i/v/\: 㐸 㐽
+  /i/v\: 仫 㐴 仢 伋 𠆩
+  /i/v\iv-: 佫 佲
+  /i/viv---/\: 貨 偩
+  /i\---i-/i\---i-/i\---i-: 雥 雦
+  /ii/-/\iv--: 脩 㫦
+  /iiv---: 但 伹
+  /iiv----/\: 俱 倶
+  /iiv--iv--: 倡 們
+  /iiv-/--/\: 候 㑨
+  /iiv-/\: 伿 佒
+  /iiv-i-: 佃 伷
+  /iiv-iv-: 侣 侗
+  /iv---v: 皂 皀 臫
+  /iv---v\\\\/-i-v\/: 䳗 䳘
+  /iv--\vv\: 迫 侵
+  /iv--v/vi: 卽 皍
+  /iv/: 化 仍 仇 仂
+  /iv/-i: 华 伜
+  /iv/\: 仞 仭
+  /iv/iv-: 伽 佋
+  /iv/iv-/v: 㖌 俛
+  /iv\: 仅 仏
+  /ivi: 币 屲
+  /v: 儿 几 勹 𠘨
+  /v--: 月 丮 勻
+  /v----iv-: 訇 訄
+  /v---/\\: 肽 肰
+  /v---/v\: 肱 肬
+  /v--/--i: 㬳 肨
+  /v--/\--/\ivi: 㬺 幐
+  /v--/\-v: 肣 肹
+  /v--/v\: 䏎 肑
+  /v--\-/v: 肪 肮
+  /v--i/\: 㭆 𥘈
+  /v--iv---: 胆 䏣
+  /v--iv---i-: 脭 䤚
+  /v--iv-/\: 胑 胦
+  /v--v: 甩 肊
+  /v--v/: 肋 肍
+  /v--v/\: 肒 肕
+  /v-/iv---/\: 頃 頄
+  /v-i/\: 杂 朵
+  /v-i/\ii: 剁 刴
+  /v//iv--: 㫚 曶
+  /v//v\: 犱 犳
+  /v/\: 风 欠 𧘇
+  /v/iv---: 狙 狚
+  /v/v: 勼 匂
+  /v/v-i-: 角 坒
+  /v/v/iv-: 㹢 㹦
+  /v\: 么 久 凡 夕 丸 勺 夂 夊
+  /v\-: 丹 匀
+  /v\---i: 肝 䏏 夆
+  /v\---i/\: 䏞 䏡
+  /v\--/v///\: 豚 䏵
+  /v\--i-: 肚 肛
+  /v\--ii--iv-i-/\: 䐵 䵊
+  /v\-/vv\: 股 䏜
+  /v\-i--i/i\---i-v\: 臒 雘
+  /v\-iv--i: 胛 胂
+  /v\//\: 㶡 灳
+  /v\\/-i/\: 夈 粂
+  /v\i\: 外 处
+  /v\iv-: 名 各
+  /vi/\: 尔 乐
+  /vi/\-/v/\i---i----: 䪡 䪢
+  /viv-: 句 㕣 叴
+  /viv--: 旨 旬 旭 旮
+  /viv-i-\\\\--i/\: 鮇 䱅 䱈
+  /viv-i-\\\\-/\-i: 䱁 鮃
+  /viv-i-\\\\-/v\: 魬 魷
+  /viv-i-\\\\-i-/-v: 鮱 鮳
+  /viv-i-\\\\-ivi: 魳 䰽
+  /viv-i-\\\\-v-v: 魮 鮔
+  /viv-i-\\\\/\: 魜 魞
+  /viv-i-\\\\/i-v: 魸 魤
+  /viv-i-\\\\iv---: 䱇 䱉
+  /vv\: 及 凤 勾 殳 厹 夃
+  \: 丶 乀
+  \-: 亠 冫
+  \---iv-v/: 訅 䚮 䚰
+  \---iv-vv\\\\vv\\\\ivi: 㡩 巒
+  \--i-: 主 冮
+  \-/-i/v-i/v/--i: 摩 犘
+  \-//v\: 㡱 庅
+  \-/\: 之 文 六
+  \-/\--/v\: 疣 㽹
+  \-/\--i\: 疛 疜
+  \-/\--v: 㽲 疕
+  \-/\-/vv\: 疫 㽺
+  \-/\-iv---: 疽 疸 㾇
+  \-/\-iv-i-: 㾄 㾆
+  \-/\-vi: 疗 疖
+  \-/\/iv---v\\\\: 鳼 鴍
+  \-/\\v--v/\: 斏 飡
+  \-/\\v\: 这 冷
+  \-/\vi: 㐫 㓙
+  \-/i/\ivi: 峦 帟
+  \-/v-i-v\: 㼚 瓬
+  \-/v/\: 次 衣 㫃
+  \-\/--i: 辛 冸 竍
+  \-v//\\\v: 㫇 㫈 乻
+  \/--/\/--i: 拳 牶
+  \/-i/\-/\: 类 粀
+  \/-i/\-ii-/\: 粪 粠
+  \/-i/\-v-v: 粃 粔
+  \/-i/\iv-i-: 畨 粙
+  \/-i/\v/-: 娄 籹
+  \/-vv\vv\/iv---v\\\\: 鶿 鷀
+  \//\-ivii--i-: 㷑 煙
+  \//\\//\: 炎 炏
+  \//\iv--iv--: 焨 焻
+  \//\v/: 㶢 灱
+  \\---/i: 汧 汫
+  \\---/v: 沅 𣲘
+  \\---i: 汗 汙
+  \\---i/\: 沫 沬 沶
+  \\---v: 污 汚
+  \\--/\\: 汰 汱
+  \\--/iv-: 㳓 沰
+  \\--i: 汁 汀
+  \\--i-: 江 汢
+  \\--i/\-i/\iv--: 潸 澘
+  \\--i/\iv---: 湘 渣
+  \\--v-v: 沘 洰
+  \\-/--i/\: 洙 洡
+  \\-/-/\: 沃 㳊
+  \\-/-v: 汔 汑
+  \\-//\\vi-v: 㐢 㳶
+  \\-/\: 头 㲼 汃 汄
+  \\-/\-iv-iv-iv-iv-ii: 瀹 㵸
+  \\-/i-v: 沎 沜
+  \\-/v--: 㳉 汮
+  \\-/v-i/\: 染 𣳼
+  \\-/v\: 汲 汐 汎
+  \\-/v\iv-: 洛 洺
+  \\-/vv\: 没 沟
+  \\-\-/v: 沆 汸
+  \\-\v/v: 沉 沈
+  \\-iv--: 汩 汨
+  \\-iv---: 泪 沮 泹
+  \\-iv---i-: 涅 浧 浬
+  \\-iv--/v/v: 混 渇
+  \\-iv-/\: 泱 㳏
+  \\-iv/\: 汭 𬇙
+  \\-v-/\: 決 沢
+  \\-v-/v/: 泥 泦
+  \\-v/: 氻 氿
+  \\-v/\: 㲽 汍
+  \\i--/v: 怃 忨
+  \\i-/\-i: 怦 㤒
+  \\i/v\: 㣿 忛
+  \\iiv---: 怛 怚
+  \\iiv---i-: 悝 悜
+  \\iiv-/\: 怏 怾
+  \\iv/: 忉 忇
+  \\v/\iv----/\: 䆨 䆩
+  \\v/\v/: 究 穷
+  \\v/v: 它 宄 宂
+  \\v/v/iv---v\\\\: 鴧 窵
+  \\v/v/v\: 穸 䆒
+  \v: 冖 讠
+  \v--i: 讦 𬣙
+  \v--v\v/: 㓪 勆
+  \v-/v//\/\: 冢 诼
+  \v-i: 计 订
+  \v/--i/\: 诛 诔
+  \v/-v: 讫 讬
+  \v/i\---i-: 谁 隺
+  \v/v: 讥 冗
+  \v/v/\: 农 讽
+  \vi/\--i: 衦 衧
+  \vi/\iv-i-: 袖 袡
+  \vi\: 讣 㓀 礻
+  \vi\-/iv-: 祐 祏
+  \viv---: 诅 冝
+  \vv/\: 永 讱
+  i: 丨 亅
+  i--i--/iii: 荆 荊
+  i--i--/v: 芜 芫
+  i--i--i/\: 茉 苿 䒬
+  i--i-/iv---i-vv-v/v/v\: 虁 𡖂
+  i--i-/vv: 苊 苉
+  i--i-i-/v\: 茿 羐
+  i--i-iv-iv: 茝 茞
+  i--i-ivi: 芾 䒥
+  i--i-vv/: 芘 苆
+  i--i/--/\: 䒨 苵
+  i--i/--i: 䒜 䒠
+  i--i/--i/\: 茱 䒹
+  i--i/--v: 芼 芞
+  i--i/\-iv-ii: 菕 剳
+  i--i/\/\: 苁 䒝
+  i--i/\v/: 芬 芲
+  i--i/\v\\v\\: 䓗 惄
+  i--i/i-i-: 茌 茊
+  i--i/i\---i-: 萑 雈
+  i--i/iv/: 花 芿
+  i--i/iv/iv-v/: 㗡 蒊
+  i--i/v\: 芍 芄 芃 䒘 芕
+  i--i/v\iv-: 茗 茖
+  i--i/viv-: 苟 茍
+  i--i/vv\: 芨 芟 芶
+  i--i\-/\: 芝 芠
+  i--i\-/v: 芳 苀
+  i--i\-/v/\: 茨 䒾
+  i--iiv--: 䒣 䒤
+  i--iiv---: 苜 苴
+  i--iiv---/\: 莫 茣
+  i--iiv---i/\: 菒 菓 菋
+  i--iiv--iv--: 菖 菛
+  i--iiv--iv--iv--: 蕌 蕳
+  i--iiv-/\: 英 𦭜
+  i--iiv-i-: 苗 苒 苖
+  i--iiv-iv--/iv---/\iv-iv-: 虈 䖀
+  i--iiv-iv-iv---ivvi: 鄿 䕤
+  i--iv/: 艿 艽 艻 芀
+  i--iv/iv-: 茄 苕
+  i--iv/v/v/: 荔 茘
+  i--ivi-v: 芭 芤
+  i-i-: 止 卝
+  i-iv-: 占 凸 𣦵
+  i-v/-vv/: 虏 䖈
+  i-vv//iv---v\\\\: 鴜 䳄
+  iv-: 口 囗
+  iv--: 日 曰
+  iv---: 目 且 旦
+  iv-----i/\: 眎 眜
+  iv----/\: 具 昊
+  iv----i: 盯 旱 旰 㕩 旴
+  iv----i/\: 昧 昩
+  iv---/--i: 盽 咞
+  iv---/\: 吴 呋 貝 旲
+  iv---/i\---i-: 睢 雎
+  iv---/v: 見 呒 㫕
+  iv---/v-i\: 䙷 䙸
+  iv---/v\iv-: 眳 䀩
+  iv---/vv/\: 晟 晠
+  iv---i: 早 吁
+  iv---i--i\: 㫭 時
+  iv---i-/iv--: 暑 暏
+  iv---i-v\: 㫢 𠲍
+  iv---i/\: 果 味 杲 呩
+  iv---iv---: 䀠 晅
+  iv---iv---i-: 量 睈
+  iv---iv-iv-: 晤 眮
+  iv---iv/\: 昞 昺
+  iv---v-v: 昆 昛
+  iv---v/\: 䀓 䀔
+  iv--//-i: 昕 昇
+  iv--/\\: 吠 呔
+  iv--/\\/--/v\: 暖 㬊
+  iv--/v--: 明 昀 冐
+  iv--/v//: 易 昒
+  iv--/v\: 㕱 吰 旳 昅
+  iv--/v\\-: 㫡 昸
+  iv--/viv-/v: 晚 冕
+  iv--\-/v: 昉 昘
+  iv--\-/v/-viv: 㒾 暆
+  iv--\-iv-i/\: 景 晾
+  iv--\//\: 炅 炚
+  iv--\v-iv---i: 暈 暉
+  iv--\v-v-i: 晕 晖
+  iv--\vv/\: 㫤 昹
+  iv--i: 叶 甲 申 叮
+  iv--i--: 里 㫔 囯
+  iv--i---i---: 㫵 暃
+  iv--i--i-i--i--i: 曄 曅
+  iv--i-/-v: 咾 𠱼
+  iv--i-iv---: 圊 𠵆
+  iv--i-v\: 呿 咓
+  iv--i\: 吓 吋
+  iv--ii---: 咠 咡
+  iv--ii\/-: 显 哑
+  iv--iv--: 昌 門
+  iv--iv---: 冒 閂
+  iv--iv----i: 晘 閈
+  iv--iv---/v: 㒻 㫯 晛
+  iv--iv---i-/iv--\: 闍 龧
+  iv--iv---v/: 勖 勗
+  iv--iv--/\: 哽 閃
+  iv--iv--\-/v: 閌 閍
+  iv--iv--\//\: 焛 焸
+  iv--iv--iv--: 晶 間 晿
+  iv--iv--vv\vv\\\\\: 㬤 闗
+  iv--iv-iv-: 唔 晍
+  iv--ivivi: 昢 𣅽
+  iv--v: 电 号
+  iv--v-v: 吡 𠰠
+  iv--v/: 曳 旯 㫐 㫑 旫
+  iv--v/\: 曵 𠯫
+  iv-/-/\: 㕭 呚
+  iv-/-v: 吃 吒
+  iv-//-i: 听 呏
+  iv-/\: 只 史 央 叭 㕥 叺
+  iv-/iv---: 咱 囿
+  iv-/iv---v\\\\: 鳴 鳵
+  iv-/v: 兄 叱 叽
+  iv-/v--: 肙 呁
+  iv-/v/\vi: 㕼 哅
+  iv-/v\iv-: 咯 𠱷
+  iv-/vv\: 吸 吺
+  iv-\-/\: 呅 𠯿
+  iv-i-: 由 田
+  iv-i--i: 町 甼
+  iv-i-/v\-: 胃 胄 畇
+  iv-i-/v\iv-: 略 畧
+  iv-i-\-/iv--: 蛕 蛨
+  iv-i-\-/v///\: 蛖 䖶
+  iv-i-\-v-v: 蚍 蚷
+  iv-i-\/v--: 蚏 蚐
+  iv-i-\/v\: 䖠 虳
+  iv-i-\i--i--i: 䖹 蝆
+  iv-i-\iv-i-: 蚰 蚺
+  iv-i-\v-/\: 蚇 蚗
+  iv-i-i---/i: 趼 䟚
+  iv-i-i-/--i/\: 跦 𨀤
+  iv-i-i-/vi/\: 跞 䟢
+  iv-i-i-/vv\: 趿 䟝
+  iv-i-i-\-/v: 趽 䟘
+  iv-i-i-v/-i/\: 喍 跥
+  iv-i-iv-i-: 畕 畘
+  iv-i-iv-i-iv-i-/iv---v\\\\: 鸓 䴎
+  iv-i-v/v/: 毗 毘
+  iv-iv-: 同 吕 吅
+  iv-iv---/\: 員 唄
+  iv-iv---i-: 哩 㖏
+  iv-iv--/iv---/\iv-iv-: 嚻 囂
+  iv-iv--i: 呻 呷
+  iv-iv--iv--: 唱 𠵘
+  iv-iv--v: 黾 㕺 呺
+  iv-iv-/\: 呮 咉
+  iv-iv-/v: 咒 兕 呪
+  iv-iv-iv-ivi: 喦 嵒
+  iv-iv-vi: 郘 𠱂
+  iv-iv/\: 员 呐 呗 呙 吶
+  iv-v-/\: 呎 吳
+  iv-v/: 另 叨 叻
+  iv-vi: 叫 叩
+  iv-vi-v: 吧 吼 邑
+  iv/\: 内 水 贝 冈 內 罓
+  iv/\-: 囚 龱
+  iv/\/\: 网 肉
+  iv/\ii: 则 刚
+  iv/\iv-: 㕯 冏 呇 囧
+  iv/\iv/\iv/\: 淼 赑 㴇
+  ivi: 山 巾
+  ivi-//iv--i/\: 㟲 㟶
+  ivi-/\-iv-i: 崎 㟢
+  ivi-/iv---/\: 崸 幁
+  ivi-/ivii: 耑 峏
+  ivi-/v\ii: 峛 峢
+  ivi-\//\iv--i/\: 嶚 嶛
+  ivi-i-: 㞬 屸
+  ivi-i--i--i--/v: 嶢 嶤
+  ivi-i-\-v//-/\: 㟼 㠂
+  ivi-i/\/\v\: 崧 㟣
+  ivi-iv---i//-i: 嶃 嶄
+  ivi-iv--i/\: 崠 崬
+  ivi-iv-ii-iv--: 㡟 嶆
+  ivi-ivii---i/\: 㟽 幖
+  ivi-v//i--v---/\: 㠘 嶼
+  ivi-v/\-v/\: 㟞 帴
+  ivi-vv\: 㼘 㼙
+  ivi/--/\: 帙 㞺
+  ivi/-/\iv-iviv-: 㠐 嶠
+  ivi/-i--: 岝 岞
+  ivi/-i-v\/: 峨 峩
+  ivi//-i: 㠼 岓
+  ivi//-v--ii/\: 㡘 嵰
+  ivi//\\-i-v--\v\\: 㡥 嶾
+  ivi//i/\/\i-/\: 嵷 嵸
+  ivi/\: 㞤 㞥
+  ivi/\-/v\\vv: 㡏 崳
+  ivi/\-viv-: 㟏 㟔
+  ivi/\/-i/\iv-i-: 幡 嶓
+  ivi/\/i: 㠹 岕
+  ivi/\\v: 岑 岒
+  ivi/\\v\: 岭 岺
+  ivi/\v/: 岎 帉
+  ivi/\vi/\/v\: 嵏 嵕
+  ivi/i\---i-: 崔 帷
+  ivi/i\---i--i/\: 㠍 㠎
+  ivi/i\---i-\\\\: 嶕 嶣
+  ivi/iv---v\\\\: 嶋 嶌
+  ivi/iv--/vv\: 嵬 㟴
+  ivi/v-//v\---iv-: 嶦 幨
+  ivi/v-/vv: 峗 峞
+  ivi/v\: 岁 帆 岌 㞩 㞮 㠷 岋
+  ivi/v\\-: 㠽 峂
+  ivi/v\iv-: 峈 峉
+  ivi/viv--: 峋 㡄
+  ivi/viv\: 帔 岥
+  ivi\-/\: 㞵 㞶
+  ivi\-/\/\-i: 崒 崪
+  ivi\-\/-/v\--v-v---: 巃 巄
+  ivi\-\/-iv---i: 嶂 幛
+  ivi\/---/-i-: 嵯 嵳
+  ivi\/--i-/-i-v/\: 㠖 嶬
+  ivi\/iv-/v: 㟋 帨
+  ivi\v--v/\: 㟍 崀
+  ivi\v\: 㞫 辿
+  ivi\viv--\-/\: 㟰 幎
+  ivii-: 皿 罒
+  ivii--i\v--/v///\: 㠓 幪
+  ivii-iv---/\: 買 幀
+  ivii-v/-v-iv-iv/v-i-/\\: 巘 巚
+  ivii\//v\-: 峭 帩
+  iviiv--/v/\v: 嵑 幆
+  iviiv--iv-iv/-: 㟺 㡞 嶁
+  iviiv--v/v/: 崐 崑
+  iviiv-i--v/\: 㟪 嵔
+  iviiv-iv---v: 㟧 崿
+  iviiv-iv--/-i-ii---/-/\: 巖 巗
+  iviiv/\: 岗 汖
+  iviiv\/-ivi: 㟠 崗
+  iviivi: 屾 岀
+  iviivii-i---i---: 㠑 嶵
+  iviv-: 册 凹 冋
+  iviv--/iv-: 㟒 峮
+  iviv-/ivivi: 崛 崫
+  iviv-v: 岂 屺
+  iviv//--/\v\vi-/\: 嶷 㠜
+  iviv\-/\///: 㟥 㡎
+  iviv\-v\-/iv--: 㠄 嶍
+  iviv\\//-iv-\/-: 嶝 㡠
+  ivivi: 出 邖
+  ivv\-: 㘝 囜
+  ivv\v/v\---i: 骬 骭
+  ivv\v/v\-v/: 骩 䯇
+  v: 乙 乛 𠃍 𠃌 𠄌 𠃊 乚 𠃋
+  v-: 刁 コ
+  v--/: 尹 𭃂
+  v--/iv-\/---i: 群 羣
+  v--i\-/\: 录 隶
+  v--ivi: 㞪 帇
+  v--v\-v/v-i/\: 㮣 槩
+  v-//iv---v\\\\: 䲩 鳲
+  v-/\: 尺 夨 夬
+  v-/\\v\: 迟 迉
+  v-/iv-\-\/--i/iv---v\\\\: 鸊 鷿
+  v-/iv-i-: 届 屇
+  v-/iv/\: 尿 屃
+  v-/v/: 尼 尻
+  v-v: 已 己 弓 巳
+  v-v--i: 㢨 弙
+  v-v/-/\: 改 攺
+  v-vi: 引 弔
+  v-vivi: 㞯 㢫
+  v-vv-v-/\: 㢲 巺
+  v/: 力 九 刀 乃 匕
+  v/---/v: 妩 妧
+  v/---i/\: 妹 妺
+  v/--i: 奵 𢩦
+  v/--i--i-\v\\: 㜇 㥨
+  v/--i-/-v: 姥 㛈
+  v/--v-v: 妣 姖
+  v/-\v/v: 㚮 妉
+  v/-iv---: 姐 妲
+  v/-iv---/\: 娱 㛝
+  v/-iv-i-: 妯 㚼 姌
+  v/-v/-: 㚣 奻
+  v/-v/iv-: 㚳 妱
+  v/-v\/--i: 㛌 拏
+  v//iv---v\\\\: 鳩 䲥 鳭
+  v//v//\-\/-: 翌 翋
+  v/\: 飞 刃
+  v/\vv\: 边 辸 辺
+  v/iv-: 加 召
+  v/iv-/iv---v\\\\: 鴐 䳂
+  v/iv-\vv\: 迦 迢
+  v/iv-v-v: 㠰 巶
+  v/v: 㐇 劜
+  v/v/v/: 刕 劦
+  v/v/v//v\-: 脅 脋
+  v\: 又 ス 厶 龴
+  v\-i-: 圣 𢀖
+  v\iv--iv/: 勇 勈
+  v\v\: 双 㕕 㕛 厸
+  v\vi: 予 邓
+  v\vi//-/\ivi: 㡔 嵍
+  v\vi/iv-i-\: 䂈 䖥
+  vi: 了 丩 凵 卩 阝 𠄐
+  vi-: 子 卫 孑 𫝀
+  vi-/\/\/\: 陜 陝
+  vi-/v\: 阪 䧀
+  vi-i: 䦹 䦺
+  vi-v: 巴 孔 𤴔
+  vi\: 孓 卪
+  vii/\/iv--i/\: 隙 𨻶
+  viiv---i-: 陧 䧉
+  viv/\: 氶 氹
+  viv\: 収 𠬝
+  vv: 乜 㔾 巜
+  vv-: 马 彑 纟
+  vv---v\: 纭 䌸
+  vv--/\-iv-i: 骑 绮
+  vv--ivii---i/\: 缥 骠
+  vv--v/-/v: 绕 骁
+  vv-/---i---: 绯 𬴂
+  vv-/\/\: 纵 驳
+  vv-/i\---i-: 维 骓
+  vv-/ii: 驯 𬘓
+  vv-/v/--ivi: 绹 𫘦
+  vv-/v\: 级 约
+  vv-/v\iv-: 络 骆
+  vv-/vv--: 绉 驺
+  vv-\-iv-iv---ii-/v/\: 骧 𬙋
+  vv-\v-/iv-ii: 编 骗
+  vv-iv---: 组 驵
+  vv-iv---i-/\: 缇 𫘨
+  vv-iv-/\: 织 驶
+  vv-iv-i-: 细 䌷
+  vv-iv-i-vv\i/\: 骡 缧
+  vv-iv/\: 纳 纲
+  vv-v--i\-/\: 绿 𫘧
+  vv-v/\: 纫 纨
+  vv-v\--i: 绎 驿
+  vv-v\iv-: 骀 绐
+  vv\: 幺 廴
+  vv\\\\v/: 䊵 糼 糿
+  vv\\\\v/vi-vv/: 㔃 㔢
+  vv\i/\-/v\: 紘 紌
+  vv\i/\-v-v: 䋌 紕
+  vv\i/\/--i/\: 䋘 絑
+  vv\i/\\-/v: 䋁 紡
+  vv\i/\iv---: 組 䋎
+  vv\i/\iv-i-: 細 紬
+  vv\i/\iv/\: 納 䋄
+  vv\i/\v-/\: 䊽 䋇
+  vv\i/\v/\: 紈 紉
+  vvi-/-i-/v\-\vv\: 隨 䢫

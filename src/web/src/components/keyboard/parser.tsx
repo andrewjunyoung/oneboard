@@ -1,6 +1,38 @@
-function parseKeylayoutXML(xmlDoc) {
-  // Existing implementation
-  const keylayout = {
+export interface ModifierKey {
+  code: string | null;
+  modifiers: string | null;
+}
+
+export interface KeyMapEntry {
+  action: string | null;
+  output: string | null;
+}
+
+export interface ActionCondition {
+  next: string | null;
+  output: string | null;
+  state: string | null;
+}
+
+export interface Terminator {
+  state: string | null;
+  output: string | null;
+}
+
+export interface ParsedKeylayout {
+  name?: string | null;
+  group?: string | null;
+  id?: string | null;
+  layouts: unknown[];
+  keyMapSets: Record<string, (string | null)[]>;
+  keyMaps: Record<string, Record<string, KeyMapEntry>>;
+  actions: Record<string, ActionCondition[]>;
+  modifiers: Record<string, ModifierKey[]>;
+  terminators: Terminator[];
+}
+
+function parseKeylayoutXML(xmlDoc: Document): ParsedKeylayout {
+  const keylayout: ParsedKeylayout = {
     layouts: [],
     keyMapSets: {},
     keyMaps: {},
@@ -17,11 +49,11 @@ function parseKeylayoutXML(xmlDoc) {
   }
 
   const modifierMaps = xmlDoc.getElementsByTagName("modifierMap");
-  for (let map of modifierMaps) {
-    const id = map.getAttribute("id");
+  for (const map of modifierMaps) {
+    const id = String(map.getAttribute("id"));
     keylayout.modifiers[id] = [];
     const keys = map.getElementsByTagName("key");
-    for (let key of keys) {
+    for (const key of keys) {
       keylayout.modifiers[id].push({
         code: key.getAttribute("code"),
         modifiers: key.getAttribute("modifiers"),
@@ -30,17 +62,17 @@ function parseKeylayoutXML(xmlDoc) {
   }
 
   const keyMapSets = xmlDoc.getElementsByTagName("keyMapSet");
-  for (let set of keyMapSets) {
-    const id = set.getAttribute("id");
+  for (const set of keyMapSets) {
+    const id = String(set.getAttribute("id"));
     keylayout.keyMapSets[id] = [];
     const keyMaps = set.getElementsByTagName("keyMap");
-    for (let map of keyMaps) {
+    for (const map of keyMaps) {
       const index = map.getAttribute("index");
       keylayout.keyMapSets[id].push(index);
-      keylayout.keyMaps[index] = {};
+      keylayout.keyMaps[String(index)] = {};
       const keys = map.getElementsByTagName("key");
-      for (let key of keys) {
-        keylayout.keyMaps[index][key.getAttribute("code")] = {
+      for (const key of keys) {
+        keylayout.keyMaps[String(index)][String(key.getAttribute("code"))] = {
           action: key.getAttribute("action"),
           output: key.getAttribute("output"),
         };
@@ -49,11 +81,11 @@ function parseKeylayoutXML(xmlDoc) {
   }
 
   const actions = xmlDoc.getElementsByTagName("action");
-  for (let action of actions) {
-    const id = action.getAttribute("id");
+  for (const action of actions) {
+    const id = String(action.getAttribute("id"));
     keylayout.actions[id] = [];
     const whens = action.getElementsByTagName("when");
-    for (let when of whens) {
+    for (const when of whens) {
       keylayout.actions[id].push({
         next: when.getAttribute("next"),
         output: when.getAttribute("output"),
@@ -65,7 +97,7 @@ function parseKeylayoutXML(xmlDoc) {
   const terminators = xmlDoc.getElementsByTagName("terminators")[0];
   if (terminators) {
     const whens = terminators.getElementsByTagName("when");
-    for (let when of whens) {
+    for (const when of whens) {
       keylayout.terminators.push({
         state: when.getAttribute("state"),
         output: when.getAttribute("output"),
@@ -77,7 +109,7 @@ function parseKeylayoutXML(xmlDoc) {
 }
 
 
-export async function loadKeylayoutFile(filePath) {
+export async function loadKeylayoutFile(filePath: string): Promise<ParsedKeylayout | null> {
   try {
     const response = await fetch(filePath);
     if (!response.ok) {

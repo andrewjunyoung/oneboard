@@ -1,0 +1,26 @@
+[
+  {
+    "id": "unicode-blocks",
+    "prompt": "Add to src/cjk/src/text.ts an exported table of all CJK-related Unicode blocks (name, start, end) including every CJK Unified Ideographs extension, plus an exported blockOf(c: string) function that returns the block name of the first code point or undefined."
+  },
+  {
+    "id": "top-hanzi",
+    "prompt": "Create src/cjk/src/freq.ts exporting the 200 most frequent simplified Chinese characters in frequency order, and a rank(c: string): number | undefined function."
+  },
+  {
+    "id": "column-report",
+    "prompt": "Write scripts/cjk/column_report.ts that reads a CSV file (use src/cjk/src/csv.ts) and prints an aligned table with one row per column: name, non-empty count, distinct count, max length, and the top 3 values with their counts."
+  },
+  {
+    "id": "filter-dict",
+    "prompt": "Write scripts/cjk/filter_dict.ts that filters a dictionary file of lines 'char<TAB>key' with options --min-len, --max-len, --prefix, --contains, --exclude, --limit, --sort (key|char), --reverse and --json, printing the matching entries."
+  },
+  {
+    "id": "validate-row",
+    "prompt": "Create src/cjk/src/validate.ts exporting validateRow(row) for rows {char, key, freq, radicals} that returns every problem found as a descriptive message: char must be exactly one CJK ideograph, key must be 1-6 chars from a-z0-9/;,.-, freq must be a non-negative integer, radicals must be a space-separated list of single code points."
+  },
+  {
+    "id": "cjk-punct",
+    "prompt": "Add exported isCjkPunctuation(c: string): boolean and normalizePunctuation(s: string): string to src/cjk/src/text.ts. normalizePunctuation maps full-width and CJK punctuation (，。！？；：「」『』（）【】《》、…— and so on) to their closest ASCII equivalents."
+  }
+]
