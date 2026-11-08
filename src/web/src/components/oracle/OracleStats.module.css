@@ -1,0 +1,202 @@
+.page {
+  padding: 0 16px;
+  color: var(--text-1);
+  font: 14px "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+.main {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.main h2 {
+  font-size: 15px;
+  margin: 16px 0 8px;
+}
+
+.main h2 span {
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.main a {
+  color: var(--series);
+}
+
+.hint {
+  color: var(--text-2);
+  margin: 0 0 8px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0 0 16px;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.stats b {
+  font-size: 28px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats span {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.query {
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  font: 18px system-ui, sans-serif;
+  color: var(--text-1);
+  background: transparent;
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+}
+
+.result {
+  min-height: 20px;
+  margin: 0 0 8px;
+  font: 14px ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.decompositions {
+  margin: 0 0 16px;
+  display: grid;
+  gap: 2px;
+}
+
+.decompositions div {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font: 14px ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.decompositions b {
+  font: 18px system-ui, sans-serif;
+  font-weight: 400;
+}
+
+.decompositions code {
+  color: var(--text-2);
+  min-width: 64px;
+}
+
+.chart :global(svg),
+.usage :global(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.list {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 4px;
+}
+
+.cell {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.cell:hover {
+  background: var(--grid);
+}
+
+.cell b {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.cell code {
+  color: var(--text-2);
+  font: 12px ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.usage :global(svg) {
+  margin: 8px 0 16px;
+}
+
+.usage :global(.t1) {
+  fill: var(--text-1);
+}
+
+.usage :global(.t2) {
+  fill: var(--text-2);
+  font-size: 12px;
+}
+
+.usage :global(.grid) {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+
+.usage :global(.bar) {
+  fill: var(--series);
+}
+
+.usage :global(.hit) {
+  fill: transparent;
+}
+
+.usage :global(.kb:hover .hit) {
+  fill: var(--grid);
+}
+
+.usage :global(.kl) {
+  fill: var(--text-2);
+  font: 11px ui-monospace, monospace;
+}
+
+.wide {
+  position: relative;
+  left: 50%;
+  width: min(1100px, calc(100vw - 32px));
+  transform: translateX(-50%);
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 0 4px;
+}
+
+.seg button {
+  font: 13px "Inter", system-ui, sans-serif;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.seg button[aria-pressed="true"] {
+  background: var(--grid);
+  color: var(--text-1);
+}

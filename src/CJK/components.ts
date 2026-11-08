@@ -58,7 +58,7 @@ export const COMPONENTS: readonly Component[] = [
     new NonRootComponent("gvi7", "色", "GVI7"),
     new NonRootComponent("in/v", "宅", "IN/V"),
     new NonRootComponent("j-\\", "玉", "J-\\"),
-    new NonRootComponent("n83", "囬", "N83"),
+    new NonRootComponent("n23", "囬", "N23"),
     new NonRootComponent("naa", "肉", "NAA"),
     new NonRootComponent("nh3\\", "黑", "NH3\\"),
     new NonRootComponent("r2va", "辰", "R2VA"),

@@ -23,7 +23,13 @@ const CONVERTER = "GoogleJapaneseInputConverter";
 
 const DEFAULT_TARGETS = ["26NOV01=smol_dict.txt", "Stroke=stroke_dict.txt"];
 
-const POS_CODES: Record<string, number> = { "名詞": 1 };
+const NOUN = 1;
+const ABBREVIATION = 2;
+const POS_CODES: Record<string, number> = {
+  "名詞": NOUN,
+  "短縮よみ": ABBREVIATION,
+};
+const DIGITS_ONLY = /^[0-9]+$/;
 
 const STORAGE_DICTIONARY = 2;
 const DICTIONARY_NAME = 3, DICTIONARY_ENTRY = 4;
@@ -143,12 +149,15 @@ export function replaceEntries(db: Buffer, name: string, entries: Entry[]): Buff
   }));
 }
 
+const outranksNumberConversion = (key: string, pos: number): number =>
+  pos === NOUN && DIGITS_ONLY.test(key) ? ABBREVIATION : pos;
+
 export function parseDictFile(text: string, path = "dict"): Entry[] {
   return lines(text).map((line, i) => {
     const [key, value, tag, comment = ""] = line.split("\t");
     const pos = POS_CODES[tag];
     if (!key || !value || pos === undefined) throw new Error(`${path}:${i + 1}: malformed entry: ${line}`);
-    return { key, value, comment, pos };
+    return { key, value, comment, pos: outranksNumberConversion(key, pos) };
   });
 }
 

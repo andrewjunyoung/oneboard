@@ -1,0 +1,93 @@
+.key {
+  cursor: default;
+}
+
+.branch {
+  cursor: pointer;
+}
+
+.unused {
+  opacity: 0.45;
+}
+
+.face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.cap {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font: 12px ui-monospace, monospace;
+}
+
+.shape {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font: 12px system-ui, sans-serif;
+  opacity: 0.8;
+}
+
+.exact,
+.deeper {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  font: 22px system-ui, sans-serif;
+}
+
+.deeper {
+  opacity: 0.5;
+}
+
+.rank {
+  position: absolute;
+  right: 5px;
+  bottom: 3px;
+  font: 9px ui-monospace, monospace;
+  opacity: 0.7;
+}
+
+.options {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.options button {
+  font: 13px "Inter", system-ui, sans-serif;
+  padding: 6px 12px;
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-1);
+  cursor: pointer;
+}
+
+.options button:disabled {
+  color: var(--text-3);
+  cursor: default;
+}
+
+.prefix {
+  color: var(--text-1);
+  font: 15px ui-monospace, monospace;
+}
+
+.detail {
+  min-height: 20px;
+  margin: 0 0 8px;
+  color: var(--text-1);
+  font: 13px ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  color: var(--text-2);
+  font-size: 12px;
+}

@@ -1,24 +1,22 @@
-const ROWS: [label: string, pinyin: string, wubi: string, oracle: string][] = [
-  ["1 key", "0.2%", "19.4%", "25.3%"],
-  ["2 keys", "34.4%", "38.1%", "43.2%"],
-  ["3 keys", "39.6%", "33.1%", "23.7%"],
-  ["4 keys", "19.4%", "9.4%", "7.1%"],
-  ["5 keys", "6.3%", "—", "0.8%"],
-  ["6 keys", "0.2%", "—", "0.0%"],
-];
-const PINYIN = "2.978", WUBI = "2.325", ORACLE = "2.147";
+import { siteHead, siteHeader } from "./site.ts";
 
-export function comparisonPage(nav: string): string {
+const ROWS: [label: string, pinyin: string, wubi: string, huma: string, oracle: string][] = [
+  ["1 key", "0.2%", "19.4%", "19.4%", "25.4%"],
+  ["2 keys", "34.4%", "38.1%", "50.0%", "52.5%"],
+  ["3 keys", "39.6%", "33.1%", "29.0%", "19.2%"],
+  ["4 keys", "19.4%", "9.4%", "1.6%", "2.7%"],
+  ["5 keys", "6.3%", "—", "—", "0.2%"],
+  ["6 keys", "0.2%", "—", "—", "0.0%"],
+];
+const PINYIN = "2.978", WUBI = "2.325";
+const HUMA = "2.128", ORACLE = "1.998";
+
+export function comparisonPage(active: string): string {
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oracle vs Wubi vs Pinyin</title>
+<html lang="en"><head>
+${siteHead("Oracle vs Huma vs Wubi vs Pinyin")}
 <style>
-:root{color-scheme:light;--page:#fcfcfb;--text-1:#0b0b0b;--text-2:#52514e;--grid:#e4e3df;--series:#2a78d6}
-@media (prefers-color-scheme: dark){:root{color-scheme:dark;--page:#1a1a19;--text-1:#ffffff;` +
-    `--text-2:#c3c2b7;--grid:#383835;--series:#3987e5}}
-body{margin:0;padding:24px 16px;background:var(--page);color:var(--text-1);font:14px system-ui,sans-serif}
-main{max-width:720px;margin:0 auto}
+main{max-width:720px}
 h1{font-size:20px;margin:0 0 16px}
 h2{font-size:15px;margin:24px 0 8px}
 .big{display:flex;flex-wrap:wrap;gap:8px 40px;margin:0 0 8px}
@@ -32,33 +30,42 @@ th{color:var(--text-2);font-weight:500}
 tfoot td{font-weight:600}
 p,li{color:var(--text-2);line-height:1.5}
 </style></head><body><main>
-${nav}
-<h1>Oracle vs Wubi 86 vs pinyin</h1>
+${siteHeader(active)}
+<h1>Oracle vs Huma vs Wubi 86 vs pinyin</h1>
 <section class="big" aria-label="Average keys per char">
 <div><b>${ORACLE}</b><span>Oracle: keys per char, weighted by real text</span></div>
+<div><b>${HUMA}</b><span>Huma: keys per char, weighted by real text</span></div>
 <div><b>${WUBI}</b><span>Wubi 86: keys per char, weighted by real text</span></div>
 <div><b>${PINYIN}</b><span>Pinyin: letters per syllable, weighted by real text</span></div>
 </section>
 <h2>Share of text by key length</h2>
 <table>
-<thead><tr><th>Key length</th><th>Pinyin</th><th>Wubi 86</th><th>Oracle</th></tr></thead>
-<tbody>${ROWS.map(([l, p, w, o]) => `<tr><td>${l}</td><td>${p}</td><td>${w}</td><td>${o}</td></tr>`).join("")}</tbody>
-<tfoot><tr><td>Average keys per char</td><td>${PINYIN}</td><td>${WUBI}</td><td>${ORACLE}</td></tr></tfoot>
+<thead><tr><th>Key length</th><th>Pinyin</th><th>Wubi 86</th><th>Huma</th><th>Oracle</th></tr></thead>
+<tbody>${ROWS.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody>
+<tfoot><tr><td>Average keys per char</td>` +
+    `<td>${PINYIN}</td><td>${WUBI}</td><td>${HUMA}</td><td>${ORACLE}</td></tr></tfoot>
 </table>
-<h2>Why Oracle is shorter</h2>
+<h2>Where the differences come from</h2>
 <ul>
-<li>Oracle's short keys go to the commonest chars first, so its two-key keys cover 43% of text. ` +
+<li>Oracle's short keys go to the commonest chars first, so its two-key keys cover 52% of text, more than Huma's. ` +
     `Wubi's ~600 two-key short codes are fixed by the key pair a char starts with, and cover 38%.</li>
-<li>Oracle has 34 single-key chars to Wubi's 25.</li>
-<li>Wubi never needs more than 4 keys; a few rare Oracle chars need 5 or 6.</li>
+<li>Oracle is now shorter than Huma, by 0.130 keys per char (6%). ` +
+    `Huma's 734 two-key codes cover half of all text, ` +
+    `and only 1.6% of text needs a full four-key code.</li>
+<li>Oracle has 44 single-key chars, against 26 for Huma and 25 for Wubi, ` +
+    `so it types the most text in one key: 25% to their 19%.</li>
+<li>Wubi and Huma never need more than 4 keys; 1,270 rare Oracle chars need 5 or 6, ` +
+    `which together are 0.2% of text.</li>
 </ul>
 <h2>Method</h2>
-<p>Measured on 2026-11-03. ` +
+<p>Measured on 2026-11-08 with scripts/cjk/compare_codes.ts. ` +
     `Each char counts as often as it appears in Jun Da's modern Chinese character frequency list, ` +
     `and is typed with its shortest code. ` +
     `Wubi codes are from Rime's wubi86.dict.yaml (rime/rime-wubi), including its short codes; ` +
+    `Huma codes are from tiger.dict.yaml (humaIME/huma, version 2024.04.08), including its short codes; ` +
     `Oracle keys are smol_dict.txt as installed. ` +
-    `Over the 9,900 chars both tables share, which cover all of the measured text. ` +
+    `Over the 9,900 chars all three tables share, which cover all of the measured text. ` +
+    `For Wubi and Huma, 99.7% of text is the first candidate on its shortest code. ` +
     `None of the counts includes a key to commit the char.</p>
 <p>Pinyin is the full syllable of each char's customary reading (Unihan's kMandarin), letters only: ` +
     `no tone, and ü is one key (v). ` +

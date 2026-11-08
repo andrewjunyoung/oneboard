@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
 import Keyboard from "../components/keyboard/Keyboard";
+import type { KeyboardHandle } from "../components/keyboard/Keyboard";
 import SearchBar from "../components/SearchBar";
 import styles from "./DemoPage.module.css";
 
 const DemoPage: React.FC = () => {
-  const keyboardRef = useRef(null);
+  const keyboardRef = useRef<KeyboardHandle>(null);
   const [searchResult, setSearchResult] = useState<{
     complete: boolean;
     message?: string;
