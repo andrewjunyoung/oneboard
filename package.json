@@ -6,7 +6,7 @@
   "type": "module",
   "main": "src/wizard/main.js",
   "scripts": {
-    "pages": "tsx tests/graph.ts && tsx tests/pinyin_graph.ts",
+    "pages": "tsx tests/graph.ts",
     "dev": "npm run pages && cd src/web && vite",
     "build": "npm run pages && cd src/web && vite build",
     "lint": "cd src/web && eslint .",

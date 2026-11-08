@@ -247,6 +247,7 @@ function groups(fullKeys: Map<Sinogram, string>): Group[] {
         ["g \\ → x", "夕, so 夂 is x'", "多 x2, 各 x'o"],
         ["y d → l", "糸 inside a key", "红 lr, 组 l9"],
         ["w i → '", "阝 inside a key; 阝 alone is still wi", "队 ', 院 'u"],
+        ["/ m → \\", "禾 inside a key; 禾 alone is still /m", "利 \\, 程 \\o"],
       ],
     },
     {
