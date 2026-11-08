@@ -1,0 +1,106 @@
+.sheet-board {
+  overflow-x: auto;
+  margin: 4px 0 8px;
+}
+
+.sheet-board .keyboard-container {
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.sheet-board .keyboard {
+  min-width: 1020px;
+  transform: none;
+}
+
+.sheet-key {
+  cursor: default;
+}
+
+.sheet-unused {
+  opacity: 0.4;
+}
+
+.sheet-first,
+.sheet-legend i.sheet-first {
+  background-color: #4a3a12;
+}
+
+.sheet-inside,
+.sheet-legend i.sheet-inside {
+  background-color: #2c2f5c;
+}
+
+.sheet-stroke,
+.sheet-legend i.sheet-stroke {
+  background-color: #1f3d36;
+}
+
+.sheet-corner {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.sheet-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sheet-cap {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font: 12px ui-monospace, monospace;
+}
+
+.sheet-shape {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  font: 11px system-ui, sans-serif;
+  opacity: 0.7;
+}
+
+.sheet-main {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 19px;
+  font: 20px system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.sheet-long {
+  top: 23px;
+  font-size: 14px;
+}
+
+.sheet-sub {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 3px;
+  font: 10px ui-monospace, monospace;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sheet-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 6px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.sheet-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background-color: #383838;
+}

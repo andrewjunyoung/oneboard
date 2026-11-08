@@ -41,3 +41,7 @@
 .nav-link:hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
+
+.nav-link[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.1);
+}

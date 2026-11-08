@@ -5,40 +5,26 @@ import { fileURLToPath } from "node:url";
 import { readCsv } from "../src/cjk/csv.ts";
 import { chars, cmp, cpLen, fixed, grouped, isMain, lines, pct, xmlEscape } from "../src/cjk/text.ts";
 import type { Sinogram } from "../src/cjk/types/types.tsx";
-import { keyUsageSection } from "./key_usage.ts";
+import { keyCaps, keyUsageCharts } from "./key_usage.ts";
 import { cheatsheetPage } from "./learn.ts";
 import { comparisonPage } from "./comparison.ts";
+import { componentsPage } from "./component_freq.ts";
+import { buildComponentDb, COMPONENT_CHARS, COMPONENT_DB, writeComponentDb } from "../scripts/cjk/component_db.ts";
+import type { KeyEntry, OracleData } from "../src/web/src/components/oracle/oracleData.ts";
 import { keyShapes } from "../src/cjk/index.ts";
 import { isIdc } from "../src/cjk/sinograms.ts";
 import { ALL, LookalikeObject } from "../src/cjk/components.ts";
 
 export const ROOT = resolve(fileURLToPath(import.meta.url), "../..");
 export const SMOL_DICT = join(ROOT, "outputs/dicts/smol_dict.txt");
+const FULL_DICT = join(ROOT, "outputs/dicts/dict.txt");
 const CHAR_DB = join(ROOT, "data/char_db.csv");
-const GRAPH = join(ROOT, "src/web/public/oracle/keystrokes.html");
-const GRAPH_BARE = join(ROOT, "src/web/public/oracle/keystrokes_no_XYST.html");
+const GRAPH = join(ROOT, "src/web/public/oracle/keystrokes.json");
+const GRAPH_BARE = join(ROOT, "src/web/public/oracle/keystrokes_no_XYST.json");
 const CHEATSHEET = join(ROOT, "src/web/public/oracle/cheatsheet.html");
+const COMPONENTS_PAGE = join(ROOT, "src/web/public/oracle/components.html");
 const COMPARISON = join(ROOT, "src/web/public/oracle/comparison.html");
 
-const PAGES: [file: string, label: string][] = [
-  ["keystrokes.html", "Stats"],
-  ["cheatsheet.html", "Cheatsheet"],
-  ["comparison.html", "Comparison"],
-];
-
-export function nav(active: string): string {
-  return `<style>
-nav.tabs{display:flex;gap:4px;margin:0 0 20px;border-bottom:1px solid var(--grid)}
-nav.tabs a{padding:8px 12px;color:var(--text-2);text-decoration:none;` +
-    `border-bottom:2px solid transparent;margin-bottom:-1px}
-nav.tabs a:hover{color:var(--text-1)}
-nav.tabs a[aria-current=page]{color:var(--text-1);border-bottom-color:var(--series);font-weight:600}
-</style><nav class="tabs" aria-label="Pages"><a href="/">← Oneboard</a>` +
-    PAGES.map(([file, label]) => {
-      const current = file === active ? ' aria-current="page"' : "";
-      return `<a href="${file}"${current}>${label}</a>`;
-    }).join("") + "</nav>";
-}
 const MODIFIERS = "'YST";
 const GOAL = 5;
 const KEYS = 46;
@@ -158,16 +144,13 @@ function buildSvg(
     `width="${width}" height="${height}" font-family="system-ui, sans-serif" role="img" ` +
     `aria-label="${xmlEscape(title)}">`,
     "<style>",
-    "svg{--surface:#fcfcfb;--text-1:#0b0b0b;--text-2:#52514e;--grid:#e4e3df;--series:#2a78d6;}",
-    "@media (prefers-color-scheme: dark){svg{--surface:#1a1a19;--text-1:#ffffff;" +
-    "--text-2:#c3c2b7;--grid:#383835;--series:#3987e5;}}",
-    ".bg{fill:var(--surface)} .t1{fill:var(--text-1)} .t2{fill:var(--text-2)}",
+    ".bg{fill:var(--page)} .t1{fill:var(--text-1)} .t2{fill:var(--text-2)}",
     ".grid{stroke:var(--grid);stroke-width:1} .bar{fill:var(--series);pointer-events:none}",
     ".col{fill:transparent;cursor:pointer} .col:hover,.col.on{fill:var(--grid)}",
     ".sample{fill:var(--text-1);font-variant-numeric:normal} .hit{fill:transparent}",
     ".cap{pointer-events:none;stroke:var(--text-1);stroke-width:1.5;stroke-dasharray:4 3} .capt{pointer-events:none}",
     ".tip{display:none;pointer-events:none} .s:hover .tip{display:inline} .s:hover .sample{fill:var(--series)}",
-    ".tip rect{fill:var(--text-1)} .tip text{fill:var(--surface);font-family:ui-monospace,monospace}",
+    ".tip rect{fill:var(--text-1)} .tip text{fill:var(--page);font-family:ui-monospace,monospace}",
     "text{font-size:12px;font-variant-numeric:tabular-nums}",
     "</style>",
     `<rect class="bg" width="${width}" height="${height}"/>`,
@@ -250,237 +233,6 @@ function buildSvg(
   return out.join("\n");
 }
 
-const PAGE = String.raw`<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keystroke Distribution</title>
-<style>
-:root{color-scheme:light;--page:#fcfcfb;--text-1:#0b0b0b;--text-2:#52514e;--grid:#e4e3df;--series:#2a78d6}
-@media (prefers-color-scheme: dark){:root{color-scheme:dark;--page:#1a1a19;--text-1:#ffffff;` +
-String.raw`--text-2:#c3c2b7;--grid:#383835;--series:#3987e5}}
-body{margin:0;padding:24px 16px;background:var(--page);color:var(--text-1);font:14px system-ui,sans-serif}
-main{max-width:720px;margin:0 auto}
-svg{display:block;width:100%;height:auto}
-h2{font-size:15px;margin:16px 0 8px}
-h2 span{color:var(--text-2);font-weight:400}
-#list{max-height:360px;overflow-y:auto;border:1px solid var(--grid);border-radius:8px;padding:8px;
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px}
-.cell{display:flex;align-items:baseline;gap:6px;padding:3px 6px;border-radius:4px}
-.cell:hover{background:var(--grid)}
-.cell b{font-size:18px;font-weight:400}
-.cell code{color:var(--text-2);font:12px ui-monospace,monospace;overflow-wrap:anywhere}
-.hint{color:var(--text-2);margin:0 0 8px}
-#treewrap{position:relative;width:100%;aspect-ratio:1}
-#tree{display:block;width:100%;height:100%;cursor:pointer}
-#tip{position:absolute;pointer-events:none;display:none;max-width:280px;background:var(--text-1);color:var(--page);
-  font:12px ui-monospace,monospace;padding:6px 8px;border-radius:6px;white-space:pre-wrap;z-index:1}
-#q{box-sizing:border-box;width:100%;padding:8px 10px;margin-bottom:8px;font:18px system-ui,sans-serif;
-  color:var(--text-1);background:transparent;border:1px solid var(--grid);border-radius:8px}
-#result{min-height:20px;margin:0 0 8px;font:14px ui-monospace,monospace;overflow-wrap:anywhere}
-#decomp{margin:0 0 16px;display:grid;gap:2px}
-#decomp div{display:flex;gap:12px;align-items:baseline;font:14px ui-monospace,monospace;overflow-wrap:anywhere}
-#decomp b{font:18px system-ui,sans-serif;font-weight:400}
-#decomp code{color:var(--text-2);min-width:64px}
-#stats{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0 0 16px}
-#stats div{display:flex;flex-direction:column}
-#stats b{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
-#stats span{color:var(--text-2);font-size:12px}
-</style></head><body><main>
-__NAV__
-__STATS__
-<input id="q" type="text" placeholder="Type or paste chars to get their keys" aria-label="Chars to look up">
-<p id="result"></p>
-<div id="decomp" aria-label="Decompositions"></div>
-__SVG__
-<h2 id="head"></h2>
-<div id="list"></div>
-__USAGE__
-<section id="treesec">
-<h2>Key tree <span id="crumb"></span></h2>
-<p class="hint" id="treehint"></p>
-<div id="treewrap"><canvas id="tree"></canvas><div id="tip"></div></div>
-</section>
-</main>
-<script>
-const DATA = __DATA__;
-const head = document.getElementById("head"), list = document.getElementById("list");
-function show(len) {
-  const rows = DATA[len] || [];
-  head.textContent = len + " keys ";
-  const sub = document.createElement("span");
-  sub.textContent = "· " + rows.length.toLocaleString() + " chars, most common first";
-  head.appendChild(sub);
-  list.replaceChildren(...rows.map(([c, k]) => {
-    const cell = document.createElement("div"); cell.className = "cell";
-    const b = document.createElement("b"); b.textContent = c;
-    const code = document.createElement("code"); code.textContent = k;
-    cell.append(b, code); return cell;
-  }));
-  list.scrollTop = 0;
-  document.querySelectorAll(".col").forEach(el => el.classList.toggle("on", el.dataset.len === String(len)));
-}
-document.querySelectorAll(".col").forEach(el => el.addEventListener("click", () => show(el.dataset.len)));
-show(__START__);
-
-// Key tree: ring d is the d-th keystroke below the current prefix. Every node
-// splits into the same N sectors, one per key, in a fixed order.
-function node() { return {kids: new Map(), chars: [], n: 0, sample: []}; }
-const TRIE = node();
-const RANK = c => /[a-z]/.test(c) ? 0 : /[0-9]/.test(c) ? 1 : /[A-Z]/.test(c) ? 3 : 2;
-const entries = Object.keys(DATA).sort((a, b) => a - b).flatMap(n => DATA[n]);
-const used = new Set();
-for (const [c, k] of entries) {
-  if (/[^ -~]/.test(k)) continue;  // keys with raw CJK can't be typed
-  let nd = TRIE;
-  for (const ch of [""].concat([...k])) {
-    if (ch) {
-      used.add(ch);
-      if (!nd.kids.has(ch)) nd.kids.set(ch, node());
-      nd = nd.kids.get(ch);
-    }
-    nd.n++;
-    if (nd.sample.length < 12) nd.sample.push(c);
-  }
-  nd.chars.push(c);
-}
-const ALPHA = [...used].sort((a, b) => RANK(a) - RANK(b) || (a < b ? -1 : 1));
-const N = ALPHA.length;
-document.getElementById("treehint").textContent =
-  N + " sectors per ring, one per key (" + ALPHA.join("") + "). Rings go outwards one keystroke at a time. " +
-  "Solid = that prefix types the char; faded = most common char further down. ` +
-String.raw`Click a sector to zoom in, the centre to go back.";
-
-const cv = document.getElementById("tree"), ctx = cv.getContext("2d"), tip = document.getElementById("tip");
-const treeSection = document.getElementById("treesec");
-const RINGS = [0.5, 0.3, 0.2];  // share of the radius for each visible ring
-let path = [], geo = null;
-const current = () => path.reduce((nd, k) => nd.kids.get(k), TRIE);
-
-function resize() {
-  if (treeSection.hidden) return;  // A hidden canvas has no size to draw into
-  const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
-  cv.width = r.width * d; cv.height = r.height * d;
-  ctx.setTransform(d, 0, 0, d, 0, 0);
-  draw();
-}
-
-function draw() {
-  const W = cv.getBoundingClientRect().width, css = getComputedStyle(document.documentElement);
-  const col = name => css.getPropertyValue(name).trim();
-  const R = W / 2 - 4, r0 = R * 0.14, radii = [r0];
-  RINGS.forEach(f => radii.push(radii[radii.length - 1] + (R - r0) * f));
-  geo = {cx: W / 2, cy: W / 2, radii, r0};
-  ctx.clearRect(0, 0, W, W);
-  const root = current(), maxLog = Math.log(1 + root.n);
-
-  function sector(r1, r2, s, e) {
-    ctx.beginPath(); ctx.arc(geo.cx, geo.cy, r2, s, e); ctx.arc(geo.cx, geo.cy, r1, e, s, true); ctx.closePath();
-  }
-  function label(nd, key, depth, s, e, strength) {
-    const m = (s + e) / 2, flip = Math.cos(m) < 0, r1 = radii[depth], r2 = radii[depth + 1];
-    ctx.save(); ctx.translate(geo.cx, geo.cy); ctx.rotate(flip ? m + Math.PI : m);
-    ctx.textBaseline = "middle"; ctx.textAlign = flip ? "right" : "left";
-    const dir = flip ? -1 : 1, ink = strength > 0.55 ? "#ffffff" : col("--text-1");
-    ctx.fillStyle = ink; ctx.font = "11px ui-monospace, monospace";
-    ctx.fillText(key, dir * (r1 + 6), 0);
-    const out = nd.chars[0] || nd.sample[0];
-    ctx.globalAlpha = nd.chars.length ? 1 : 0.45; ctx.font = "16px system-ui, sans-serif";
-    ctx.fillText(out, dir * (r1 + (r2 - r1) * 0.45), 0);
-    ctx.restore();
-  }
-  (function rec(nd, depth, a0, a1) {
-    const span = (a1 - a0) / N;
-    ALPHA.forEach((k, i) => {
-      const child = nd.kids.get(k);
-      if (!child) return;
-      const s = a0 + i * span, e = s + span, strength = 0.15 + 0.85 * Math.log(1 + child.n) / maxLog;
-      ctx.globalAlpha = strength; ctx.fillStyle = col("--series");
-      sector(radii[depth], radii[depth + 1], s, e); ctx.fill();
-      ctx.globalAlpha = 1; ctx.strokeStyle = col("--page"); ctx.lineWidth = depth ? 0.25 : 1; ctx.stroke();
-      if (depth === 0) label(child, k, depth, s, e, strength);
-      if (depth < RINGS.length - 1) rec(child, depth + 1, s, e);
-    });
-  })(root, 0, -Math.PI / 2, 1.5 * Math.PI);
-
-  ctx.beginPath(); ctx.arc(geo.cx, geo.cy, r0 - 2, 0, 2 * Math.PI);
-  ctx.fillStyle = col("--page"); ctx.fill(); ctx.strokeStyle = col("--grid"); ctx.stroke();
-  ctx.fillStyle = col("--text-1"); ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.font = "15px ui-monospace, monospace"; ` +
-String.raw`ctx.fillText(path.join("") || "start", geo.cx, geo.cy - (root.chars.length ? 10 : 0));
-  if (root.chars.length) { ctx.font = "20px system-ui, sans-serif"; ctx.fillText(root.chars[0], geo.cx, geo.cy + 14); }
-  document.getElementById("crumb").textContent = path.length ? "· " + path.join("") + "…" : "";
-}
-
-function hit(ev) {
-  const r = cv.getBoundingClientRect(), x = ev.clientX - r.left - geo.cx, y = ev.clientY - r.top - geo.cy;
-  const rad = Math.hypot(x, y);
-  if (rad < geo.r0) return {centre: true};
-  const depth = geo.radii.findIndex((v, i) => i > 0 && rad < v) - 1;
-  if (depth < 0) return null;
-  let a = Math.atan2(y, x); if (a < -Math.PI / 2) a += 2 * Math.PI;
-  let nd = current(), a0 = -Math.PI / 2, a1 = 1.5 * Math.PI;
-  const keys = [];
-  for (let d = 0; d <= depth; d++) {
-    const span = (a1 - a0) / N, i = Math.min(N - 1, Math.floor((a - a0) / span)), k = ALPHA[i];
-    nd = nd.kids.get(k);
-    if (!nd) return null;
-    keys.push(k); a0 += i * span; a1 = a0 + span;
-  }
-  return {keys, nd};
-}
-
-cv.addEventListener("mousemove", ev => {
-  const h = hit(ev);
-  if (!h || (h.centre && !path.length)) { tip.style.display = "none"; return; }
-  tip.textContent = h.centre ? "back to " + (path.slice(0, -1).join("") || "start")
-    : path.concat(h.keys).join("") + " -> " + (h.nd.chars.length ? h.nd.chars.join(" ") : "(intermediate)") +
-      "\n" + h.nd.n.toLocaleString() + " chars from here: " + h.nd.sample.join("");
-  const r = cv.getBoundingClientRect();
-  tip.style.display = "block";
-  tip.style.left = Math.min(ev.clientX - r.left + 12, r.width - 200) + "px";
-  tip.style.top = (ev.clientY - r.top + 12) + "px";
-});
-cv.addEventListener("mouseleave", () => { tip.style.display = "none"; });
-cv.addEventListener("click", ev => {
-  const h = hit(ev);
-  if (!h) return;
-  if (h.centre) path.pop(); else if (h.nd.kids.size) path.push(...h.keys);
-  tip.style.display = "none"; draw();
-});
-window.addEventListener("resize", resize);
-resize();
-
-// Lookup: one char opens the tree at its last key; several just list their keys.
-const keyOf = new Map(entries), result = document.getElementById("result");
-const DECOMP = __DECOMP__, decomp = document.getElementById("decomp");
-const MAX_DECOMP = 20;  // chars shown with their decomposition; more just list their keys
-const inTree = key => key && !/[^ -~]/.test(key);
-document.getElementById("q").addEventListener("input", ev => {
-  const typed = [...ev.target.value].filter(c => !/\s/.test(c));
-  const keys = typed.map(c => keyOf.get(c) ?? "?");
-  result.textContent = keys.join(" ");
-  decomp.replaceChildren(...typed.slice(0, MAX_DECOMP).filter(c => DECOMP[c]).map(c => {
-    const row = document.createElement("div");
-    const b = document.createElement("b"); b.textContent = c;
-    const code = document.createElement("code"); code.textContent = keyOf.get(c) ?? "?";
-    const parts = document.createElement("span"); parts.textContent = DECOMP[c];
-    row.append(b, code, parts); return row;
-  }));
-  treeSection.hidden = typed.length > 1;
-  if (!treeSection.hidden) {
-    path = inTree(keyOf.get(typed[0])) ? [...keyOf.get(typed[0])].slice(0, -1) : [];
-    resize();
-  }
-});
-</script></body></html>
-`;
-
-function dataJson(data: Map<number, string[][]>): string {
-  const str = (s: string) => JSON.stringify(s);
-  return "{" + [...data].map(([n, rows]) =>
-    `"${n}": [` + rows.map(r => "[" + r.map(str).join(", ") + "]").join(", ") + "]").join(", ") + "}";
-}
-
 export function averageKeys(
   codes: Map<Sinogram, string>,
   freq: Map<Sinogram, number>,
@@ -495,32 +247,32 @@ export function averageKeys(
   return { weighted: keys / uses, equal };
 }
 
-function statsHtml(codes: Map<Sinogram, string>, freq: Map<Sinogram, number>): string {
-  const { weighted, equal } = averageKeys(codes, freq);
-  return `<section id="stats" aria-label="Average keys per char">` +
-    `<div><b>${fixed(weighted, 2)}</b>` +
-    "<span>keys per char you type, weighted by how often each char is used</span></div>" +
-    `<div><b>${fixed(equal, 2)}</b>` +
-    `<span>keys per char, every char equal (${grouped(codes.size)} chars)</span></div></section>`;
-}
-
-function buildHtml(
+export function oracleData(
   codes: Map<Sinogram, string>,
   freq: Map<Sinogram, number>,
   title: string,
-  active = "keystrokes.html",
-): string {
+): OracleData {
   const byLength = charsByLength(codes, freq);
-  const data = new Map([...byLength].map(([n, cs]) => [n, cs.map(c => [c, codes.get(c)!])]));
-  const past = [...data.keys()].filter(n => n > GOAL);
-  const start = past.length ? Math.min(...past) : Math.max(...data.keys());
-  return PAGE.replace("__NAV__", () => nav(active))
-    .replace("__STATS__", () => statsHtml(codes, freq))
-    .replace("__SVG__", () => buildSvg(codes, freq, title))
-    .replace("__USAGE__", () => keyUsageSection(codes, freq, keyShapes()))
-    .replace("__DATA__", () => dataJson(data).replaceAll("</", "<\\/"))
-    .replace("__DECOMP__", () => JSON.stringify(Object.fromEntries(decompositions(codes))).replaceAll("</", "<\\/"))
-    .replace("__START__", String(start));
+  const lengths = [...byLength.keys()];
+  const past = lengths.filter(n => n > GOAL);
+  const { weighted, equal } = averageKeys(codes, freq);
+  const rows = (cs: Sinogram[]): KeyEntry[] => cs.map(c => [c, codes.get(c)!]);
+  return {
+    title,
+    stats: {
+      weighted,
+      equal,
+      chars: codes.size,
+    },
+    chart: buildSvg(codes, freq, title),
+    usageCharts: keyUsageCharts(codes, freq),
+    byLength: Object.fromEntries([...byLength].map(([n, cs]) => [String(n), rows(cs)])),
+    start: past.length ? Math.min(...past) : Math.max(...lengths),
+    decompositions: Object.fromEntries(decompositions(codes)),
+    shapes: Object.fromEntries(keyShapes()),
+    caps: keyCaps(),
+    frequencies: Object.fromEntries([...codes.keys()].filter(c => freq.get(c)).map(c => [c, freq.get(c)!])),
+  };
 }
 
 function buildGraph(dictPath = SMOL_DICT, outPath = GRAPH, ignore = ""): string {
@@ -531,15 +283,33 @@ function buildGraph(dictPath = SMOL_DICT, outPath = GRAPH, ignore = ""): string 
     title += ` (without ${[...ignore].join("/")})`;
   }
   mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, buildHtml(codes, charCounts(), title, basename(outPath)));
+  writeFileSync(outPath, JSON.stringify(oracleData(codes, charCounts(), title)));
   return outPath;
 }
 
 export function buildGraphs(dictPath = SMOL_DICT): string[] {
   mkdirSync(dirname(CHEATSHEET), { recursive: true });
-  writeFileSync(CHEATSHEET, cheatsheetPage(nav(basename(CHEATSHEET))));
-  writeFileSync(COMPARISON, comparisonPage(nav(basename(COMPARISON))));
-  return [buildGraph(dictPath, GRAPH), buildGraph(dictPath, GRAPH_BARE, MODIFIERS), CHEATSHEET, COMPARISON];
+  writeFileSync(CHEATSHEET, cheatsheetPage(basename(CHEATSHEET), {
+    caps: keyCaps(),
+    shapes: Object.fromEntries(keyShapes()),
+    fullKeys: shortestCodes(FULL_DICT),
+  }));
+  writeFileSync(COMPARISON, comparisonPage(basename(COMPARISON)));
+  const componentDb = buildComponentDb({
+    fullKeys: shortestCodes(FULL_DICT),
+    typedKeys: shortestCodes(SMOL_DICT),
+  });
+  writeComponentDb(componentDb);
+  writeFileSync(COMPONENTS_PAGE, componentsPage(basename(COMPONENTS_PAGE), componentDb.stats));
+  return [
+    buildGraph(dictPath, GRAPH),
+    buildGraph(dictPath, GRAPH_BARE, MODIFIERS),
+    CHEATSHEET,
+    COMPARISON,
+    COMPONENTS_PAGE,
+    COMPONENT_DB,
+    COMPONENT_CHARS,
+  ];
 }
 
 if (isMain(import.meta)) {

@@ -1,121 +1,113 @@
-Layout marker: keys that only differ by their leading marker: 40
-  none dropped its marker · kept: 玥 _j-9; 青 |j-9
-  none dropped its marker · kept: 亓 |-h, 开 |-h; 井 )-h
-  none dropped its marker · kept: 丁 |-i · (𠃍 -i=, 𠃌 -i= has the bare key)
-  none dropped its marker · kept: 扪 _ju; 击 )ju
-  none dropped its marker · kept: 扒 _j8, 刊 _j8; 平 )j8
+Layout marker: keys that only differ by their leading marker: 41
+  none dropped its marker · kept: 玥 _19=; 青 |19=
+  none dropped its marker · kept: 亓 |-h=, 开 |-h=; 井 )-h=
+  none dropped its marker · kept: 丁 |-i= · (𠃍 -i=, 𠃌 -i= has the bare key)
+  none dropped its marker · kept: 扪 _ju=; 击 )ju=
+  none dropped its marker · kept: 扒 _j8=, 刊 _j8=; 平 )j8=
   none dropped its marker · kept: 枳 _mo8, 剌 _mo8; 柬 )mo8
-  none dropped its marker · kept: 束 )mo; 杏 |mo
+  none dropped its marker · kept: 束 )mo=; 杏 |mo=
   none dropped its marker · kept: 荆 _h-h8; 荊 |h-h8
   none dropped its marker · kept: 雀 |yjd; 惟 _yjd
-  none dropped its marker · kept: 闲 )um; 宋 |um
+  none dropped its marker · kept: 闲 )um=; 宋 |um=
   none dropped its marker · kept: 闳 )ur'q; 宏 |ur'q
   none dropped its marker · kept: 闾 )uoo; 宫 |uoo
   none dropped its marker · kept: 阛 )unh2ola; 寰 |unh2ola
-  none dropped its marker · kept: 阁 )ug\'o; 客 |ug\'o
-  none dropped its marker · kept: 旰 _ej; 旱 |ej
-  none dropped its marker · kept: 杲 |em; 果 )em
-  none dropped its marker · kept: 貝 |b8 · (贝 b8= has the bare key)
+  none dropped its marker · kept: 阁 )ux'o; 客 |ux'o
+  none dropped its marker · kept: 旰 _ej=; 旱 |ej=
+  none dropped its marker · kept: 杲 |em=; 果 )em=
+  none dropped its marker · kept: 貝 |b8= · (贝 b8= has the bare key)
   none dropped its marker · kept: 景 |e2oy; 晾 _e2oy
   none dropped its marker · kept: 暈 |en70T; 暉 _en70T
   none dropped its marker · kept: 晕 |en70; 晖 _en70
   none dropped its marker · kept: 呐 _ona; 呙 |ona
   none dropped its marker · kept: 呗 _ob8; 员 |ob8
-  none dropped its marker · kept: 只 |o8; 叭 _o8
-  none dropped its marker · kept: 屺 _iucv; 岂 |iucv
-  none dropped its marker · kept: 午 |f0 · (牛 f0= has the bare key)
-  化 a7= dropped its marker · kept: 仑 |a7
-  none dropped its marker · kept: 翕 |a-ov22; 翖 _a-ov22
+  none dropped its marker · kept: 只 |o8=; 叭 _o8=
+  none dropped its marker · kept: 屺 _iupv; 岂 |iupv
+  none dropped its marker · kept: 午 |f0= · (牛 f0= has the bare key)
+  化 a7= dropped its marker · kept: 仑 |a7=
+  none dropped its marker · kept: 翕 |a-o1d; 翖 _a-o1d
   none dropped its marker · kept: 旭 _9'e; 旮 |9'e
-  none dropped its marker · kept: 勺 )g\ · (夕 g\= has the bare key)
-  none dropped its marker · kept: 凤 )/s4 · (殳 /s4 has the bare key)
-  none dropped its marker · kept: 录 |c-i2a; 隶 )c-i2a
-  none dropped its marker · kept: 鷿 |c/o2h0/dT; 鸊 _c/o2h0/dT
-  none dropped its marker · kept: 弔 )csi; 引 _csi
-  none dropped its marker · kept: 习 )v2 · (彐 v2= has the bare key)
-  none dropped its marker · kept: 标 _m5; 柰 |m5
+  none dropped its marker · kept: 勺 )x= · (夕 x has the bare key)
+  none dropped its marker · kept: 凤 )/s4 · (殳 /s4= has the bare key)
+  none dropped its marker · kept: 录 |p-i2a; 隶 )p-i2a
+  none dropped its marker · kept: 鷿 |po2h0/dT; 鸊 _po2h0/dT
+  none dropped its marker · kept: 尺 )p\=; 飞 _p\=
+  none dropped its marker · kept: 弔 )psi; 引 _psi
+  none dropped its marker · kept: 习 )v2= · (彐 v2= has the bare key)
+  none dropped its marker · kept: 标 _m5=; 柰 |m5=
   none dropped its marker · kept: 另 |op'; 叻 _op'
-  none dropped its marker · kept: 户 |\c/ · (戶 \c/ has the bare key)
-  none dropped its marker · kept: 兄 |ol · (四 ol= has the bare key)
-  none dropped its marker · kept: 匹 )7l · (兂 7l= has the bare key)
+  none dropped its marker · kept: 户 |\p= · (戶 \p= has the bare key)
+  none dropped its marker · kept: 兄 |ol= · (四 ol= has the bare key)
+  none dropped its marker · kept: 匹 )7l= · (兂 7l= has the bare key)
   none dropped its marker · kept: 枞 _maa; 來 )maa
 
-Skip key [3, 1]: nobody new gets it: 21
+Skip key [3, 1]: nobody new gets it: 9
   r-/sd: wanted by 銎, 鞏
-  0-2sd: wanted by 螯, 鏊
+  0-2sd: wanted by 聱, 螯, 鏊
   rvas8: wanted by 顑, 顣
   ad/s8: wanted by 锧, 鑕
-  fwisd: wanted by 鳘, 緐
-  aigsd: wanted by 絛, 鞗
   /s/so: wanted by 颱, 颳
-  2/2sd: wanted by 癱, 瘋, 癢, 瘺
-  2/2s8: wanted by 瘌, 癩, 瘉
-  2/2sy: wanted by 癒, 癮, 癔
-  2/2s/: wanted by 痧, 瘍, already 疡's key
-  2/2so: wanted by 痂, 疴
   8nisdT: wanted by 鷩, 鱉
   u-hsa: wanted by 蹇, 褰
-  c/osa: wanted by 躄, 襞
-  c/osd: wanted by 鐾, 䴙, 繴
-  qvisd: wanted by 鞪, 蝥, 鍪, 鹜
-  ydgsoT: wanted by 絡, 綹
-  ydgso: wanted by 络, 绺
-  yd2s0T: wanted by 繂, 縴
-  2/2s4: wanted by 癜, already 疫's key
+  po2sa: wanted by 躄, 襞
+  po2sd: wanted by 鐾, 䴙
 
 Skip key [2, 2]: nobody new gets it: 2
   rvsb8: wanted by 顑, 顣
   adsb8: wanted by 锧, 鑕
 
-Single key: the single-key char wins, the old owners move to d: 34
-  1: 说 wins, 言 訁 讠 → d1
-  2: 就 wins, 二 亠 冫 → d2
-  4: 对 wins, 又 廴 → d4
-  e: 时 wins, 日 → de
-  o: 国 wins, 口 → do
-  r: 不 wins, 厂 丆 → dr
-  t: 地 wins, 土 → dt
-  u: 出 wins, 门 凵 → du
-  v: 了 wins, 那 → dv
-  y: 经 wins, 小 𫶧 心 忄 𭕄 → dy
-  0: 过 wins, 十 𬺰 → d0
-  3: 所 wins, 三 氵 → d3
-  7: 能 wins, 匕 匚 七 → d7
-  8: 来 wins, 刂 八 リ 丷 → d8
-  9: 有 wins, 月 → d9
-  b: 道 wins, 目 → db
-  g: 你 wins, 勹 → dg
-  h: 要 wins, 丌 卄 艹 → dh
-  i: 他 wins, 𠄌 丨 亅 → di
-  j: 我 wins, 干 𰀁 扌 → dj
-  m: 和 wins, 木 朩 → dm
-  p: 为 wins, 刀 → dp
-  q: 会 wins, 厶 龴 → dq
-  x: 这 wins, 㐅 乂 → dx
-  5: 种 wins, 示 礻 → d5
-  6: 在 wins, 田 → d6
-  c: 的 wins, コ ユ → dc
-  f: 后 wins, 卜 𠂉 → df
-  k: 可 wins, 大 → dk
-  l: 到 wins, 儿 → dl
-  n: 以 wins, 冂 冖 → dn
-  s: 是 wins, 收 → ds
-  w: 行 wins, 乜 → dw
-  z: 也 wins, 女 → dz
+Single key: the single-key char wins, the old owners move to key=: 34
+  1: 说 wins, 𠃋 王 → 1=
+  2: 就 wins, 二 → 2=
+  4: 对 wins, 又 → 4=
+  e: 时 wins, 日 → e=
+  o: 国 wins, 口 → o=
+  r: 不 wins, 厂 丆 → r=
+  t: 地 wins, 土 → t=
+  u: 出 wins, 门 凵 → u=
+  v: 了 wins, 那 → v=
+  y: 经 wins, 小 𫶧 心 → y=
+  0: 过 wins, 十 𬺰 → 0=
+  3: 所 wins, 三 → 3=
+  7: 能 wins, 匕 匚 七 → 7=
+  8: 来 wins, 刂 八 リ → 8=
+  9: 有 wins, 月 → 9=
+  b: 道 wins, 目 → b=
+  g: 你 wins, 勹 → g=
+  h: 要 wins, 丌 卄 → h=
+  i: 他 wins, 言 𠄌 丨 亅 → i=
+  j: 我 wins, 干 𰀁 → j=
+  m: 和 wins, 木 → m=
+  p: 为 wins, 尸 刀 コ ユ → p=
+  q: 会 wins, 厶 → q=
+  x: 这 wins, 㐅 乂 夕 → x=
+  5: 种 wins, 示 → 5=
+  6: 在 wins, 田 → 6=
+  c: 的 wins, 辶 → c=
+  f: 后 wins, 卜 → f=
+  k: 可 wins, 大 → k=
+  l: 到 wins, 儿 → l=
+  n: 以 wins, 冂 → n=
+  s: 是 wins, 收 → s=
+  w: 行 wins, 乜 → w=
+  z: 也 wins, 女 → z=
 
-smol_dict.txt: shared keys (all kept as candidates): 66
+smol_dict.txt: shared keys (all kept as candidates): 74
   ): 子 卫 孑
-  )2/: 疗 疖
-  )c0: 丑 肀
+  )2d: 疗 疖
   )g: 勻 匀
+  )p0: 丑 肀
   -: 乛 一
   -i=: 𠃍 𠃌
+  /8m6': 鄱 釉
   /s: 几 𠘨
+  0=: 十 𬺰
+  1=: 𠃋 王
+  7=: 匕 匚 七
+  8=: 刂 八 リ
   \: 丶 乀
   _/: 稅 税
-  _1: 讹 论
-  _1-T: 訂 订
-  _18T: 說 説
+  _1: 瑶 瑤
   _3: 汲 沒
   _3o: 泗 況
   _5: 禎 祯
@@ -123,16 +115,19 @@ smol_dict.txt: shared keys (all kept as candidates): 66
   _9g: 朐 胊
   _9v: 胪 臚
   _\: 郞 郎
-  _\v: 逮 逯
   _a: 仵 件
   _ad8T: 釟 釗
   _adT: 銳 鋭
   _adyT: 鈔 鉍
   _af: 侦 偵
+  _c: 逮 逯
+  _i: 讹 论
+  _i-T: 訂 订
+  _i8T: 說 説
   _j: 摇 搖
-  _j-: 瑶 瑤
   _j8: 扒 刊
-  _l: 腌 醃
+  _lT: 缝 縫
+  _ld: 腌 醃
   _mf: 楨 桢
   _mo: 枳 剌
   _muT: 欄 栏
@@ -141,28 +136,30 @@ smol_dict.txt: shared keys (all kept as candidates): 66
   _od: 蛻 蜕
   _wT: 駝 驼
   _y8: 悅 悦
-  _yT: 缝 縫
   a3: 仨 众
-  d0: 十 𬺰
-  d7: 匕 匚 七
-  d8: 刂 八 リ
-  dc: コ ユ
-  dh: 丌 卄
-  di: 𠄌 丨 亅
-  dj: 干 𰀁
-  dr: 厂 丆
-  du: 门 凵
-  dx: 㐅 乂
-  dy: 小 𫶧 心
+  ai: 信 个
   fd|: ⺮ 𥫗
   fnxT: 鹵 卣
+  h=: 丌 卄
+  hnl: 苋 萦
+  hx: 艾 芍
   i-=: 𠃊 乚
-  j-=: 𠃋 王
+  i=: 言 𠄌 丨 亅
+  j': 邗 于
+  j=: 干 𰀁
+  oi: 唁 中
+  p=: 尸 刀 コ ユ
   r-: 乙 工
+  r-p=: 厉 巨
+  r=: 厂 丆
+  u=: 门 凵
+  ui=: 訚 屮
   vi=: 卩 了 𠄐
+  x=: 㐅 乂 夕
+  y=: 小 𫶧 心
   |: 亓 开
-  |8o: 兌 兑
-  |\: 導 导
+  |8: 兌 兑
+  |c: 導 导
   |f: 肯 肻
   |fb: 贞 貞
   |h: 茲 兹

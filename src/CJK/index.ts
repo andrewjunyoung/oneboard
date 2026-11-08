@@ -203,14 +203,24 @@ const SHORT_FORMS = new Map<Sinogram, string>([["几", "/1"]]);
 const SHORT_FORM_ABOVE = 5;
 
 const COMPOSITION_REWRITES = new Map<string, string>([
-  ["⿻丿土", "⿻土丿"], ["⿱𠃍一", "コ"], ["⿰𠄌丨", "⿰㇉丨"], ["⿰糹乛丨", "⿰糹⿰㇉丨"],
-  ["⿻未丷", "⿻一⿻丷木"], ["⿴⿱⿱艹一八⿱一一", "⿳艹三八"],
-  ["十⿴⿱冂一三", "十⿱目一"], ["十⿱⿴⿱冂一三八", "十⿳目一八"],
-  ["⿳亠丷厂", "⿳亠䒑丿"], ["⿻一厶", "⿱亠厶"],
-  ["乛一乛一乛", "コ乛一乛"], ["⿸⿰𠄌コ⿻一㇂", "コ乛一乛"],
-  ["⿱亠⿲丿⿰丨丨丶", "⿱亠⿲丿丨八"], ["⿻小丿", "⿻丿小"],
+  ["⿻丿土", "⿻土丿"],
+  ["⿱𠃍一", "コ"],
+  ["⿰𠄌丨", "⿰㇉丨"],
+  ["⿰糹乛丨", "⿰糹⿰㇉丨"],
+  ["⿻未丷", "⿻一⿻丷木"],
+  ["⿴⿱⿱艹一八⿱一一", "⿳艹三八"],
+  ["十⿴⿱冂一三", "十⿱目一"],
+  ["十⿱⿴⿱冂一三八", "十⿳目一八"],
+  ["⿳亠丷厂", "⿳亠䒑丿"],
+  ["⿻一厶", "⿱亠厶"],
+  ["乛一乛一乛", "コ乛一乛"],
+  ["⿸⿰𠄌コ⿻一㇂", "コ乛一乛"],
+  ["⿱亠⿲丿⿰丨丨丶", "⿱亠⿲丿丨八"],
+  ["⿻小丿", "⿻丿小"],
   ["丶丶一丨", "斗"],
-  ["⿳𠃋𠃋㇀", "纟"], ["⿱⿽𠃋厶小", "糸"], ["⿱幺小", "糸"],
+  ["⿳𠃋𠃋㇀", "纟"],
+  ["⿱⿽𠃋厶小", "糸"],
+  ["⿱幺小", "糸"],
   ["⿱⿱⿰口口犬⿰口口", "⿱⿱⿰口口大⿰口口"],
   ["⿸丆𠃌", "⿱一刀"],
   ["⿻𠂉⿻㇀丨", "牛"],
@@ -221,6 +231,7 @@ const COMPOSITION_REWRITES = new Map<string, string>([
   ["⿰丿㇍", "几"],
   ["⿻二山", "⿻干凵"],
   ["⿹㇉丿", "⿹勹丿"],
+  ["⿱丷⿱一廾", "⿱䒑廾"],
 ]);
 
 function codeLength(encoding: string): number {
@@ -434,8 +445,14 @@ function abbreviateMultiToken(encoding: string): string {
 export function normalizeKey(encoding: string): string {
   if (cpLen(encoding) <= 1) return encoding;
   const key = chars(encoding)[0] + cpSlice(encoding, 1).replace(/[)|_]/g, "");
-  return replaceAll(replaceAll(key, "===", "3"), "==", "-").replace(/v\/(?!i)/g, "p").replace(/vv(?!i)/g, "5")
-    .replace(/=v(?!i)/g, "7").replace(/\\n(?!i)/g, "u").replace(/4o(?!i)/g, "k").replace(/ll(?!i)/g, "2");
+  return replaceAll(replaceAll(key, "===", "3"), "==", "-")
+    .replace(/v\/(?!i)/g, "p")
+    .replace(/c\/(?!i)/g, "p")
+    .replace(/vv(?!i)/g, "5")
+    .replace(/=v(?!i)/g, "7")
+    .replace(/\\n(?!i)/g, "u")
+    .replace(/4o(?!i)/g, "k")
+    .replace(/ll(?!i)/g, "2");
 }
 
 export const OUTPUT_KEY_SWAPS = new Map<string, string>([
@@ -444,7 +461,13 @@ export const OUTPUT_KEY_SWAPS = new Map<string, string>([
 ]);
 export const swapKeys = (key: string): string => [...key].map(k => OUTPUT_KEY_SWAPS.get(k) ?? k).join("");
 
-export const OUTPUT_KEY_MERGES = new Map<string, string>([['"', "3"], ["=", "2"]]);
+export const OUTPUT_KEY_MERGES = new Map<string, string>([
+  ['"', "3"],
+  ["=", "2"],
+  ["k", "i"],
+  ["c", "p"],
+  ["C", "c"],
+]);
 
 export const OUTPUT_KEY_SHIFTS = new Map<string, string>([
   ["d", "q"], ["q", "k"], ["k", "1"], ["1", "s"], ["s", "w"], ["w", "y"], ["y", "l"], ["l", "d"],
@@ -477,17 +500,55 @@ export function keyShapes(): Map<string, string> {
 }
 
 export const TERMINATOR = "=";
+export const TERMINATED_LENGTHS = new Set([2, 3]);
 
 export function addTerminators(entries: string[][]): string[][] {
   return entries.map(([key, ...rest]) => {
     const marker = key.endsWith("T") ? "T" : "";
     const body = key.slice(0, key.length - marker.length);
-    return [cpLen(body) === 2 && !/[_|]$/.test(body) ? body + TERMINATOR + marker : key, ...rest];
+    const open = TERMINATED_LENGTHS.has(cpLen(body)) && !/[_|=]$/.test(body);
+    return [open ? body + TERMINATOR + marker : key, ...rest];
   });
 }
 
+export const OUTPUT_SEQUENCE_MERGES = new Map<string, string>([
+  ["j-", "1"],
+  ["g\\", "x"],
+  ["yd", "l"],
+  ["2/2", "2d"],
+  ["-nh", "-d"],
+  ["r3i", "'d"],
+  ["a-p-", "0d"],
+  ["a\\q", "qd"],
+  ["28x", "8d"],
+  ["v22", "1d"],
+  ["2ovi", "5d"],
+  ["pv''", "6d"],
+  ["tfa", "td"],
+  ["pv'", "bd"],
+  ["0-o", "cd"],
+  ["/b/", "kd"],
+  ["qvi/", "sd"],
+  ["p7a", "wd"],
+  ["/3i3", "zd"],
+  ["wi", "'"],
+]);
+
+const SEQUENCE_MERGE_EXEMPT = new Set<Sinogram>(["糸", "阝"]);
+
+const escapeRegex = (s: string): string => s.replace(/[\\^$.*+?()[\]{}|/-]/g, "\\$&");
+
+const mergeSequences = (key: string): string => [...OUTPUT_SEQUENCE_MERGES].reduce(
+  (merged, [sequence, target]) => merged.replace(new RegExp(`${escapeRegex(sequence)}(?!d)`, "g"), target),
+  key,
+);
+
 export function mergeKeys(entries: string[][], merges = OUTPUT_KEY_MERGES, shifts = OUTPUT_KEY_SHIFTS): string[][] {
-  return entries.map(([key, ...rest]) => [mapKeys(mapKeys(key, merges), shifts), ...rest]);
+  return entries.map(([key, ...rest]) => {
+    const mapped = mapKeys(mapKeys(key, merges), shifts);
+    const exempt = rest[0] !== undefined && SEQUENCE_MERGE_EXEMPT.has(rest[0]);
+    return [exempt ? mapped : mergeSequences(mapped), ...rest];
+  });
 }
 
 const FENCE = "\u0000";
@@ -755,18 +816,22 @@ export const SINGLE_KEY_CHARS = new Map<string, Sinogram>([
   ["z", "也"],
 ]);
 
+export const displacedKey = (key: string): string => key + TERMINATOR;
+
 export function applySingleKeys(entries: string[][], clashes?: Clashes): string[][] {
-  const single = (key: string) => SINGLE_KEY_CHARS.has(key.replace(/[_|]T?$/, ""));
-  const moved = entries.map(([key, char, ...rest]) => [single(key) ? "d" + key : key, char, ...rest]);
+  const single = (key: string) => SINGLE_KEY_CHARS.has(key);
+  const moved = entries.map(([key, char, ...rest]) => [single(key) ? displacedKey(key) : key, char, ...rest]);
   const taken = new Set(entries.map(([key]) => key));
   for (const [key] of entries) {
-    if (single(key) && taken.has("d" + key)) throw new Error(`SINGLE_KEY_CHARS: d${key} is already a key`);
+    if (single(key) && taken.has(displacedKey(key))) {
+      throw new Error(`SINGLE_KEY_CHARS: ${displacedKey(key)} is already a key`);
+    }
   }
   for (const [key, single] of SINGLE_KEY_CHARS) {
-    const owners = entries.filter(([k]) => k === key || k.replace(/[_|]T?$/, "") === key).map(([, char]) => char);
+    const owners = entries.filter(([k]) => k === key).map(([, char]) => char);
     if (owners.length) {
-      const kind = "Single key: the single-key char wins, the old owners move to d";
-      noteClash(clashes, kind, `${key}: ${single} wins, ${owners.join(" ")} → d${key}`);
+      const kind = `Single key: the single-key char wins, the old owners move to key${TERMINATOR}`;
+      noteClash(clashes, kind, `${key}: ${single} wins, ${owners.join(" ")} → ${displacedKey(key)}`);
     }
   }
   return [...moved, ...[...SINGLE_KEY_CHARS].map(([key, char]) => [key, char, "名詞"])];
@@ -783,7 +848,55 @@ export function charUsage(): Map<Sinogram, number> {
   return usageCache;
 }
 
-export const smolEntries = (entries: string[][]): string[][] => applySingleKeys(prefixEntries(entries));
+export const ABBREVIATIONS = new Map<string, Sinogram>([
+  ["dr", "面"],
+  ["dz", "她"],
+  ["dt", "者"],
+  ["d2", "意"],
+  ["dh", "期"],
+  ["da", "命"],
+  ["df", "此"],
+  ["sh", "基"],
+  ["d-", "正"],
+  ["sa", "很"],
+  ["sf", "物"],
+  ["kf", "战"],
+  ["s-", "政"],
+  ["dm", "相"],
+  ["d'", "等"],
+  ["s2", "产"],
+  ["q2", "新"],
+  ["dp", "己"],
+  ["d0", "制"],
+  ["sp", "加"],
+  ["x-", "西"],
+  ["xh", "斯"],
+  ["xa", "合"],
+  ["do", "回"],
+  ["s0", "特"],
+  ["d1", "亲"],
+  ["qa", "化"],
+  ["st", "老"],
+  ["sr", "度"],
+  ["dy", "常"],
+  ["xt", "教"],
+  ["sy", "党"],
+  ["d3", "立"],
+  ["so", "员"],
+]);
+
+export function applyAbbreviations(smol: string[][], fullKeys: Set<string>): string[][] {
+  const taken = new Set(smol.map(([key]) => key));
+  for (const [code, char] of ABBREVIATIONS) {
+    if (taken.has(code) || fullKeys.has(code)) {
+      throw new Error(`ABBREVIATIONS: ${code} for ${char} is already a key`);
+    }
+  }
+  return [...smol, ...[...ABBREVIATIONS].map(([code, char]) => [code, char, "名詞"])];
+}
+
+export const smolEntries = (entries: string[][]): string[][] =>
+  applyAbbreviations(applySingleKeys(prefixEntries(entries)), new Set(entries.map(([key]) => key)));
 
 export function imeEntries(entries: string[][], smol: string[][]): string[][] {
   const fullKeys = new Map<string, string[]>();
@@ -879,8 +992,10 @@ async function main(): Promise<void> {
     const fullKeys = new Map(entries.map(([key, char]) => [char, key]));
     const comments = new Map(shortened.map(([key, char]) => [char, keyComment(key, fullKeys.get(char)!)]));
     writeDict(outputPath("dict.txt"), entries, comments);
-    writeDict(outputPath("smol_dict.txt"), shortened, comments);
-    writeDict(outputPath("ime_dict.txt"), applySingleKeys(imeEntries(entries, prefixes)), comments);
+    const fullKeySet = new Set(entries.map(([key]) => key));
+    writeDict(outputPath("smol_dict.txt"), applyAbbreviations(shortened, fullKeySet), comments);
+    const ime = applySingleKeys(imeEntries(entries, prefixes));
+    writeDict(outputPath("ime_dict.txt"), applyAbbreviations(ime, fullKeySet), comments);
     genStrokeDict(comments, args.s, args.t, clashes);
     reportClashes(clashes);
     if (!args.s && !args.t) checkCoverage();

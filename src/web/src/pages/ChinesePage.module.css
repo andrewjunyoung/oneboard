@@ -113,11 +113,18 @@ body {
 }
 
 .features {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-  max-width: 600px;
+  width: 100%;
+  max-width: 720px;
   margin: 40px 0;
+}
+
+@media (max-width: 600px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
 }
 
 .feature {
@@ -233,9 +240,9 @@ body {
   padding: 40px 0;
 }
 
-.demoSection {
-  text-align: center;
-  padding: 60px 0 80px 0;
+.oracleSection {
+  padding: 40px 0 80px;
+  text-align: left;
 }
 
 .ctaTitle {
@@ -243,60 +250,6 @@ body {
   font-weight: bold;
   color: #fbbf24;
   margin-bottom: 40px;
-}
-
-.interactiveDemo {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 40px;
-  margin: 40px auto;
-  max-width: 700px;
-}
-
-.demoInteractiveTitle {
-  color: #10b981;
-  margin-bottom: 20px;
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-.demoInputContainer {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 20px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.demoInput {
-  padding: 12px 20px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(0, 0, 0, 0.3);
-  color: #e4e4e7;
-  font-size: 1.1rem;
-  min-width: 200px;
-  outline: none;
-  transition: all 0.3s ease;
-}
-
-.demoInput:focus {
-  border-color: rgba(251, 191, 36, 0.5);
-  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
-}
-
-.demoOutput {
-  font-size: 2.5rem;
-  font-weight: bold;
-  transition: color 0.3s ease;
-}
-
-.demoHint {
-  color: #a1a1aa;
-  font-size: 0.9rem;
 }
 
 .btn {
@@ -325,17 +278,6 @@ body {
 }
 
 @media (max-width: 768px) {
-  .demoInputContainer {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .demoInput {
-    min-width: auto;
-    width: 100%;
-    max-width: 300px;
-  }
-
   .heroTitle {
     font-size: 2.5rem;
   }

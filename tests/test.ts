@@ -1,7 +1,7 @@
 #!/usr/bin/env -S npx tsx
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { basename, join, relative } from "node:path";
 import { describe, test } from "node:test";
@@ -13,7 +13,6 @@ import { commonChars, loadSinograms } from "../src/cjk/sinograms.ts";
 import { cmp, cpLen, lines } from "../src/cjk/text.ts";
 import * as bpe from "./bpe.ts";
 import * as graph from "./graph.ts";
-import * as pinyinGraph from "./pinyin_graph.ts";
 
 const ROOT = graph.ROOT;
 
@@ -615,18 +614,14 @@ describe("InstallDictTest", () => {
     assert.throws(() => replaceEntries(db, "missing", []), /expected one dictionary/);
   });
 
+  test("tags digit-only nouns as abbreviations so they outrank number conversion", () => {
+    const entries = parseDictFile("9\t有\t名詞\n904\t肢\t名詞\n9a\t有\t名詞\n");
+    assert.deepEqual(entries.map(entry => entry.pos), [2, 2, 1]);
+  });
+
   test("refuses malformed dict lines", () => {
     assert.throws(() => parseDictFile("key-only\n"), /malformed/);
     assert.throws(() => parseDictFile("k\tv\t動詞\n"), /malformed/);
-  });
-});
-
-describe("PinyinTest", () => {
-  test("pinyin graph", () => {
-    const [path, bad] = pinyinGraph.buildGraph();
-    console.error(`\ngraph: ${rel(path)} (${bad.length} unparseable readings: ` +
-                  `${[...new Set(bad)].sort(cmp).join(", ")})`);
-    assert.ok(existsSync(path));
   });
 });
 

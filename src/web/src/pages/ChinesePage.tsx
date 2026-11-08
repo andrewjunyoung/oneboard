@@ -1,13 +1,15 @@
-import { useState } from "react";
 import type { JSX } from "react";
-import styles from "./CjkvPage.module.css";
+import OracleStats from "../components/oracle/OracleStats";
+import styles from "./ChinesePage.module.css";
 
 const downloadableName = "CjkvDict";
 const downloadable = `/${downloadableName}`;
 
-export default function CjkvPage(): JSX.Element {
-  const [inputValue, setInputValue] = useState("");
+interface ChinesePageProps {
+  dataUrl: string;
+}
 
+export default function ChinesePage({ dataUrl }: ChinesePageProps): JSX.Element {
   const handleDownload = () => {
     fetch(downloadable)
       .then((response) => response.blob())
@@ -21,31 +23,6 @@ export default function CjkvPage(): JSX.Element {
         a.remove();
         URL.revokeObjectURL(url);
       });
-  };
-
-  const mapping: Record<string, string> = {
-    "a--d": "会",
-    "va--d": "绘",
-    "a--dl": "刽",
-    "ha--d": "荟",
-    "ma--d": "桧",
-    "a--": "仒",
-    "a-": "亽",
-    "--": "二",
-    "--d": "云",
-    d: "厶",
-    a: "人",
-    "-": "一",
-  };
-
-  const getOutputChar = () => {
-    const input = inputValue.toLowerCase();
-    return mapping[input] || "?";
-  };
-
-  const getOutputColor = () => {
-    const input = inputValue.toLowerCase();
-    return mapping[input] ? "#10b981" : "#fbbf24";
   };
 
   return (
@@ -91,17 +68,17 @@ export default function CjkvPage(): JSX.Element {
             <div className={styles.feature}>
               <div className={styles.featureIcon}>⚡</div>
               <h3>FAST</h3>
-              <p>3x faster than traditional methods</p>
+              <p>50% faster than pinyin, shuangpin, and wubi</p>
             </div>
             <div className={styles.feature}>
               <div className={styles.featureIcon}>🎯</div>
-              <h3>ACCURATE</h3>
-              <p>Zero ambiguity, perfect precision</p>
+              <h3>UNAMBIGUOUS</h3>
+              <p>No character selection</p>
             </div>
             <div className={styles.feature}>
               <div className={styles.featureIcon}>🚀</div>
-              <h3>UNIQUE</h3>
-              <p>Revolutionary stroke-based approach</p>
+              <h3>EASY</h3>
+              <p>No practice or drills needed</p>
             </div>
           </div>
 
@@ -112,7 +89,7 @@ export default function CjkvPage(): JSX.Element {
               <span className={styles.demoArrow}>→</span>
               <span style={{ color: "#a1a1aa" }}>⿱人⿱二厶</span>
               <span className={styles.demoArrow}>→</span>
-              <span className={styles.demoKeys}>a--d</span>
+              <span className={styles.demoKeys}>a=q</span>
             </div>
             <div className={styles.demoExplanation}>
               Character → Strokes → Keys → Done
@@ -121,28 +98,8 @@ export default function CjkvPage(): JSX.Element {
         </div>
       </section>
 
-      <section className={styles.demoSection}>
-        <div className={styles.interactiveDemo}>
-          <h3 className={styles.demoInteractiveTitle}>Try It Right Here</h3>
-          <div className={styles.demoInputContainer}>
-            <input
-              type="text"
-              placeholder="Type: a--d"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              className={styles.demoInput}
-            />
-            <span
-              className={styles.demoOutput}
-              style={{ color: getOutputColor() }}
-            >
-              {getOutputChar()}
-            </span>
-          </div>
-          <p className={styles.demoHint}>
-            Try typing different stroke patterns
-          </p>
-        </div>
+      <section className={styles.oracleSection}>
+        <OracleStats dataUrl={dataUrl} />
       </section>
 
       <section className="content">

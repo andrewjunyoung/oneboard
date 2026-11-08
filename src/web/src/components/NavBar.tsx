@@ -1,5 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
+import { SITE_LINKS } from './navLinks';
 import './NavBar.css';
 
 const NavBar: React.FC = () => {
@@ -7,16 +8,12 @@ const NavBar: React.FC = () => {
     <nav className="nav-bar">
       <div className="nav-left">
         <div className="nav-logo">
-          <Link to="/">Oneβóard</Link>
+          <Link to="/">Oneβóard</Link>
         </div>
         <div className="nav-links">
-          <Link to="/demo" className="nav-link">Demo</Link>
-        </div>
-        <div className="nav-links">
-          <Link to="/cjkv" className="nav-link">Asian Languages</Link>
-        </div>
-        <div className="nav-links">
-          <a href="/oracle/cheatsheet.html" className="nav-link">Cheatsheet</a>
+          {SITE_LINKS.map(({ href, label, isRoute }) => isRoute
+            ? <NavLink key={href} to={href} className="nav-link">{label}</NavLink>
+            : <a key={href} href={href} className="nav-link">{label}</a>)}
         </div>
       </div>
     </nav>
