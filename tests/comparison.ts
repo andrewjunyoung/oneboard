@@ -1,15 +1,15 @@
 import { siteHead, siteHeader } from "./site.ts";
 
 const ROWS: [label: string, pinyin: string, wubi: string, huma: string, oracle: string][] = [
-  ["1 key", "0.2%", "19.4%", "19.4%", "25.4%"],
-  ["2 keys", "34.4%", "38.1%", "50.0%", "52.5%"],
-  ["3 keys", "39.6%", "33.1%", "29.0%", "19.2%"],
-  ["4 keys", "19.4%", "9.4%", "1.6%", "2.7%"],
+  ["1 key", "0.2%", "19.4%", "19.4%", "27.6%"],
+  ["2 keys", "34.4%", "38.1%", "50.0%", "50.6%"],
+  ["3 keys", "39.6%", "33.1%", "29.0%", "18.9%"],
+  ["4 keys", "19.4%", "9.4%", "1.6%", "2.6%"],
   ["5 keys", "6.3%", "—", "—", "0.2%"],
   ["6 keys", "0.2%", "—", "—", "0.0%"],
 ];
 const PINYIN = "2.978", WUBI = "2.325";
-const HUMA = "2.128", ORACLE = "1.998";
+const HUMA = "2.128", ORACLE = "1.971";
 
 export function comparisonPage(active: string): string {
   return `<!doctype html>
@@ -47,14 +47,14 @@ ${siteHeader(active)}
 </table>
 <h2>Where the differences come from</h2>
 <ul>
-<li>Oracle's short keys go to the commonest chars first, so its two-key keys cover 52% of text, more than Huma's. ` +
+<li>Oracle's short keys go to the commonest chars first, so its two-key keys cover 51% of text, more than Huma's. ` +
     `Wubi's ~600 two-key short codes are fixed by the key pair a char starts with, and cover 38%.</li>
-<li>Oracle is now shorter than Huma, by 0.130 keys per char (6%). ` +
+<li>Oracle is now shorter than Huma, by 0.157 keys per char (7%). ` +
     `Huma's 734 two-key codes cover half of all text, ` +
     `and only 1.6% of text needs a full four-key code.</li>
-<li>Oracle has 44 single-key chars, against 26 for Huma and 25 for Wubi, ` +
-    `so it types the most text in one key: 25% to their 19%.</li>
-<li>Wubi and Huma never need more than 4 keys; 1,270 rare Oracle chars need 5 or 6, ` +
+<li>Oracle has 46 single-key chars, against 26 for Huma and 25 for Wubi, ` +
+    `so it types the most text in one key: 28% to their 19%.</li>
+<li>Wubi and Huma never need more than 4 keys; 1,244 rare Oracle chars need 5 or 6, ` +
     `which together are 0.2% of text.</li>
 </ul>
 <h2>Method</h2>

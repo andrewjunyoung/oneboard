@@ -56,7 +56,7 @@ Skip key [2, 2]: nobody new gets it: 2
   rvsb8: wanted by 顑, 顣
   adsb8: wanted by 锧, 鑕
 
-Single key: the single-key char wins, the old owners move to key=: 34
+Single key: the single-key char wins, the old owners move to key=: 38
   1: 说 wins, 𠃋 王 → 1=
   2: 就 wins, 二 → 2=
   4: 对 wins, 又 → 4=
@@ -91,6 +91,10 @@ Single key: the single-key char wins, the old owners move to key=: 34
   s: 是 wins, 收 → s=
   w: 行 wins, 乜 → w=
   z: 也 wins, 女 → z=
+  /: 个 wins, 丿 → /=
+  \: 们 wins, 丶 乀 → \=
+  d: 中 wins, 路 → d=
+  ': 上 wins, 队 → '=
 
 smol_dict.txt: shared keys (all kept as candidates): 74
   ): 子 卫 孑
@@ -105,8 +109,7 @@ smol_dict.txt: shared keys (all kept as candidates): 74
   1=: 𠃋 王
   7=: 匕 匚 七
   8=: 刂 八 リ
-  \: 丶 乀
-  _/: 稅 税
+  \=: 丶 乀
   _1: 瑶 瑤
   _3: 汲 沒
   _3o: 泗 況
@@ -114,7 +117,8 @@ smol_dict.txt: shared keys (all kept as candidates): 74
   _9: 脫 脱
   _9g: 朐 胊
   _9v: 胪 臚
-  _\: 郞 郎
+  _\: 稅 税
+  _\w: 郞 郎
   _a: 仵 件
   _ad8T: 釟 釗
   _adT: 銳 鋭
@@ -147,7 +151,7 @@ smol_dict.txt: shared keys (all kept as candidates): 74
   i=: 言 𠄌 丨 亅
   j': 邗 于
   j=: 干 𰀁
-  oi: 唁 中
+  oi=: 唁 中
   p=: 尸 刀 コ ユ
   r-: 乙 工
   r-p=: 厉 巨
