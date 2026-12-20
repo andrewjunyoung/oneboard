@@ -6,16 +6,22 @@ export enum Stroke {
   hooked,
 }
 
-export type keystroke = string;
+declare const sinogramBrand: unique symbol;
+declare const componentBrand: unique symbol;
+declare const keystrokeBrand: unique symbol;
 
-export type Sinogram = string;
+export type Sinogram = string & { readonly [sinogramBrand]: true };
+
+export type SinogramComponent = Sinogram & { readonly [componentBrand]: true };
+
+export type Keystroke = string & { readonly [keystrokeBrand]: true };
 
 export type Pinyin = string;
 
 export class SinogramData {
   output: Sinogram;
   strokes: Stroke[];
-  keystrokes: keystroke[];
+  keystrokes: Keystroke[];
   pinyin: Pinyin[];
 
   n_strokes() {
