@@ -1,0 +1,46 @@
+import type { CSSProperties, JSX, ReactNode } from "react";
+import { NavLink } from "react-router-dom";
+import { useStrings } from "../../i18n/LanguageContext";
+import { CHINESE_HOME, ORACLE_PAGES } from "../navLinks";
+import styles from "./OraclePage.module.css";
+
+export const SITE_TOKENS: Record<string, string> = {
+  "--page": "#050a18",
+  "--surface": "#0f172a",
+  "--text-1": "#e4e4e7",
+  "--text-2": "#a1a1aa",
+  "--text-3": "#71717a",
+  "--grid": "#263248",
+  "--series": "#818cf8",
+  "--highlight": "#fbbf24",
+};
+
+export function OracleTabs(): JSX.Element {
+  const strings = useStrings().oracleTabs;
+  return (
+    <nav className={styles.tabs} aria-label={strings.label}>
+      {ORACLE_PAGES.map(([href, label]) => (
+        <NavLink key={href} to={href} end={href === CHINESE_HOME}>
+          {strings[label]}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
+
+interface OraclePageProps {
+  title: string;
+  children: ReactNode;
+}
+
+export default function OraclePage({ title, children }: OraclePageProps): JSX.Element {
+  return (
+    <div className={styles.page} style={SITE_TOKENS as CSSProperties}>
+      <main className={styles.main}>
+        <OracleTabs />
+        <h1>{title}</h1>
+        {children}
+      </main>
+    </div>
+  );
+}

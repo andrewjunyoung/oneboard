@@ -1,8 +1,18 @@
 import { useEffect, useState } from "react";
-import { NO_MODIFIERS } from "./modifiers.ts";
-import type { Modifier, Modifiers } from "./modifiers.ts";
 
-export type { Modifier, Modifiers } from "./modifiers.ts";
+export interface Modifiers {
+  shift: boolean;
+  alt: boolean;
+  control: boolean;
+}
+
+export type Modifier = keyof Modifiers;
+
+export const NO_MODIFIERS: Modifiers = {
+  shift: false,
+  alt: false,
+  control: false,
+};
 
 const MODIFIER_KEYS: Record<string, Modifier> = {
   Shift: "shift",

@@ -1,4 +1,7 @@
 .nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   background-color: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(10px);
   padding: 15px 30px;
@@ -24,24 +27,4 @@
 .nav-logo a {
   color: white;
   text-decoration: none;
-}
-
-.nav-links {
-  display: flex;
-}
-
-.nav-link {
-  color: white;
-  text-decoration: none;
-  padding: 5px 10px;
-  border-radius: 4px;
-  transition: background-color 0.2s ease;
-}
-
-.nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.nav-link[aria-current="page"] {
-  background-color: rgba(255, 255, 255, 0.1);
 }

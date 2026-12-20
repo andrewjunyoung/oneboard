@@ -1,15 +1,5 @@
-.page {
-  padding: 0 16px;
-  color: var(--text-1);
-  font: 14px "Inter", system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color-scheme: dark;
-}
-
 .main {
   max-width: 720px;
-  margin: 0 auto;
 }
 
 .main h2 {
@@ -20,15 +10,6 @@
 .main h2 span {
   color: var(--text-2);
   font-weight: 400;
-}
-
-.main a {
-  color: var(--series);
-}
-
-.hint {
-  color: var(--text-2);
-  margin: 0 0 8px;
 }
 
 .stats {
@@ -52,48 +33,6 @@
 .stats span {
   color: var(--text-2);
   font-size: 12px;
-}
-
-.query {
-  width: 100%;
-  padding: 8px 10px;
-  margin-bottom: 8px;
-  font: 18px system-ui, sans-serif;
-  color: var(--text-1);
-  background: transparent;
-  border: 1px solid var(--grid);
-  border-radius: 8px;
-}
-
-.result {
-  min-height: 20px;
-  margin: 0 0 8px;
-  font: 14px ui-monospace, monospace;
-  overflow-wrap: anywhere;
-}
-
-.decompositions {
-  margin: 0 0 16px;
-  display: grid;
-  gap: 2px;
-}
-
-.decompositions div {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-  font: 14px ui-monospace, monospace;
-  overflow-wrap: anywhere;
-}
-
-.decompositions b {
-  font: 18px system-ui, sans-serif;
-  font-weight: 400;
-}
-
-.decompositions code {
-  color: var(--text-2);
-  min-width: 64px;
 }
 
 .chart :global(svg),
@@ -172,31 +111,3 @@
   font: 11px ui-monospace, monospace;
 }
 
-.wide {
-  position: relative;
-  left: 50%;
-  width: min(1100px, calc(100vw - 32px));
-  transform: translateX(-50%);
-}
-
-.seg {
-  display: inline-flex;
-  border: 1px solid var(--grid);
-  border-radius: 8px;
-  overflow: hidden;
-  margin: 0 0 4px;
-}
-
-.seg button {
-  font: 13px "Inter", system-ui, sans-serif;
-  padding: 6px 12px;
-  border: 0;
-  background: transparent;
-  color: var(--text-2);
-  cursor: pointer;
-}
-
-.seg button[aria-pressed="true"] {
-  background: var(--grid);
-  color: var(--text-1);
-}

@@ -1,15 +1,11 @@
-import React from "react";
+import DownloadButton from "../components/DownloadButton";
+import { useStrings } from "../i18n/LanguageContext";
 import styles from "./HomePage.module.css";
 
-const downloadableName = "Oneboard Installer-1.0.0-arm64.dmg";
-const downloadable = `/${downloadableName}`;
-
-const circlePath = [
-  "M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12",
-  "C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z",
-].join("");
+const INSTALLER = "Oneboard Installer-1.0.0-arm64.dmg";
 
 function HomePage() {
+  const strings = useStrings().home;
   const greetings = [
     { text: "Hello", language: "English" },
     { text: "Bonjour", language: "French" },
@@ -36,22 +32,7 @@ function HomePage() {
     { text: "N = N₀e⁻ᵏᵗ", language: "Chemistry" },
   ];
 
-  const handleDownload = () => {
-    fetch(downloadable)
-      .then((response) => response.blob())
-      .then((blob) => {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = downloadableName;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-      });
-  };
-
-  const getRandomSymbolStyle = (index: number) => {
+  const getRandomSymbolStyle = () => {
     const size = 30 + Math.random() * 70;
     const left = Math.random() * 100;
     const top = Math.random() * 100;
@@ -72,7 +53,7 @@ function HomePage() {
       <div className={styles.backgroundGradient}>
         <div className={styles.greetingBackground}>
           {greetings.map((greeting, i) => (
-            <div key={i} className={styles.greeting} style={getRandomSymbolStyle(i)}>
+            <div key={i} className={styles.greeting} style={getRandomSymbolStyle()}>
               {greeting.text}
             </div>
           ))}
@@ -100,54 +81,21 @@ function HomePage() {
         <div className={styles.contentWrapper}>
           <h1 className={styles.mainHeading}>Oneβóard</h1>
           <p className={styles.tagline}>
-            Type <span className={styles.highlight}>anything</span>. Even π, ʃ, あ,
-            العربية ᴀɴᴅ 😍 without switching keyboards.
+            {strings.taglineBefore}
+            <span className={styles.highlight}>{strings.taglineHighlight}</span>
+            {strings.taglineAfter}
           </p>
 
           <div className={styles.features}>
-            <div className={styles.feature}>
-              <span className={styles.featureIcon}>✓</span>
-              <span className={styles.featureText}>
-                Type by shape or sound - intuitive & fast
-              </span>
-            </div>
-            <div className={styles.feature}>
-              <span className={styles.featureIcon}>✓</span>
-              <span className={styles.featureText}>
-                Universal across 50+ languages & scripts
-              </span>
-            </div>
-            <div className={styles.feature}>
-              <span className={styles.featureIcon}>✓</span>
-              <span className={styles.featureText}>
-                No more copying & pasting symbols
-              </span>
-            </div>
+            {strings.features.map(feature => (
+              <div key={feature} className={styles.feature}>
+                <span className={styles.featureIcon}>✓</span>
+                <span className={styles.featureText}>{feature}</span>
+              </div>
+            ))}
           </div>
 
-          <button className="download-button" onClick={handleDownload}>
-            <span className={styles.buttonText}>Download</span>
-            <span className={styles.buttonIcon}>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M12 16L12 8M12 16L8 12M12 16L16 12"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d={circlePath}
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-              </svg>
-            </span>
-          </button>
+          <DownloadButton file={INSTALLER} label={strings.download} />
         </div>
       </div>
     </div>

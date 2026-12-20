@@ -1,0 +1,65 @@
+.page {
+  flex: 1;
+  padding: 88px 16px 48px;
+  background: var(--page);
+  color: var(--text-1);
+  font: 14px "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+.main {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.main h1 {
+  color: var(--highlight);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.main a {
+  color: var(--series);
+}
+
+.section {
+  margin: 0 0 48px;
+  scroll-margin-top: 80px;
+}
+
+.section > h2 {
+  color: var(--text-1);
+  font-size: 18px;
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--grid);
+}
+
+nav.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 24px;
+  border-bottom: 1px solid var(--grid);
+}
+
+nav.tabs a {
+  padding: 8px 12px;
+  color: var(--text-2);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+nav.tabs a:hover {
+  color: var(--text-1);
+}
+
+nav.tabs a[aria-current="page"] {
+  color: var(--text-1);
+  border-bottom-color: var(--highlight);
+  font-weight: 600;
+}

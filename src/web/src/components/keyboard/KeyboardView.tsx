@@ -1,6 +1,6 @@
 import type { CSSProperties, JSX, ReactNode } from "react";
 import { BOTTOM_ROW, HOME_ROW, NUMBER_ROW, TOP_ROW, TOP_ROW_END } from "./layout.ts";
-import type { Modifier, Modifiers } from "./modifiers.ts";
+import type { Modifier, Modifiers } from "./useModifiers.ts";
 
 export interface KeyFace {
   content: ReactNode;

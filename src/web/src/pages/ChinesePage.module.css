@@ -1,9 +1,3 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 body {
   font-family:
     "Inter",
@@ -82,14 +76,6 @@ body {
   background-clip: text;
   line-height: 1.1;
   margin-bottom: 20px;
-}
-
-.heroSubtitle {
-  font-size: 1.2rem;
-  color: #a1a1aa;
-  max-width: 600px;
-  line-height: 1.6;
-  margin-bottom: 30px;
 }
 
 .painPoint {
@@ -236,13 +222,19 @@ body {
 }
 
 .ctaSection {
-  text-align: center;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 40px 0;
+  text-align: center;
 }
 
-.oracleSection {
-  padding: 40px 0 80px;
-  text-align: left;
+.tabs {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-top: 88px;
 }
 
 .ctaTitle {
@@ -250,31 +242,6 @@ body {
   font-weight: bold;
   color: #fbbf24;
   margin-bottom: 40px;
-}
-
-.btn {
-  padding: 16px 32px;
-  border-radius: 12px;
-  font-weight: 600;
-  font-size: 1.1rem;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  border: none;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  display: inline-block;
-}
-
-.btnPrimary {
-  background: linear-gradient(135deg, #10b981, #059669);
-  color: white;
-  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
-}
-
-.btnPrimary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 15px 35px rgba(16, 185, 129, 0.4);
 }
 
 @media (max-width: 768px) {

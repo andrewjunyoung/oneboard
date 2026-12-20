@@ -1,0 +1,83 @@
+.blurb {
+  max-width: 720px;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+
+.blurb p {
+  margin: 0 0 12px;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 0 32px;
+  align-items: start;
+}
+
+.keyboardGroup {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.listGroup {
+  grid-template-columns: minmax(0, 1fr) 280px;
+}
+
+.learn h3 {
+  font-size: 13px;
+  margin: 20px 0 2px;
+}
+
+.note {
+  color: var(--text-2);
+  font-size: 12px;
+  margin: 0 0 6px;
+  max-width: 720px;
+}
+
+.learn ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2px 16px;
+}
+
+.learn ul.wide {
+  grid-template-columns: 1fr;
+}
+
+.learn li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--grid);
+}
+
+.learn kbd {
+  font: 13px ui-monospace, monospace;
+  min-width: 48px;
+  color: var(--text-1);
+}
+
+.example {
+  color: var(--text-2);
+  font-size: 12px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .group,
+  .listGroup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .example {
+    white-space: normal;
+    text-align: right;
+  }
+}

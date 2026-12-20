@@ -1,0 +1,51 @@
+.explorer {
+  width: calc(100vw - 32px);
+  max-width: 1040px;
+  margin: 24px 0 32px;
+}
+
+.explorer h2 {
+  font-size: 15px;
+  margin: 16px 0 8px;
+}
+
+.explorer h2 span {
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.result {
+  min-height: 20px;
+  margin: 0 0 8px;
+  font: 14px ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.decompositions {
+  margin: 0 0 16px;
+  display: grid;
+  gap: 2px;
+}
+
+.decompositions div {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font: 14px ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.decompositions b {
+  font: 18px system-ui, sans-serif;
+  font-weight: 400;
+}
+
+.decompositions code {
+  color: var(--text-2);
+  min-width: 64px;
+}
+
+.hint {
+  color: var(--text-2);
+  margin: 0 0 8px;
+}
