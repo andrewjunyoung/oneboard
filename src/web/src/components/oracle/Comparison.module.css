@@ -1,0 +1,46 @@
+.comparison {
+  max-width: 720px;
+}
+
+.comparison h3 {
+  font-size: 15px;
+  margin: 24px 0 8px;
+}
+
+.comparison table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison th,
+.comparison td {
+  text-align: right;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--grid);
+}
+
+.comparison th:first-child,
+.comparison td:first-child {
+  text-align: left;
+}
+
+.comparison th {
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+.comparison tfoot td {
+  font-weight: 600;
+}
+
+.comparison ul {
+  padding-left: 20px;
+}
+
+.comparison p,
+.comparison li {
+  color: var(--text-2);
+  line-height: 1.5;
+  margin: 0 0 8px;
+}

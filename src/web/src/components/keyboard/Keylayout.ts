@@ -1,12 +1,36 @@
-import { scriptMap } from "../../types/Script";
 import type { ParsedKeylayout } from "./parser";
 
-export interface KeyLocation {
+const SCRIPT_SAMPLES: Record<string, string> = {
+  arab: "ا",
+  armn: "ա",
+  beng: "অ",
+  cans: "ᐁ",
+  cyrl: "А",
+  deva: "अ",
+  geez: "ሀ",
+  geor: "ა",
+  grek: "α",
+  hebr: "א",
+  hira: "あ",
+  kata: "ア",
+  khmr: "ក",
+  laoo: "ກ",
+  mong: "ᠠ",
+  mymr: "က",
+  sinh: "අ",
+  taml: "அ",
+  tfng: "ⴰ",
+  thaa: "ހ",
+  thai: "ก",
+  tibt: "ཀ",
+};
+
+interface KeyLocation {
   keyPress: string | null;
   code: string;
 }
 
-export interface DeadKeyInfo {
+interface DeadKeyInfo {
   state: string | null;
   press: string | null;
   code: string | null;
@@ -16,11 +40,7 @@ export interface KeySequence extends KeyLocation {
   deadKey: DeadKeyInfo | null;
 }
 
-function isScriptCode(text: string): text is keyof typeof scriptMap {
-  return text in scriptMap;
-}
-
-export function processSpecialCharacter(text: string): string {
+function processSpecialCharacter(text: string): string {
   switch (text) {
     case "U+0022;":
       return '"';
@@ -91,10 +111,7 @@ export const getKeyOutputForLayer = (
           );
           const terminatorOutput = terminator ? terminator.output : "";
 
-          if (isScriptCode(text)) {
-            return `${scriptMap[text].getShortDisplayText()}`;
-          }
-          return `${terminatorOutput}`;
+          return SCRIPT_SAMPLES[text] ?? terminatorOutput;
         }
       } else {
         const noneStateAction = keylayout.actions[keyData.action].find(
@@ -169,7 +186,7 @@ export function getModifierString(indexKey: string): string | null {
   }
 }
 
-export function findKeyForState(
+function findKeyForState(
   keylayout: ParsedKeylayout | null,
   targetState: string | null
 ): KeyLocation | null {

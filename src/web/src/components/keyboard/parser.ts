@@ -1,20 +1,20 @@
-export interface ModifierKey {
+interface ModifierKey {
   code: string | null;
   modifiers: string | null;
 }
 
-export interface KeyMapEntry {
+interface KeyMapEntry {
   action: string | null;
   output: string | null;
 }
 
-export interface ActionCondition {
+interface ActionCondition {
   next: string | null;
   output: string | null;
   state: string | null;
 }
 
-export interface Terminator {
+interface Terminator {
   state: string | null;
   output: string | null;
 }

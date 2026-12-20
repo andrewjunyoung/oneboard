@@ -6,10 +6,9 @@
   justify-content: center;
   align-items: center;
   overflow: hidden;
-  padding-top: 60px; /* Add padding to prevent content from being hidden under the navbar */
+  padding-top: 60px;
 }
 
-/* Typography background with greetings */
 .backgroundGradient {
   position: absolute;
   top: 0;
@@ -72,7 +71,6 @@
   }
 }
 
-/* Static subtle glow effect */
 .spotlight {
   position: absolute;
   top: 0;
@@ -88,7 +86,6 @@
   );
 }
 
-/* Decorative floating elements */
 .floatingCircles {
   position: absolute;
   width: 100%;
@@ -125,7 +122,6 @@
   }
 }
 
-/* Main content */
 .content {
   position: relative;
   z-index: 2;
@@ -202,97 +198,7 @@
   text-align: left;
 }
 
-/* Button styling */
-.downloadButton {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 32px;
-  background: rgba(99, 102, 241, 0.2);
-  color: white;
-  border: 2px solid rgba(99, 102, 241, 0.6);
-  border-radius: 16px;
-  font-size: 18px;
-  font-weight: 600;
-  cursor: pointer;
-  overflow: hidden;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
-  min-width: 240px;
-  height: 60px;
-}
-
-.downloadButton::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: all 0.6s ease;
-}
-
-.downloadButton:hover {
-  background: rgba(99, 102, 241, 0.2);
-  box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
-  transform: translateY(-2px);
-  border: 2px solid rgba(99, 102, 241, 0.8);
-}
-
-.downloadButton:hover::before {
-  left: 100%;
-}
-
-.downloadButton:active {
-  transform: translateY(1px);
-  box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
-}
-
-.buttonText {
-  margin-right: 8px;
-  transition: transform 0.3s ease;
-}
-
-.buttonIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  opacity: 0.8;
-  transition:
-    transform 0.3s ease,
-    opacity 0.3s ease;
-}
-
-.downloadButton:hover .buttonIcon {
-  transform: translateY(4px);
-  opacity: 1;
-}
-
-.downloadButton:hover .buttonText {
-  transform: translateY(-2px);
-}
-
-.downloadButton svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* Media queries for responsiveness */
 @media (max-width: 768px) {
-  .downloadButton {
-    font-size: 16px;
-    padding: 14px 28px;
-  }
-
   .circle {
     width: 80px;
     height: 80px;

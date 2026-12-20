@@ -59,21 +59,6 @@
   margin-bottom: 12px;
 }
 
-.options button {
-  font: 13px "Inter", system-ui, sans-serif;
-  padding: 6px 12px;
-  border: 1px solid var(--grid);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text-1);
-  cursor: pointer;
-}
-
-.options button:disabled {
-  color: var(--text-3);
-  cursor: default;
-}
-
 .prefix {
   color: var(--text-1);
   font: 15px ui-monospace, monospace;

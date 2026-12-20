@@ -1,30 +1,13 @@
-import type { JSX } from "react";
-import OracleStats from "../components/oracle/OracleStats";
+import type { CSSProperties, JSX } from "react";
+import { OracleTabs, SITE_TOKENS } from "../components/oracle/OraclePage";
+import DownloadButton from "../components/DownloadButton";
+import { useStrings } from "../i18n/LanguageContext";
 import styles from "./ChinesePage.module.css";
 
-const downloadableName = "CjkvDict";
-const downloadable = `/${downloadableName}`;
+const DICTIONARY = "CjkvDict";
 
-interface ChinesePageProps {
-  dataUrl: string;
-}
-
-export default function ChinesePage({ dataUrl }: ChinesePageProps): JSX.Element {
-  const handleDownload = () => {
-    fetch(downloadable)
-      .then((response) => response.blob())
-      .then((blob) => {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = downloadableName;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-      });
-  };
-
+export default function ChinesePage(): JSX.Element {
+  const strings = useStrings().chinese;
   return (
     <div className={styles.container}>
       <div className={styles.floatingElements}>
@@ -45,45 +28,37 @@ export default function ChinesePage({ dataUrl }: ChinesePageProps): JSX.Element 
         )}
       </div>
 
+      <div className={styles.tabs} style={SITE_TOKENS as CSSProperties}>
+        <OracleTabs />
+      </div>
+
       <section className={styles.hero}>
         <div className={styles.heroContent}>
           <div>
             <h1 className={styles.heroTitle}>
-              Type Chinese Characters
+              {strings.heroTitle[0]}
               <br/>
-              at the Speed of Thought
+              {strings.heroTitle[1]}
             </h1>
           </div>
 
           <div className={styles.painPoint}>
-            <h3>You know the feeling...</h3>
-            <p>
-              Thinking in Chinese but typing at 15 WPM. Scrolling through
-              endless character suggestions. Breaking your flow every few
-              seconds. Your thoughts move faster than your fingers can follow.
-            </p>
+            <h3>{strings.painTitle}</h3>
+            <p>{strings.painText}</p>
           </div>
 
           <div className={styles.features}>
-            <div className={styles.feature}>
-              <div className={styles.featureIcon}>⚡</div>
-              <h3>FAST</h3>
-              <p>50% faster than pinyin, shuangpin, and wubi</p>
-            </div>
-            <div className={styles.feature}>
-              <div className={styles.featureIcon}>🎯</div>
-              <h3>UNAMBIGUOUS</h3>
-              <p>No character selection</p>
-            </div>
-            <div className={styles.feature}>
-              <div className={styles.featureIcon}>🚀</div>
-              <h3>EASY</h3>
-              <p>No practice or drills needed</p>
-            </div>
+            {strings.features.map(({ icon, title, text }) => (
+              <div key={icon} className={styles.feature}>
+                <div className={styles.featureIcon}>{icon}</div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
           </div>
 
           <div className={styles.typingDemo}>
-            <h3 className={styles.demoTitle}>See How It Works</h3>
+            <h3 className={styles.demoTitle}>{strings.demoTitle}</h3>
             <div className={styles.demoStep}>
               <span className={styles.demoChar}>会</span>
               <span className={styles.demoArrow}>→</span>
@@ -92,22 +67,18 @@ export default function ChinesePage({ dataUrl }: ChinesePageProps): JSX.Element 
               <span className={styles.demoKeys}>a=q</span>
             </div>
             <div className={styles.demoExplanation}>
-              Character → Strokes → Keys → Done
+              {strings.demoExplanation}
             </div>
           </div>
         </div>
       </section>
 
-      <section className={styles.oracleSection}>
-        <OracleStats dataUrl={dataUrl} />
-      </section>
-
-      <section className="content">
+      <section className={styles.ctaSection}>
         <h2 className={styles.ctaTitle}>
-          Ready to Transform Your Chinese Typing?
+          {strings.ctaTitle}
         </h2>
 
-        <button className="download-button">Download App</button>
+        <DownloadButton file={DICTIONARY} label={strings.download} />
       </section>
     </div>
   );

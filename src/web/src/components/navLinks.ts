@@ -1,27 +1,27 @@
-export interface SiteLink {
+import type { Strings } from "../i18n/translations";
+
+interface SiteLink {
   href: string;
-  label: string;
-  isRoute: boolean;
+  label: keyof Strings["nav"];
 }
 
 export const CHINESE_HOME = "/chinese";
+export const CHINESE_STATS = "/chinese/stats";
+export const CHINESE_CHEATSHEET = "/chinese/cheatsheet";
 
 export const SITE_LINKS: SiteLink[] = [
   {
     href: "/demo",
-    label: "Demo",
-    isRoute: true,
+    label: "demo",
   },
   {
     href: CHINESE_HOME,
-    label: "Chinese",
-    isRoute: true,
+    label: "chinese",
   },
 ];
 
-export const ORACLE_PAGES: [href: string, label: string][] = [
-  [CHINESE_HOME, "Stats"],
-  ["/oracle/cheatsheet.html", "Cheatsheet"],
-  ["/oracle/comparison.html", "Comparison"],
-  ["/oracle/components.html", "Components"],
+export const ORACLE_PAGES: [href: string, label: keyof Strings["oracleTabs"]][] = [
+  [CHINESE_HOME, "oracle"],
+  [CHINESE_STATS, "stats"],
+  [CHINESE_CHEATSHEET, "cheatsheet"],
 ];

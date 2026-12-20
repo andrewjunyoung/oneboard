@@ -1,6 +1,5 @@
 import { useState, useEffect, forwardRef, useImperativeHandle } from "react";
 import type { JSX } from "react";
-import KeyboardLegend from "./KeyboardLegend";
 import KeyboardView from "./KeyboardView";
 import "./Keyboard.css";
 import type { KeyFace } from "./KeyboardView";
@@ -15,7 +14,28 @@ import {
   isKeyDead,
 } from "./Keylayout";
 import type { KeySequence } from "./Keylayout";
-import { isCombiningCharacter } from "./Key";
+import { useStrings } from "../../i18n/LanguageContext";
+
+function isCombiningCharacter(text: string | null | undefined): boolean {
+  const ranges = [
+    [0x0300, 0x036f],
+    [0x1ab0, 0x1aff],
+    [0x1dc0, 0x1dff],
+    [0x20d0, 0x20ff],
+  ];
+
+  if (!text || text.length === 0) return false;
+  const codePoint = text.codePointAt(0);
+  if (!codePoint) return false;
+
+  for (const [start, end] of ranges) {
+    if (codePoint >= start && codePoint <= end) {
+      return true;
+    }
+  }
+
+  return false;
+}
 
 export interface KeyboardHandle {
   searchKeyOutput: (query: string) => KeySequence | null;
@@ -45,6 +65,7 @@ function collectStates(keylayout: ParsedKeylayout): string[] {
 }
 
 const Keyboard = forwardRef<KeyboardHandle, object>((_props, ref) => {
+  const strings = useStrings().keyboard;
   const [keylayout, setKeylayout] = useState<ParsedKeylayout | null>(null);
   const [availableStates, setAvailableStates] = useState<string[]>([]);
   const [seeEverything, setSeeEverything] = useState(false);
@@ -119,46 +140,66 @@ const Keyboard = forwardRef<KeyboardHandle, object>((_props, ref) => {
     fetchKeylayout();
   }, []);
 
+  const legend = [
+    {
+      colour: "#920",
+      label: strings.stateKey,
+      help: strings.stateKeyHelp,
+    },
+    {
+      colour: "#0066a0",
+      label: strings.diacritic,
+      help: strings.diacriticHelp,
+    },
+  ];
+
   const options: JSX.Element = (
     <>
       <label className="checkbox-label">
         <input
           type="checkbox"
           checked={seeEverything}
-          onChange={e => setSeeEverything(e.target.checked)}
+          onChange={event => setSeeEverything(event.target.checked)}
         />
-        See everything
+        {strings.seeEverything}
       </label>
 
       {seeEverything && (
         <div className="key-legend">
           <div className="legend-item">
             <div className="legend-color sw"></div>
-            <span>Normal</span>
+            <span>{strings.normal}</span>
           </div>
           <div className="legend-item">
             <div className="legend-color nw"></div>
-            <span>Shift</span>
+            <span>{strings.shift}</span>
           </div>
           <div className="legend-item">
             <div className="legend-color se"></div>
-            <span>Alt</span>
+            <span>{strings.alt}</span>
           </div>
           <div className="legend-item">
             <div className="legend-color ne"></div>
-            <span>Alt+Shift</span>
+            <span>{strings.altShift}</span>
           </div>
         </div>
       )}
-      <KeyboardLegend />
+      <div className="keyboard-legend">
+        {legend.map(({ colour, label, help }) => (
+          <span key={label} className="legend-help" title={help.join("\n")}>
+            <span className="legend-swatch" style={{ backgroundColor: colour }} />
+            {label}
+            <sup>(?)</sup>
+          </span>
+        ))}
+      </div>
 
       <div className="state-selector">
         <select
           value={currState}
-          onChange={e => setCurrState(e.target.value)}
-          className="state-dropdown"
+          onChange={event => setCurrState(event.target.value)}
+          aria-label={strings.selectState}
         >
-          <option value="">Select a state...</option>
           {availableStates.map(state => (
             <option key={state} value={state}>
               {state}

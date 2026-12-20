@@ -23,3 +23,29 @@ export interface OracleData {
   caps: Record<string, KeyCap>;
   frequencies: Record<string, number>;
 }
+
+export interface SheetKey {
+  main: string;
+  sub?: string;
+  corner?: string;
+  radical?: string;
+  tone?: string;
+}
+
+export type KeyLabels = Record<string, SheetKey>;
+
+export interface KeyboardData {
+  keys: KeyLabels;
+  showShapes: boolean;
+}
+
+type KeyboardId = "strokes" | "radicals" | "singleKeys";
+
+type CountName = "singleKeys" | "firstKey" | "insideKey" | "byHeart";
+
+export interface CheatsheetData {
+  caps: Record<string, KeyCap>;
+  shapes: Record<string, string>;
+  keyboards: Record<KeyboardId, KeyboardData>;
+  counts: Record<CountName, number>;
+}
