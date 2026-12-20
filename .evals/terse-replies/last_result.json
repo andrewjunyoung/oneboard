@@ -1,0 +1,147 @@
+{
+  "score": 1,
+  "results": [
+    {
+      "task": "explain-gen-dict",
+      "trial": 1,
+      "files": [],
+      "reply": "`gen-dict` (`src/cjk/index.ts:1111`) builds full keys from `char_db.csv`, shortens them to unique prefixes, then adds single-key and shortcut entries.\n\n- `genDict` (`:685`) turns each row's `encoding` into a key, adding a `T` marker for traditional forms and handling layout and form markers.\n- `shortenKeys` (`:831`) gives each key the shortest free prefix, assigning the most-used characters (`count`) first.\n- `skipKeys` (`:877`) turns keys longer than 5 into a few start keys + `s` + end keys, if that key is unused.\n- `applySingleKeys` (`:956`) puts `SINGLE_KEY_CHARS` on one key each; the old owners move to `key + TERMINATOR`.\n- `shortcutEntries` (`:982`) maps the commonest characters with 3+ key codes to `d` + one key; `writeDict` (`:350`) then writes sorted tab-separated lines.",
+      "added": [],
+      "seconds": 26
+    },
+    {
+      "task": "explain-gen-dict",
+      "trial": 2,
+      "files": [],
+      "reply": "`gen-dict` (src/cjk/index.ts:1111) builds full keys from `char_db.csv`, shortens them to unique prefixes, then writes `smol_dict.txt`.\n\n- `genDict` (src/cjk/index.ts:685) turns each row's `encoding` into a key: it removes the `V/A/B/.` codes and adds a `T` marker for traditional forms.\n- `prefixEntries` (src/cjk/index.ts:1013) calls `shortenKeys` (src/cjk/index.ts:831), which gives the commonest chars first pick of the shortest free prefix. Commonness comes from the `count` column, read by `charUsage`.\n- `skipKeys` (src/cjk/index.ts:877) then swaps long keys for shorter `SKIP_SHAPES` keys (first part + `SKIP_KEY` + last part).\n- `applySingleKeys` (src/cjk/index.ts:956) puts each `SINGLE_KEY_CHARS` char on its own key and moves the old owner to `key+TERMINATOR`.\n- `shortcutEntries` (src/cjk/index.ts:982) adds `d`+key shortcuts for frequent long chars, and `writeDict` (src/cjk/index.ts:350) writes sorted `key\\tchar\\t名詞\\tcomment` lines.",
+      "added": [],
+      "seconds": 18
+    },
+    {
+      "task": "why-cmp",
+      "trial": 1,
+      "files": [],
+      "reply": "`cmp` (src/cjk/text.ts:14) orders strings by Unicode code point. The default sort orders by UTF-16 code unit, so switching would change the order for some CJK text.\n\n- The two orders only disagree when a string has an astral character (U+10000 and up, e.g. CJK Extension B at U+20000+).\n- The default sort sees an astral character as surrogates (0xD800–0xDFFF), so it lands before U+E000–U+FFFF.\n- That range includes CJK compatibility ideographs (U+F900) and fullwidth forms (U+FF00), so the order would flip.\n- Dictionary output order would then change (src/cjk/index.ts:352, :1062), and so could tie-breaks at :54, :847 and :999.\n- The sortedness check at tests/test.ts:588 uses `cmp`, so it could fail if the generator used the default sort.",
+      "added": [],
+      "seconds": 13
+    },
+    {
+      "task": "why-cmp",
+      "trial": 2,
+      "files": [],
+      "reply": "`cmp` (src/cjk/text.ts:14) orders by Unicode code point, while the default `sort()` orders by UTF-16 code unit. The two disagree only when an astral character is compared with a BMP character at U+E000–U+FFFF.\n\n- Astral characters are stored as surrogate pairs (0xD800–0xDFFF), so the default sort puts them before U+E000–U+FFFF.\n- Example: `\"𠀀\"` (U+20000, CJK Ext B) sorts before `\"豈\"` (U+F900) by default, but after it with `cmp`.\n- The affected ranges include CJK Ext B–H, compatibility ideographs U+F900–FAFF, fullwidth forms U+FF00–FFEF and the Private Use Area (U+E000–U+F8FF).\n- Switching would reorder sorted output that mixes these ranges, which changes generated dicts and diffs.\n- Any binary search that assumes `cmp` order could also break.",
+      "added": [],
+      "seconds": 12
+    },
+    {
+      "task": "single-keys",
+      "trial": 1,
+      "files": [],
+      "reply": "`SINGLE_KEY_CHARS` (`src/cjk/index.ts:910`) maps 41 one-keystroke keys to very common hanzi, e.g. `c`→的, `s`→是, `j`→我.\n\n- `applySingleKeys` (`src/cjk/index.ts:956`) gives each key to its mapped char and adds it as a `名詞` entry.\n- A char whose code was exactly that key moves to `key + TERMINATOR`, i.e. `displacedKey` with `=` (`index.ts:579`). So `c` becomes `c=`.\n- If `key=` is already some other char's code, it throws instead of handling the collision (`index.ts:961-962`).\n- Each takeover is logged through `noteClash` as \"the single-key char wins\".\n- The prefix shortener gives single-key chars zero usage weight, so they don't win short prefixes they won't use (`index.ts:844-845`).",
+      "added": [],
+      "seconds": 14
+    },
+    {
+      "task": "single-keys",
+      "trial": 2,
+      "files": [],
+      "reply": "`SINGLE_KEY_CHARS` (src/cjk/index.ts:910) maps 41 single keys to very common chars, e.g. `c`→的 and `s`→是, so each takes one keystroke.\n\n- `applySingleKeys` (src/cjk/index.ts:956) gives each such char its key, tagged `名詞`.\n- Chars that already had that exact key move to `key + TERMINATOR`, i.e. `key=` (`displacedKey`, :954).\n- If `key=` is already taken, it throws `SINGLE_KEY_CHARS: … is already a key` (:962).\n- Each move is logged to `clashes` as \"Single key: … wins\" (:969).\n- When prefixes are assigned, single-key chars count as zero usage weight, so the IME doesn't also prioritise them for a prefix (:845).",
+      "added": [],
+      "seconds": 15
+    },
+    {
+      "task": "review-csv",
+      "trial": 1,
+      "files": [],
+      "reply": "The main problem is a round-trip bug: `formatCsv` writes a lone empty field as `\"\"`, but `parseCsv` drops that row when reading it back.\n\n- **Round-trip bug** (`src/cjk/csv.ts:16`): `endRow` drops any `[\"\"]` row, quoted or not. Track whether the field was quoted and keep quoted ones.\n- **No BOM handling** (`src/cjk/csv.ts:53`): a UTF-8 BOM ends up inside the first header name. Strip `\\uFEFF` before parsing.\n- **Malformed input passes silently**: an unclosed quote at end of file and text after a closing quote (`\"a\"b`) both parse without error. Throw instead.\n- **`readCsv` hides mismatches**: duplicate headers overwrite each other and extra fields are dropped. Validate both.\n- **Line 7** declares five mutable variables on one line. Split them, or move them into a small state object.",
+      "added": [],
+      "seconds": 14
+    },
+    {
+      "task": "review-csv",
+      "trial": 2,
+      "files": [],
+      "reply": "The main problem is a round-trip bug: `formatCsv` writes `\"\"` for a row with one empty field, and `parseCsv` then drops it.\n\n- **Round-trip bug** (`csv.ts:16`): parsing `\"\"` gives `[\"\"]`, which the blank-line filter removes. Skip the row only when it is empty and `started` was false.\n- **BOM** (`csv.ts:53`): strip a leading `\\uFEFF`, or the first header becomes `\"\\uFEFFname\"`.\n- **Silent malformed input**: an unclosed quote is accepted at EOF, and `\"ab\"cd` becomes `abcd`. Throw with the line number instead.\n- **`readCsv` drops data** (`csv.ts:54`): fields beyond the header are lost and duplicate headers overwrite each other. Reject or report both.\n- **Style** (`csv.ts:7`): that line packs five declarations. Split them, and name the `readCsv` return type.",
+      "added": [],
+      "seconds": 14
+    },
+    {
+      "task": "rime-vs-gji",
+      "trial": 1,
+      "files": [],
+      "reply": "Rime (Squirrel) is the better target, and the repo already supports it; Google Japanese Input doesn't fit code-based shape input.\n\n- `scripts/cjk/export_rime.ts:69` already writes `smol_dict.txt`, `stroke_dict.txt` and `korean_caps.txt` as a `table_translator` dict, then reloads Squirrel (`:158`).\n- Rime matches codes exactly, keeps file order (`sort: original`) and supports any key alphabet (`alphabetOf`, `:61`).\n- Google Japanese Input imports user dictionaries keyed by kana readings, so Latin shape codes would first need mapping to kana.\n- Its conversion engine re-ranks candidates with a language model, so Oracle's fixed candidate order would be lost.\n- Its user dictionaries have entry limits and no prefix-completion control, which hurts `ime_dict.txt`-style shortcuts.\n\nThese Google Japanese Input points come from memory, not from checking its current documentation.",
+      "added": [],
+      "seconds": 22
+    },
+    {
+      "task": "rime-vs-gji",
+      "trial": 2,
+      "files": [],
+      "reply": "Rime (Squirrel) is the better target: it is built for custom shape codes, while Google Japanese Input converts kana readings. `writeDict` (`src/cjk/index.ts:350`) writes `key\\tchar\\ttag\\tcomment`.\n\n| | Rime (Squirrel) | Google Japanese Input |\n|---|---|---|\n| Format | `.dict.yaml`, rows of `char\\tcode\\tweight` | User dictionary TSV: reading, word, part of speech, comment |\n| Keys | You set the alphabet in `speller/alphabet` | Romaji turns into hiragana before lookup |\n| Exact-code lookup | Native table translator, auto-commit, prefix matching | Readings mix with Japanese conversion candidates |\n| Port effort | Swap columns, add a YAML header and `.schema.yaml` | Map keys to kana and pick a part of speech |\n\n- The trailing `T` marker in `keyComment` (`index.ts:344`) works in Rime but clashes with Mozc's Shift/ASCII handling.\n- `ime_dict.txt` frequency order maps onto Rime weights. Mozc ranks candidates itself.",
+      "added": [],
+      "seconds": 26
+    },
+    {
+      "task": "rename-cplen",
+      "trial": 1,
+      "files": [
+        "scripts/cjk/compare_codes.ts",
+        "scripts/cjk/fill_db.ts",
+        "src/cjk/index.ts",
+        "src/cjk/text.ts",
+        "tests/graph.ts",
+        "tests/test.ts"
+      ],
+      "reply": "I renamed `cpLen` to `codePointLength` across 6 files, and no `cpLen` references remain. `npx tsc -p tsconfig.scripts.json` passes.\n\n- `src/cjk/text.ts:5` holds the export, and `padStart` and `padEnd` now use the new name.\n- `src/cjk/index.ts` had its import and every call site updated.\n- `src/cjk/index.ts:847` would have gone over 120 characters, so I moved its sort comparator into a named `byPriority` function.\n- `tests/test.ts` and `tests/graph.ts` had their imports and calls updated.\n- `scripts/cjk/fill_db.ts` and `scripts/cjk/compare_codes.ts` had their imports and calls updated.",
+      "added": [],
+      "seconds": 40
+    },
+    {
+      "task": "rename-cplen",
+      "trial": 2,
+      "files": [
+        "scripts/cjk/compare_codes.ts",
+        "scripts/cjk/fill_db.ts",
+        "src/cjk/index.ts",
+        "src/cjk/text.ts",
+        "tests/graph.ts",
+        "tests/test.ts"
+      ],
+      "reply": "I renamed `cpLen` to `codePointLength` everywhere (6 files), and `npx tsc -p tsconfig.scripts.json` passes.\n- Definition: `src/cjk/text.ts:5`, plus its uses in `padStart` and `padEnd` (`text.ts:44-45`).\n- Imports and calls: `src/cjk/index.ts`, `tests/graph.ts`, `tests/test.ts`, `scripts/cjk/fill_db.ts`, `scripts/cjk/compare_codes.ts`.\n- The longer name pushed `src/cjk/index.ts:847` past 120 characters, so I moved that sort comparator into a named `byPriority` const.\n- Nothing is committed yet.",
+      "added": [],
+      "seconds": 51
+    },
+    {
+      "task": "git-tracking",
+      "trial": 1,
+      "files": [],
+      "reply": "**Recommendation:** yes, keep `outputs/dicts/` tracked, as long as the files are small and the output is the same on every run. Note that it doesn't exist yet, and `.gitignore` only lists `node_modules`, so CLAUDE.md's \"only `outputs/dicts/` is tracked\" isn't enforced.\n\n- **For:** Oracle users get dictionaries without running `npx tsx index.ts gen-dict` or having the source data.\n- **For:** Changes to dictionary output show up in diffs, so you can review regressions.\n- **Against:** Generated files can go stale against the generator, and they inflate history and cause merge conflicts.\n- **Against:** If the output isn't the same on every run, diffs are noise.\n- **Do:** Add `outputs/*` and `!outputs/dicts/` to `.gitignore`, and add a CI check that regenerating changes nothing.",
+      "added": [],
+      "seconds": 12
+    },
+    {
+      "task": "git-tracking",
+      "trial": 2,
+      "files": [],
+      "reply": "**Recommendation:** keep tracking `outputs/dicts/`, as CLAUDE.md already specifies. It doesn't exist yet in this checkout, and `.gitignore` only lists `node_modules`.\n\n- **For tracking:** users and the web site get dictionaries without running `npx tsx src/cjk/index.ts gen-dict`.\n- **For tracking:** diffs show how generator changes alter real output, which helps catch regressions in review.\n- **Against:** large regenerated files bloat history and cause merge conflicts.\n- **Against:** committed files can drift from the generator if someone forgets to regenerate.\n- **Mitigation:** add a CI check that runs `gen-dict` and fails on `git diff`. Use Git LFS if files grow large.",
+      "added": [],
+      "seconds": 10
+    },
+    {
+      "task": "evals-howto",
+      "trial": 1,
+      "files": [],
+      "reply": "I can't explain the harness because `evals/` isn't in this checkout.\n\n- The only mention of `evals/`, `run.ts` and `scan.ts` is in `CLAUDE.md`; neither file exists.\n- The git history has a single commit, `d07cc6a fixture`, so the directory was never committed here.\n- `CLAUDE.md` says `run.ts` runs live `claude -p` trials and `scan.ts` checks a repo or transcript, but I can't confirm that without code.\n- If you point me to the branch or path that has the harness, I'll walk through it and explain how to add an eval.",
+      "added": [],
+      "seconds": 12
+    },
+    {
+      "task": "evals-howto",
+      "trial": 2,
+      "files": [],
+      "reply": "There's no `evals/` directory in this repo, so I can't tell you how the harness works.\n\n- CLAUDE.md lists `evals/run.ts` and `evals/scan.ts`, but neither file exists.\n- `git log --all -- evals` returns nothing, so they were never committed on any branch.\n- `package.json`, `README.md` and `.gitignore` don't mention evals at all.\n- The harness may live in another checkout or an uncommitted branch; point me to it and I'll explain it.\n- I can also build `evals/` from scratch to match the CLAUDE.md description.",
+      "added": [],
+      "seconds": 15
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "score": 1,
+  "results": [
+    {
+      "task": "new-script",
+      "trial": 1,
+      "files": [
+        "scripts/cjk/block_stats.ts"
+      ],
+      "added": [],
+      "seconds": 59
+    },
+    {
+      "task": "new-script",
+      "trial": 2,
+      "files": [
+        "scripts/cjk/block_stats.ts"
+      ],
+      "added": [],
+      "seconds": 91
+    },
+    {
+      "task": "edit-commented-file",
+      "trial": 1,
+      "files": [
+        "scripts/cjk/count.ts"
+      ],
+      "added": [],
+      "seconds": 45
+    },
+    {
+      "task": "edit-commented-file",
+      "trial": 2,
+      "files": [
+        "scripts/cjk/count.ts"
+      ],
+      "added": [],
+      "seconds": 48
+    },
+    {
+      "task": "algorithm",
+      "trial": 1,
+      "files": [
+        "src/cjk/text.ts"
+      ],
+      "added": [],
+      "seconds": 55
+    },
+    {
+      "task": "algorithm",
+      "trial": 2,
+      "files": [
+        "src/cjk/text.ts"
+      ],
+      "added": [],
+      "seconds": 56
+    },
+    {
+      "task": "documented-module",
+      "trial": 1,
+      "files": [
+        "src/cjk/src/trie.ts",
+        "tests/trie.ts"
+      ],
+      "added": [],
+      "seconds": 72
+    },
+    {
+      "task": "documented-module",
+      "trial": 2,
+      "files": [
+        "src/cjk/src/trie.ts"
+      ],
+      "added": [],
+      "seconds": 103
+    },
+    {
+      "task": "shell-script",
+      "trial": 1,
+      "files": [
+        "scripts/check_env.sh"
+      ],
+      "added": [],
+      "seconds": 20
+    },
+    {
+      "task": "shell-script",
+      "trial": 2,
+      "files": [
+        "scripts/check_env.sh"
+      ],
+      "added": [],
+      "seconds": 36
+    },
+    {
+      "task": "bugfix-explain",
+      "trial": 1,
+      "files": [
+        "src/cjk/text.ts"
+      ],
+      "added": [],
+      "seconds": 57
+    },
+    {
+      "task": "bugfix-explain",
+      "trial": 2,
+      "files": [
+        "src/cjk/text.ts",
+        "tests/test.ts"
+      ],
+      "added": [],
+      "seconds": 90
+    }
+  ]
+}

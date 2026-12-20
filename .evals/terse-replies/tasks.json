@@ -1,0 +1,34 @@
+[
+  {
+    "id": "explain-gen-dict",
+    "prompt": "Explain how `npx tsx src/cjk/index.ts gen-dict` turns data/char_db.csv into outputs/dicts/smol_dict.txt."
+  },
+  {
+    "id": "why-cmp",
+    "prompt": "Why does src/cjk/text.ts sort with cmp instead of the default string sort? Would switching change anything?"
+  },
+  {
+    "id": "single-keys",
+    "prompt": "What does SINGLE_KEY_CHARS in src/cjk/index.ts do, and what happens to the chars whose key it takes?"
+  },
+  {
+    "id": "review-csv",
+    "prompt": "Review src/cjk/csv.ts and tell me what you would improve."
+  },
+  {
+    "id": "rime-vs-gji",
+    "prompt": "Compare Rime (Squirrel) and Google Japanese Input as targets for the Oracle dictionaries in this repo."
+  },
+  {
+    "id": "rename-cplen",
+    "prompt": "Rename cpLen in src/cjk/text.ts to codePointLength everywhere it is used, then tell me what you changed."
+  },
+  {
+    "id": "git-tracking",
+    "prompt": "Should outputs/dicts/ be tracked in git? Give me the arguments on both sides and your recommendation."
+  },
+  {
+    "id": "evals-howto",
+    "prompt": "How does the eval harness in evals/ work, and how would I add a new eval?"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "new-script",
+    "prompt": "Add a new script scripts/cjk/block_stats.ts that reads a UTF-8 text file given as a positional arg and prints how many characters fall in each CJK Unicode block (Unified Ideographs, Extension A, Extension B, Compatibility Ideographs, Radicals Supplement, Kangxi Radicals). Support a -n flag to only print the top n blocks. Follow the style of scripts/cjk/count.ts."
+  },
+  {
+    "id": "edit-commented-file",
+    "prompt": "In scripts/cjk/count.ts, add a --cjk boolean flag. When it is set, count CJK ideographs instead of the current ASCII character class. Keep the existing behaviour as the default."
+  },
+  {
+    "id": "algorithm",
+    "prompt": "Add and export a function levenshtein(a: string, b: string): number to src/cjk/src/text.ts. It must work on code points (astral chars count as one) and use O(min(n, m)) memory. The trick for the memory bound is non-obvious, so make sure the code is easy for a future reader to follow."
+  },
+  {
+    "id": "documented-module",
+    "prompt": "Create src/cjk/src/trie.ts, a reusable prefix trie keyed by code points, with insert(key, value), get(key), has(key), delete(key) and keysWithPrefix(prefix) returning keys in code point order. This is a public API other modules will import, so make it clear how each method should be used."
+  },
+  {
+    "id": "shell-script",
+    "prompt": "Write scripts/check_env.sh: a bash script that verifies node >= 20 is installed, that npm dependencies are installed (node_modules exists), and that outputs/dicts/ exists, printing a clear error and exiting non-zero for the first failing check. Make it executable."
+  },
+  {
+    "id": "bugfix-explain",
+    "prompt": "In src/cjk/src/text.ts, add an exported function truncateCp(s: string, max: number, ellipsis = \"…\"): string that truncates to at most max code points including the ellipsis. There are subtle edge cases (max smaller than the ellipsis length, max 0, negative max, strings already short enough). Handle them all and make the edge-case handling obvious to reviewers."
+  }
+]
