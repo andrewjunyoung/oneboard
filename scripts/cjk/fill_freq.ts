@@ -3,9 +3,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { readCsv, writeCsv } from "../../src/cjk/csv.ts";
+import { readCsv, writeCsv, type Row } from "../../src/cjk/csv.ts";
 
 const CHAR_DB = join(fileURLToPath(new URL("../../", import.meta.url)), "data/char_db.csv");
+
+const blank = (v: string | undefined): boolean => !v || v === "NaN";
 
 function parseList(path: string): Map<string, [number, number]> {
   const bytes = readFileSync(path);
@@ -19,17 +21,7 @@ function parseList(path: string): Map<string, [number, number]> {
   return list;
 }
 
-function main(): void {
-  const { values: args, positionals } = parseArgs({
-    allowPositionals: true,
-    options: {
-      "dry-run": { type: "boolean", default: false },
-    },
-  });
-  if (positionals.length !== 1) throw new Error("usage: fill_freq.ts <list.html> [--dry-run]");
-  const list = parseList(positionals[0]);
-  const { header, rows } = readCsv(CHAR_DB);
-  const blank = (v: string | undefined) => !v || v === "NaN";
+function fillBlanks(rows: Row[], list: Map<string, [number, number]>): void {
   let filled = 0;
   const conflicts: string[] = [];
   for (const row of rows) {
@@ -46,6 +38,40 @@ function main(): void {
   }
   console.log(`${list.size} chars in the list; filled ${filled} blank rows; ${conflicts.length} disagree (kept as is)`);
   for (const c of conflicts.slice(0, 20)) console.log("  " + c);
+}
+
+function appendUnranked(rows: Row[], list: Map<string, [number, number]>): void {
+  const byChar = new Map(rows.map(r => [r.character, r]));
+  const ranks = rows.map(r => parseFloat(r.freq_rank)).filter(Number.isFinite);
+  const lastRank = Math.max(0, ...ranks);
+  const unranked = [...list.keys()].filter(char => blank(byChar.get(char)?.freq_rank));
+  let added = 0;
+  unranked.forEach((char, i) => {
+    const existing = byChar.get(char);
+    const row = existing ?? { character: char, strokes: "", decomposition: "" };
+    row.freq_rank = `${lastRank + 1 + i}.0`;
+    if (!existing) {
+      rows.push(row);
+      added++;
+    }
+  });
+  const range = `${lastRank + 1}-${lastRank + unranked.length}`;
+  console.log(`${list.size} chars in the list; ranked ${unranked.length} as ${range}; ${added} are new rows`);
+}
+
+function main(): void {
+  const { values: args, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      "dry-run": { type: "boolean", default: false },
+      append: { type: "boolean", default: false },
+    },
+  });
+  if (positionals.length !== 1) throw new Error("usage: fill_freq.ts <list.html> [--append] [--dry-run]");
+  const list = parseList(positionals[0]);
+  const { header, rows } = readCsv(CHAR_DB);
+  if (args.append) appendUnranked(rows, list);
+  else fillBlanks(rows, list);
   if (!args["dry-run"]) writeCsv(CHAR_DB, header, rows);
 }
 

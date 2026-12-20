@@ -10,7 +10,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import { homedir } from "node:os";
+import { homedir, userInfo } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -19,9 +19,13 @@ import { grouped, isMain, lines } from "../../src/cjk/text.ts";
 const DB = join(homedir(), "Library/Application Support/Google/JapaneseInput/user_dictionary.db");
 const BACKUPS = join(homedir(), "Library/Application Support/Oneboard/dict_backups");
 const OUTPUT = fileURLToPath(new URL("../../outputs/dicts/", import.meta.url));
-const CONVERTER = "GoogleJapaneseInputConverter";
+const CONVERTER_SERVICE = "com.google.inputmethod.Japanese.Converter";
 
-const DEFAULT_TARGETS = ["26NOV01=smol_dict.txt", "Stroke=stroke_dict.txt"];
+const DEFAULT_TARGETS = [
+  "26NOV01=smol_dict.txt",
+  "Stroke=stroke_dict.txt",
+  "korean_caps=korean_caps.txt",
+];
 
 const NOUN = 1;
 const ABBREVIATION = 2;
@@ -198,10 +202,11 @@ function writeDb(db: string, bytes: Buffer): void {
 }
 
 function restartConverter(): void {
-  const { status } = spawnSync("killall", [CONVERTER]);
+  const service = `gui/${userInfo().uid}/${CONVERTER_SERVICE}`;
+  const { status } = spawnSync("launchctl", ["kickstart", "-k", service]);
   console.log(status === 0
-    ? "Restarted the converter: it reloads the dictionary on your next keystroke."
-    : `${CONVERTER} wasn't running, so it will load the new dictionary when it starts.`);
+    ? "Restarted the converter with the new dictionary."
+    : `Couldn't restart ${CONVERTER_SERVICE}; log out and back in to load the new dictionary.`);
 }
 
 function refuseIfBeingEdited(db: string): void {
