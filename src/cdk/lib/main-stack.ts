@@ -67,7 +67,7 @@ export class MainStack extends cdk.Stack {
     const build = new NodejsBuild(this, "BuildWebsite", {
       assets: [
         {
-          path: "../",
+          path: "../../",
           exclude: [
             ".git",
             ".gitignore",
@@ -76,7 +76,8 @@ export class MainStack extends cdk.Stack {
             "dist",
             ".vite",
             ".githooks",
-            "deploy",
+            "src/cdk",
+            "outputs/installer",
           ],
         },
       ],

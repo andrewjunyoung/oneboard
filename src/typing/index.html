@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>经文打字</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f7f5f0; --fg: #2b2a27; --mute: #9a968c; --line: #e2ded4; --card: #fff;
+  --ok: #3f8f5a; --bad: #c8412f; --badbg: #f8dcd6; --accent: #3a6ea5;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1b1b1a; --fg: #e8e4da; --mute: #7a776f; --line: #33322f; --card: #242422;
+          --ok: #7cc28f; --bad: #ff7a66; --badbg: #4a2620; --accent: #79a8dc; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.5 -apple-system, system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; }
+main { max-width: 880px; margin: 0 auto; padding: 24px 20px 60px; }
+header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+h1 { font-size: 20px; margin: 0 auto 0 0; font-weight: 600; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg label { padding: 4px 10px; cursor: pointer; color: var(--mute); }
+.seg input { display: none; }
+.seg label:has(input:checked) { background: var(--fg); color: var(--bg); }
+.chk { color: var(--mute); cursor: pointer; user-select: none; }
+button { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line);
+  border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+button:hover { border-color: var(--mute); }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+#ref { display: flex; align-items: center; gap: 12px; color: var(--mute); margin-bottom: 8px; }
+#ref b { color: var(--fg); font-weight: 600; }
+#ref button { margin-left: auto; padding: 3px 10px; font-size: 13px; }
+#text { font-size: 30px; line-height: 1.8; letter-spacing: .04em; min-height: 3.6em; cursor: text; }
+#text span.ok { color: var(--mute); }
+#text span.bad { color: var(--bad); background: var(--badbg); border-radius: 3px; }
+#text span.cur { box-shadow: inset 0 -3px var(--accent); }
+#text span.p { color: var(--mute); }
+#text.skip span.p { opacity: .55; }
+#next { font-size: 18px; color: var(--mute); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.bar { display: flex; gap: 10px; align-items: stretch; margin-top: 14px; }
+#in { flex: 1; min-width: 0; font: inherit; font-size: 24px; padding: 8px 14px; color: var(--fg);
+  background: var(--card); border: 2px solid var(--line); border-radius: 10px; outline: none; }
+#in:focus { border-color: var(--accent); }
+#in.err { border-color: var(--bad); }
+#in:disabled { opacity: .5; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 84px; }
+.stat b { font-size: 22px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat small { color: var(--mute); font-size: 11px; }
+#timer.paused { color: var(--mute); }
+.hint { color: var(--mute); font-size: 12px; margin-top: 8px; }
+kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+
+#result { margin-top: 20px; }
+#result h2, #hist h2 { font-size: 14px; color: var(--mute); font-weight: 500; margin: 0 0 12px; }
+.big { display: flex; gap: 28px; flex-wrap: wrap; align-items: baseline; }
+.big div { display: flex; flex-direction: column; }
+.big b { font-size: 26px; font-variant-numeric: tabular-nums; }
+.big .hero b { font-size: 52px; color: var(--accent); line-height: 1; }
+.big small { color: var(--mute); font-size: 12px; }
+.pb { color: var(--ok); font-weight: 600; }
+
+#hist { margin-top: 20px; }
+.row { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 16px; }
+.row div { display: flex; flex-direction: column; }
+.row b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.row small { color: var(--mute); font-size: 12px; }
+#bars { display: flex; align-items: flex-end; gap: 3px; height: 80px; border-bottom: 1px solid var(--line); }
+#bars i { flex: 1; max-width: 18px; background: var(--accent); opacity: .7; border-radius: 2px 2px 0 0; min-height: 2px; }
+#bars i:last-child { opacity: 1; }
+#miss { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#miss span:not(.empty) { font-size: 20px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; }
+#miss sub { font-size: 10px; color: var(--mute); margin-left: 2px; }
+.empty { color: var(--mute); font-size: 13px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>经文打字 <small style="color:var(--mute);font-weight:400;font-size:13px">和合本</small></h1>
+    <div class="seg" id="modes">
+      <label><input type="radio" name="mode" value="60">1 min</label>
+      <label><input type="radio" name="mode" value="180">3 min</label>
+      <label><input type="radio" name="mode" value="300">5 min</label>
+      <label><input type="radio" name="mode" value="0">∞</label>
+    </div>
+    <label class="chk"><input type="checkbox" id="skip"> skip punctuation</label>
+  </header>
+
+  <div class="card">
+    <div id="ref"><span>loading 圣经…</span></div>
+    <div id="text"></div>
+    <div id="next"></div>
+  </div>
+
+  <div class="bar">
+    <input id="in" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="zh-Hans" disabled placeholder="start typing…">
+    <div class="stat"><b id="timer">∞</b><small id="timerlbl">time</small></div>
+    <div class="stat"><b id="cpm">–</b><small>chars/min</small></div>
+    <div class="stat"><b id="acc">–</b><small>accuracy</small></div>
+    <button id="restart" title="Restart (Esc)">↻</button>
+  </div>
+  <div class="hint">Timer starts when you type. <kbd>Esc</kbd> ends / restarts. In ∞ mode the clock pauses after 5 s idle.</div>
+
+  <section id="result" class="card" hidden>
+    <h2>Result</h2>
+    <div class="big" id="resbig"></div>
+  </section>
+
+  <section id="hist" class="card">
+    <h2>History</h2>
+    <div class="row" id="histrow"></div>
+    <div id="bars"></div>
+    <h2 style="margin-top:18px">Most-missed characters</h2>
+    <div id="miss"></div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const PUNCT = /[\s，。；：、「」『』？！（）─—…·〈〉《》【】“”‘’.,;:!?()"'\-]/;
+const IDLE = 5000;
+const LS = {
+  get: (k, d) => { try { return JSON.parse(localStorage.getItem('bt_' + k)) ?? d; } catch { return d; } },
+  set: (k, v) => localStorage.setItem('bt_' + k, JSON.stringify(v)),
+};
+const cfg = Object.assign({ mode: 0, skip: true }, LS.get('cfg', {}));
+
+const inp = $('#in'), textEl = $('#text');
+let B, chapters = [], total = 0;     // flattened chapter index for uniform random verse
+let pos;                              // {b, c, v}
+let cur;                              // current verse state
+let S;                                // session stats
+let ticker = 0;
+
+// ---------- bible navigation ----------
+function indexBible() {
+  B.forEach((bk, b) => bk[1].forEach((vs, c) => { chapters.push([b, c, total]); total += vs.length; }));
+}
+function randomPos() {
+  const r = Math.floor(Math.random() * total);
+  let lo = 0, hi = chapters.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; chapters[m][2] <= r ? lo = m : hi = m - 1; }
+  const [b, c, start] = chapters[lo];
+  return { b, c, v: r - start };
+}
+function nextPos({ b, c, v }) {
+  if (++v >= B[b][1][c].length) { v = 0; if (++c >= B[b][1].length) { c = 0; b = (b + 1) % B.length; } }
+  return { b, c, v };
+}
+const verseAt = p => B[p.b][1][p.c][p.v];
+
+// ---------- verse rendering ----------
+function loadVerse(p) {
+  pos = p;
+  const [vno, text] = verseAt(p);
+  const chars = [...text], typeable = [], before = [];
+  chars.forEach((ch, i) => { before.push(typeable.length); if (!(cfg.skip && PUNCT.test(ch))) typeable.push(i); });
+  cur = { chars, typeable, before, prev: 0, n: 0, spans: null };
+  textEl.className = cfg.skip ? 'skip' : '';
+  textEl.innerHTML = chars.map(ch => `<span${PUNCT.test(ch) ? ' class="p"' : ''}>${ch}</span>`).join('');
+  cur.spans = textEl.children;
+  $('#ref').innerHTML = `<span><b>${B[p.b][0]}</b> ${p.c + 1}:${vno}</span><button id="jump" title="Jump to another random verse">↷ random verse</button>`;
+  $('#jump').onclick = () => { loadVerse(randomPos()); inp.value = ''; inp.focus(); };
+  const np = nextPos(p);
+  $('#next').textContent = `${np.v === 0 ? B[np.b][0] + ' ' + (np.c + 1) + ' · ' : ''}${verseAt(np)[1]}`;
+  paint([]);
+}
+
+function paint(typed) {
+  const { chars, typeable, before, spans } = cur, n = typed.length;
+  const isT = new Set(typeable);
+  for (let i = 0; i < chars.length; i++) {
+    let cls = PUNCT.test(chars[i]) ? 'p' : '';
+    if (isT.has(i)) {
+      const k = before[i];
+      if (k < n) cls += typed[k] === chars[i] ? ' ok' : ' bad';
+      else if (k === n) cls += ' cur';
+    } else if (before[i] <= n && n > 0 || before[i] === 0) cls += ' ok';
+    spans[i].className = cls;
+  }
+  inp.classList.toggle('err', typed.some((ch, k) => ch !== chars[typeable[k]]));
+}
+
+// ---------- typing ----------
+function typedChars() {
+  return [...inp.value].filter(ch => cfg.skip ? !PUNCT.test(ch) : !/\s/.test(ch));
+}
+
+function process() {
+  if (S.done) return;
+  let typed = typedChars();
+  for (;;) {
+    const { chars, typeable } = cur, need = typeable.length;
+    const upto = Math.min(typed.length, need);
+    for (let k = cur.prev; k < upto; k++) {          // newly committed characters
+      const want = chars[typeable[k]];
+      S.keys++;
+      if (typed[k] !== want) { S.errs++; S.missed[want] = (S.missed[want] || 0) + 1; }
+    }
+    cur.prev = upto;
+    if (typed.length < need) break;
+    // verse complete → bank it and move on, carrying overflow into the next verse
+    for (let k = 0; k < need; k++) typed[k] === chars[typeable[k]] ? S.correct++ : S.wrong++;
+    S.verses++;
+    const rest = typed.slice(need).join('');
+    loadVerse(nextPos(pos));
+    inp.value = rest;
+    typed = typedChars();
+  }
+  paint(typed);
+  live();
+}
+let pending = 0;
+const schedule = () => { if (!pending) pending = setTimeout(() => { pending = 0; process(); }, 0); };
+inp.addEventListener('input', e => { activity(); if (!e.isComposing) schedule(); });
+inp.addEventListener('compositionend', schedule);
+inp.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return S.started && !S.done && !cfg.mode ? finish() : restart(); }
+  activity();
+});
+
+// ---------- clock ----------
+function activity() {
+  if (S.done) return;
+  const now = performance.now();
+  if (!S.started) { S.started = true; S.t0 = S.last = now; }
+  else { S.active += Math.min(now - S.last, IDLE); S.last = now; }
+  if (!ticker) { ticker = setInterval(tick, 1000); tick(); }
+}
+function elapsed() {   // seconds
+  if (!S.started) return 0;
+  const now = S.doneAt || performance.now();
+  return cfg.mode ? Math.min((now - S.t0) / 1000, cfg.mode)
+                  : (S.active + Math.min(now - S.last, IDLE)) / 1000;
+}
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+function tick() {
+  const t = elapsed();
+  if (cfg.mode) {
+    $('#timer').textContent = fmt(Math.max(0, Math.ceil(cfg.mode - t)));
+    if (t >= cfg.mode) return finish();
+  } else {
+    $('#timer').textContent = fmt(t);
+    const idle = performance.now() - S.last > IDLE;
+    $('#timer').classList.toggle('paused', idle);
+    if (idle) stopTicker();      // nothing to update while idle → no wakeups
+  }
+  live();
+}
+function stopTicker() { clearInterval(ticker); ticker = 0; }
+
+function current() {
+  const typed = typedChars().slice(0, cur.typeable.length);
+  let ok = 0; typed.forEach((ch, k) => ch === cur.chars[cur.typeable[k]] && ok++);
+  return { ok, bad: typed.length - ok };
+}
+function numbers() {
+  const c = current(), t = elapsed();
+  const correct = S.correct + c.ok;
+  return { t, correct, wrong: S.wrong + c.bad, cpm: t > 0 ? correct / (t / 60) : 0,
+           acc: S.keys ? (S.keys - S.errs) / S.keys : 1, keys: S.keys, verses: S.verses };
+}
+function live() {
+  const n = numbers();
+  $('#cpm').textContent = n.t >= 3 ? Math.round(n.cpm) : '–';
+  $('#acc').textContent = S.keys ? Math.round(n.acc * 100) + '%' : '–';
+}
+
+// ---------- session ----------
+function restart() {
+  stopTicker();
+  S = { started: false, done: false, t0: 0, last: 0, active: 0, doneAt: 0,
+        keys: 0, errs: 0, correct: 0, wrong: 0, verses: 0, missed: {} };
+  $('#timer').textContent = cfg.mode ? fmt(cfg.mode) : '0:00';
+  $('#timer').classList.remove('paused');
+  $('#timerlbl').textContent = cfg.mode ? 'left' : 'active';
+  $('#cpm').textContent = $('#acc').textContent = '–';
+  $('#result').hidden = true;
+  inp.disabled = false; inp.value = '';
+  loadVerse(randomPos());
+  inp.focus();
+}
+
+function finish(silent) {
+  if (!S.started || S.done) return;
+  S.doneAt = cfg.mode ? S.t0 + cfg.mode * 1000 : Math.min(performance.now(), S.last + IDLE);
+  stopTicker();
+  const n = numbers();
+  S.done = true;
+  if (n.correct + n.wrong === 0) return silent || restart();
+  const hist = LS.get('hist', []);
+  const best = hist.filter(h => h.mode === cfg.mode).reduce((m, h) => Math.max(m, h.cpm), 0);
+  const rec = { d: Date.now(), mode: cfg.mode, cpm: Math.round(n.cpm), acc: +(n.acc * 100).toFixed(1),
+                ok: n.correct, bad: n.wrong, keys: n.keys, v: n.verses, s: Math.round(n.t) };
+  hist.push(rec); LS.set('hist', hist.slice(-500));
+  const missed = LS.get('missed', {});
+  for (const [ch, k] of Object.entries(S.missed)) missed[ch] = (missed[ch] || 0) + k;
+  LS.set('missed', missed);
+  if (silent) return;
+  inp.disabled = true;
+  const pb = rec.cpm > best && hist.length > 1;
+  $('#resbig').innerHTML = `
+    <div class="hero"><b>${rec.cpm}</b><small>chars / min ${pb ? '<span class="pb">· new best!</span>' : ''}</small></div>
+    <div><b>${rec.acc}%</b><small>accuracy</small></div>
+    <div><b><span style="color:var(--ok)">${rec.ok}</span> / <span style="color:var(--bad)">${rec.bad}</span></b><small>correct / wrong chars</small></div>
+    <div><b>${rec.keys}</b><small>chars committed</small></div>
+    <div><b>${rec.v}</b><small>verses finished</small></div>
+    <div><b>${fmt(rec.s)}</b><small>${cfg.mode ? 'time' : 'active time'}</small></div>`;
+  $('#result').hidden = false;
+  renderHistory();
+  $('#restart').focus();
+}
+
+function renderHistory() {
+  const hist = LS.get('hist', []);
+  if (!hist.length) {
+    $('#histrow').innerHTML = '<span class="empty">No sessions yet.</span>';
+    $('#bars').hidden = true;
+  } else {
+    const same = hist.filter(h => h.mode === cfg.mode);
+    const last10 = same.slice(-10);
+    const avg = last10.length ? Math.round(last10.reduce((a, h) => a + h.cpm, 0) / last10.length) : '–';
+    const best = same.reduce((m, h) => Math.max(m, h.cpm), 0) || '–';
+    const today = new Date().toDateString();
+    const todayChars = hist.filter(h => new Date(h.d).toDateString() === today).reduce((a, h) => a + h.ok, 0);
+    const allChars = hist.reduce((a, h) => a + h.ok, 0);
+    const allSecs = hist.reduce((a, h) => a + h.s, 0);
+    const label = cfg.mode ? cfg.mode / 60 + ' min' : '∞';
+    $('#histrow').innerHTML = `
+      <div><b>${best}</b><small>best (${label})</small></div>
+      <div><b>${avg}</b><small>avg last 10 (${label})</small></div>
+      <div><b>${todayChars}</b><small>chars today</small></div>
+      <div><b>${allChars.toLocaleString()}</b><small>chars all-time</small></div>
+      <div><b>${(allSecs / 3600).toFixed(1)}h</b><small>total time</small></div>
+      <div><b>${hist.length}</b><small>sessions</small></div>`;
+    const shown = same.slice(-40), max = Math.max(...shown.map(h => h.cpm), 1);
+    $('#bars').hidden = !shown.length;
+    $('#bars').innerHTML = shown.map(h =>
+      `<i style="height:${h.cpm / max * 100}%" title="${new Date(h.d).toLocaleString()} · ${h.cpm}/min · ${h.acc}%"></i>`).join('');
+  }
+  const miss = Object.entries(LS.get('missed', {})).sort((a, b) => b[1] - a[1]).slice(0, 30);
+  $('#miss').innerHTML = miss.length ? miss.map(([ch, k]) => `<span>${ch}<sub>${k}</sub></span>`).join('')
+                                     : '<span class="empty">None yet.</span>';
+}
+
+// ---------- settings & wiring ----------
+document.querySelector(`#modes input[value="${cfg.mode}"]`).checked = true;
+$('#skip').checked = cfg.skip;
+$('#modes').onchange = e => { cfg.mode = +e.target.value; LS.set('cfg', cfg); finish(true); restart(); renderHistory(); };
+$('#skip').onchange = e => { cfg.skip = e.target.checked; LS.set('cfg', cfg); inp.value = ''; loadVerse(pos); inp.focus(); };
+$('#restart').onclick = () => { if (S.started && !S.done) finish(true); restart(); };
+textEl.onclick = () => inp.focus();
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.done) { e.preventDefault(); restart(); }
+  else if (document.activeElement !== inp && !inp.disabled && !e.metaKey && !e.ctrlKey && e.key.length === 1) inp.focus();
+});
+addEventListener('pagehide', () => S && finish(true));
+
+const s = document.createElement('script');
+s.src = 'data/cuv.js';
+s.onload = () => { B = window.BIBLE; delete window.BIBLE; indexBible(); restart(); renderHistory(); };
+s.onerror = () => { $('#ref').textContent = 'Could not load data/cuv.js'; };
+document.head.appendChild(s);
+</script>
+</body>
+</html>
