@@ -1,21 +1,22 @@
 #!/usr/bin/env -S npx tsx
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
+import { type DictEntry, keyOfChar } from "../../src/cjk/dictEntry.ts";
 import { genDict, smolEntries } from "../../src/cjk/index.ts";
 import { chars, fixed, isMain, pct } from "../../src/cjk/text.ts";
 import { readCharCounts } from "./compare_codes.ts";
-
-export type Entry = string[];
+import { sinogram } from "../../src/cjk/glyph.ts";
+import type { Sinogram } from "../../src/cjk/types/types.tsx";
 
 export interface Plan {
   merges?: [from: string, to: string][];
   collapses?: [sequence: string, key: string][];
-  byHeart?: [code: string, char: string][];
+  byHeart?: [code: string, char: Sinogram][];
 }
 
 export interface Clash {
   key: string;
-  chars: string[];
+  chars: Sinogram[];
   secondShare: number;
 }
 
@@ -23,8 +24,8 @@ export interface Result {
   mean: number;
   shareByLength: Map<number, number>;
   newClashes: Clash[];
-  smol: Entry[];
-  full: Entry[];
+  smol: DictEntry[];
+  full: DictEntry[];
 }
 
 export interface KeyRow {
@@ -52,8 +53,8 @@ export function quietly<T>(run: () => T): T {
   }
 }
 
-let baseCache: Entry[] | undefined;
-export function baseFullEntries(): Entry[] {
+let baseCache: DictEntry[] | undefined;
+export function baseFullEntries(): DictEntry[] {
   baseCache ??= quietly(() => genDict());
   return baseCache;
 }
@@ -78,28 +79,28 @@ function applyMerge(key: string, from: string, to: string): string {
   return chars(key).map(k => (k === from ? to : k)).join("");
 }
 
-export function transformFull(entries: Entry[], plan: Plan): Entry[] {
-  return entries.map(([key, ...rest]) => {
+export function transformFull(entries: DictEntry[], plan: Plan): DictEntry[] {
+  return entries.map(({ key, char }) => {
     let next = key;
     for (const [from, to] of plan.merges ?? []) next = applyMerge(next, from, to);
     for (const [sequence, target] of plan.collapses ?? []) next = applyCollapse(next, sequence, target);
-    return [next, ...rest];
+    return { key: next, char };
   });
 }
 
-function owners(entries: Entry[]): Map<string, Set<string>> {
-  const byKey = new Map<string, Set<string>>();
-  for (const [key, char] of entries) {
-    const set = byKey.get(key) ?? new Set<string>();
+function owners(entries: DictEntry[]): Map<string, Set<Sinogram>> {
+  const byKey = new Map<string, Set<Sinogram>>();
+  for (const { key, char } of entries) {
+    const set = byKey.get(key) ?? new Set<Sinogram>();
     set.add(char);
     byKey.set(key, set);
   }
   return byKey;
 }
 
-function newClashes(before: Entry[], after: Entry[]): Clash[] {
+function newClashes(before: DictEntry[], after: DictEntry[]): Clash[] {
   const beforeOwners = owners(before);
-  const keyBefore = new Map(before.map(([key, char]) => [char, key]));
+  const keyBefore = keyOfChar(before);
   const clashes: Clash[] = [];
   for (const [key, set] of owners(after)) {
     if (set.size < 2) continue;
@@ -115,27 +116,27 @@ function newClashes(before: Entry[], after: Entry[]): Clash[] {
   return clashes.sort((a, b) => b.secondShare - a.secondShare);
 }
 
-function applyByHeart(smol: Entry[], byHeart: [string, string][]): Entry[] {
-  const taken = new Set(smol.map(([key]) => key));
-  const extras: Entry[] = [];
+function applyByHeart(smol: DictEntry[], byHeart: [string, Sinogram][]): DictEntry[] {
+  const taken = new Set(smol.map(({ key }) => key));
+  const extras: DictEntry[] = [];
   for (const [code, char] of byHeart) {
     if (taken.has(code)) throw new Error(`by-heart code ${code} for ${char} is already a key`);
     taken.add(code);
-    extras.push([code, char, "名詞"]);
+    extras.push({ key: code, char });
   }
   return [...smol, ...extras];
 }
 
-export function shortestByChar(smol: Entry[]): Map<string, string> {
+export function shortestByChar(smol: DictEntry[]): Map<string, string> {
   const best = new Map<string, string>();
-  for (const [key, char] of smol) {
+  for (const { key, char } of smol) {
     const current = best.get(char);
     if (current === undefined || keyLength(key) < keyLength(current)) best.set(char, key);
   }
   return best;
 }
 
-export function measure(smol: Entry[]): { mean: number; shareByLength: Map<number, number> } {
+export function measure(smol: DictEntry[]): { mean: number; shareByLength: Map<number, number> } {
   const best = shortestByChar(smol);
   const shareByLength = new Map<number, number>();
   let keySum = 0, covered = 0;
@@ -168,7 +169,7 @@ export function simulate(plan: Plan): Result {
 
 export function keyReport(result: Result): KeyRow[] {
   const best = shortestByChar(result.smol);
-  const fullByChar = new Map(result.full.map(([key, char]) => [char, key]));
+  const fullByChar = keyOfChar(result.full);
   const rows = new Map<string, KeyRow>();
   const row = (key: string): KeyRow => {
     const existing = rows.get(key);
@@ -193,7 +194,7 @@ export function keyReport(result: Result): KeyRow[] {
     const typed = best.get(char);
     if (typed !== undefined && keyLength(typed) >= 3) target.stuckShare += share(char);
   }
-  for (const [key, char] of result.smol) {
+  for (const { key, char } of result.smol) {
     if (keyLength(key) !== 2 || best.get(char) !== key) continue;
     const target = row(chars(key)[0]);
     target.twoKeySlotsUsed += 1;
@@ -222,7 +223,8 @@ function readPlan(path: string | undefined, values: PlanFlags): Plan {
   return {
     merges: [...(fromFile.merges ?? []), ...parsePairs(values.merge)],
     collapses: [...(fromFile.collapses ?? []), ...parsePairs(values.collapse)],
-    byHeart: [...(fromFile.byHeart ?? []), ...parsePairs(values["by-heart"])],
+    byHeart: [...(fromFile.byHeart ?? []), ...parsePairs(values["by-heart"])]
+      .map(([code, char]): [string, Sinogram] => [code, sinogram(char)]),
   };
 }
 

@@ -2,7 +2,8 @@
 import { appendFileSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { formatCsv, isNA, readCsv, writeCsv, type Row } from "../../src/cjk/csv.ts";
+import { formatCsv, readCsv, writeCsv, type Row } from "../../src/cjk/csv.ts";
+import { sinograms } from "../../src/cjk/glyph.ts";
 import { commonChars, isStrokes } from "../../src/cjk/sinograms.ts";
 import { chars, cpLen, lines } from "../../src/cjk/text.ts";
 
@@ -37,17 +38,23 @@ function loadStrokes(path: string): Map<string, string> {
   }));
 }
 
-const { values: args } = parseArgs({ options: { ids: { type: "string" }, strokes: { type: "string" } } });
+const { values: args } = parseArgs({
+  options: {
+    ids: { type: "string" },
+    strokes: { type: "string" },
+    chars: { type: "string", default: "" },
+  },
+});
 if (!args.ids || !args.strokes) throw new Error("--ids and --strokes are required");
 
 const ids = loadIds(args.ids);
 const strokeSource = loadStrokes(args.strokes);
 const { header, rows } = readCsv(DATA + "char_db.csv");
 const recorded = new Set(readCsv(DATA + "decomposition_db.csv").rows.map(d => d.component));
-const tokens = new Set(readCsv(DATA + "token_db.csv").rows.filter(t => !isNA(t.encoding)).map(t => t.character));
+const tokens = new Set(readCsv(DATA + "token_db.csv").rows.filter(t => t.encoding).map(t => t.character));
 
 const byChar = new Map(rows.map(r => [r.character, r]));
-const required = commonChars(rows);
+const required = new Set([...commonChars(rows), ...sinograms(...chars(args.chars))]);
 for (const char of required) {
   if (!byChar.has(char) && !tokens.has(char)) {
     const row: Row = { character: char, strokes: "", decomposition: "" };
@@ -80,7 +87,7 @@ function hasBamboo(char: string, parents = new Set<string>()): boolean | undefin
   return variants.some(v => chars(v).some(c => BAMBOO.has(c) || hasBamboo(c, inside) === true));
 }
 
-const falseBamboo = new Set(rows.filter(r => !isNA(r.composition) && r.composition.includes("竹")
+const falseBamboo = new Set(rows.filter(r => r.composition && r.composition.includes("竹")
   && !BAMBOO.has(r.character) && hasBamboo(r.character) === false).map(r => r.character));
 
 function expand(char: string, parents: Set<string>): string | null {
@@ -91,7 +98,7 @@ function expand(char: string, parents: Set<string>): string | null {
   const own = falseBamboo.has(char) ? undefined : row?.composition;
   const candidates = [EXTRA_IDS.get(char), own, ...(ids.get(char) ?? [])];
   for (const candidate of candidates) {
-    if (isNA(candidate) || candidate === char) continue;
+    if (!candidate || candidate === char) continue;
     const parts = chars(candidate).map(c => expand(c, new Set([...parents, char])));
     if (parts.every(p => p !== null)) return parts.join("");
   }
@@ -108,7 +115,7 @@ let compositionsFilled = 0;
 const newDecompositions: string[][] = [];
 for (const char of required) {
   const row = byChar.get(char);
-  if (!row || tokens.has(char) || !isNA(row.composition)) continue;
+  if (!row || tokens.has(char) || row.composition) continue;
 
   const composition = expand(char, new Set());
   if (!composition) {
@@ -125,7 +132,7 @@ for (const char of required) {
 
 const rebuilt: string[] = [], expanded: string[] = [], stillUntypeable: string[] = [];
 for (const row of rows) {
-  if (isNA(row.composition)) continue;
+  if (!row.composition) continue;
   if (falseBamboo.has(row.character)) {
     const composition = expand(row.character, new Set());
     if (composition) {
@@ -144,7 +151,7 @@ for (const row of rows) {
 }
 
 writeCsv(DATA + "char_db.csv", header, rows);
-appendFileSync(DATA + "decomposition_db.csv", formatCsv(newDecompositions, "\n"));
+appendFileSync(DATA + "decomposition_db.csv", formatCsv(newDecompositions));
 
 console.log(`char_db: ${rows.length} rows; filled ${strokesFilled} strokes, ${compositionsFilled} compositions`);
 console.log(`No strokes (${noStrokes.length}): ${noStrokes.join("")}`);

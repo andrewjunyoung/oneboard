@@ -6,14 +6,12 @@ import { parseArgs } from "node:util";
 import { readCsv, writeCsv, type Row } from "../../src/cjk/csv.ts";
 import {
   dataPath,
-  KEY_RULES,
-  mergeKeys,
   normalizeKey,
   outputCodes,
-  swapKeys,
 } from "../../src/cjk/index.ts";
 import { isIdc } from "../../src/cjk/sinograms.ts";
 import { chars, isMain, lines } from "../../src/cjk/text.ts";
+import { lookup, sinogram } from "../../src/cjk/glyph.ts";
 import type { Sinogram } from "../../src/cjk/types/types.tsx";
 
 export interface TopChar {
@@ -22,7 +20,7 @@ export interface TopChar {
 }
 
 export interface ComponentStat {
-  component: Sinogram;
+  component: string;
   perMillion: number;
   leadingPerMillion: number;
   charCount: number;
@@ -36,7 +34,7 @@ export interface ComponentStat {
 }
 
 export interface ComponentUse {
-  component: Sinogram;
+  component: string;
   char: Sinogram;
   times: number;
   charCount: number;
@@ -56,7 +54,7 @@ export interface ComponentDb {
   uses: ComponentUse[];
 }
 
-type Steps = Map<Sinogram, Sinogram[]>;
+type Steps = Map<string, string[]>;
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 export const FULL_DICT = join(ROOT, "outputs/dicts/dict.txt");
@@ -84,21 +82,21 @@ function parseSteps(decomposition: string): Steps {
   return steps;
 }
 
-function occurrences(root: Sinogram, steps: Steps): Map<Sinogram, number> {
-  const counts = new Map<Sinogram, number>();
-  const walk = (node: Sinogram, path: Set<Sinogram>): void => {
+function occurrences(root: Sinogram, steps: Steps): Map<string, number> {
+  const counts = new Map<string, number>();
+  const walk = (node: string, path: Set<string>): void => {
     for (const part of steps.get(node) ?? []) {
       if (part === root || path.has(part)) continue;
       counts.set(part, (counts.get(part) ?? 0) + 1);
       walk(part, new Set([...path, part]));
     }
   };
-  walk(root, new Set([root]));
+  walk(root, new Set<string>([root]));
   return counts;
 }
 
-function leadingChain(root: Sinogram, steps: Steps): Set<Sinogram> {
-  const chain = new Set<Sinogram>();
+function leadingChain(root: Sinogram, steps: Steps): Set<string> {
+  const chain = new Set<string>();
   let node = steps.get(root)?.[0];
   while (node !== undefined && node !== root && !chain.has(node)) {
     chain.add(node);
@@ -107,12 +105,12 @@ function leadingChain(root: Sinogram, steps: Steps): Set<Sinogram> {
   return chain;
 }
 
-function tokenCodes(): Map<Sinogram, string> {
-  const codes = new Map<Sinogram, string>();
+function tokenCodes(): Map<string, string> {
+  const codes = new Map<string, string>();
   for (const row of readCsv(dataPath("token_db.csv")).rows) {
     if (!row.encoding || !row.character || isIdc(row.character)) continue;
     const bare = outputCodes("." + row.encoding).replace(/[VABST.]/g, "");
-    const key = mergeKeys([[swapKeys(KEY_RULES.compress(normalizeKey(bare)))]])[0][0];
+    const key = normalizeKey(bare);
     if (!codes.has(row.character)) codes.set(row.character, key);
   }
   return codes;
@@ -121,8 +119,9 @@ function tokenCodes(): Map<Sinogram, string> {
 export function shortestKeys(dictPath: string): Map<Sinogram, string> {
   const best = new Map<Sinogram, string>();
   for (const line of lines(readFileSync(dictPath, "utf-8"))) {
-    const [key, char] = line.split("\t");
-    if (!key || !char) continue;
+    const [key, rawChar] = line.split("\t");
+    if (!key || !rawChar) continue;
+    const char = sinogram(rawChar);
     const current = best.get(char);
     if (current === undefined || chars(key).length < chars(current).length) best.set(char, key);
   }
@@ -160,29 +159,30 @@ export function buildComponentDb({ fullKeys, typedKeys }: ComponentKeys): Compon
   const scale = (count: number): number => (count / total) * PER;
   const uses: ComponentUse[] = [];
   for (const row of rows) {
+    const char = sinogram(row.character);
     const steps = parseSteps(row.decomposition ?? "");
-    const leading = leadingChain(row.character, steps);
+    const leading = leadingChain(char, steps);
     const charCount = Number(row.count) || 0;
-    for (const [component, times] of occurrences(row.character, steps)) {
+    for (const [component, times] of occurrences(char, steps)) {
       uses.push({
         component,
-        char: row.character,
+        char,
         times,
         charCount,
         perMillion: scale(times * charCount),
         leading: leading.has(component),
-        charCode: typedKeys.get(row.character) ?? "",
-        charFullKey: fullKeys.get(row.character) ?? "",
+        charCode: typedKeys.get(char) ?? "",
+        charFullKey: fullKeys.get(char) ?? "",
       });
     }
   }
-  const byComponent = new Map<Sinogram, ComponentUse[]>();
+  const byComponent = new Map<string, ComponentUse[]>();
   for (const use of uses) byComponent.set(use.component, [...(byComponent.get(use.component) ?? []), use]);
   const tokens = tokenCodes();
-  const codeOf = (component: Sinogram): string => {
+  const codeOf = (component: string): string => {
     const token = tokens.get(component);
     if (token !== undefined) return token;
-    const full = fullKeys.get(component);
+    const full = lookup(fullKeys, component);
     return full !== undefined ? inKeySpelling(full) : "";
   };
   const stats = [...byComponent].map(([component, list]): ComponentStat => {
@@ -196,7 +196,7 @@ export function buildComponentDb({ fullKeys, typedKeys }: ComponentKeys): Compon
       charCount: inCorpus.length,
       leadingCharCount: leading.length,
       code: codeOf(component),
-      alone: typedKeys.get(component) ?? "",
+      alone: lookup(typedKeys, component) ?? "",
       isToken: tokens.has(component),
       leadingPrefix,
       leadingPrefixShare,

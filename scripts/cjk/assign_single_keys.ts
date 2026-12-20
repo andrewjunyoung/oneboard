@@ -1,20 +1,22 @@
 #!/usr/bin/env -S npx tsx
+import { lookup } from "../../src/cjk/glyph.ts";
+import type { Keystroke, Sinogram } from "../../src/cjk/types/types.tsx";
 import { genDict, SINGLE_KEY_CHARS } from "../../src/cjk/index.ts";
 
 
 const FIRST = 2, INSIDE = 1, KEEP = 0.01;
 
 const fullKey = new Map<string, string>();
-for (const [key, char] of genDict()) {
+for (const { key, char } of genDict()) {
   if (!fullKey.has(char)) fullKey.set(char, key);
 }
 
 const keys = [...SINGLE_KEY_CHARS.keys()];
 const chars = [...SINGLE_KEY_CHARS.values()];
-const weight = (char: string, key: string): number => {
+const weight = (char: Sinogram, key: Keystroke): number => {
   const full = [...(fullKey.get(char) ?? "")];
   const base = full[0] === key ? FIRST : full.includes(key) ? INSIDE : 0;
-  return base + (SINGLE_KEY_CHARS.get(key) === char ? KEEP : 0);
+  return base + (lookup(SINGLE_KEY_CHARS, key) === char ? KEEP : 0);
 };
 
 function hungarian(cost: number[][]): number[] {
