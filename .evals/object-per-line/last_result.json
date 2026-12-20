@@ -1,0 +1,113 @@
+{
+  "score": 1,
+  "results": [
+    {
+      "task": "idc-table",
+      "trial": 1,
+      "files": [
+        "src/cjk/src/idc.ts"
+      ],
+      "added": [],
+      "seconds": 39
+    },
+    {
+      "task": "idc-table",
+      "trial": 2,
+      "files": [
+        "src/cjk/src/idc.ts"
+      ],
+      "added": [],
+      "seconds": 36
+    },
+    {
+      "task": "tone-marks",
+      "trial": 1,
+      "files": [
+        "src/cjk/src/pinyin_tones.ts"
+      ],
+      "added": [],
+      "seconds": 92
+    },
+    {
+      "task": "tone-marks",
+      "trial": 2,
+      "files": [
+        "src/cjk/src/pinyin_tones.ts"
+      ],
+      "added": [],
+      "seconds": 88
+    },
+    {
+      "task": "enum-options",
+      "trial": 1,
+      "files": [
+        "scripts/cjk/count.ts"
+      ],
+      "added": [],
+      "seconds": 51
+    },
+    {
+      "task": "enum-options",
+      "trial": 2,
+      "files": [
+        "scripts/cjk/count.ts"
+      ],
+      "added": [],
+      "seconds": 50
+    },
+    {
+      "task": "sinograms-add",
+      "trial": 1,
+      "files": [
+        "src/cjk/sinograms.ts"
+      ],
+      "added": [],
+      "seconds": 50
+    },
+    {
+      "task": "sinograms-add",
+      "trial": 2,
+      "files": [
+        "src/cjk/sinograms.ts"
+      ],
+      "added": [],
+      "seconds": 54
+    },
+    {
+      "task": "explore-keys-add",
+      "trial": 1,
+      "files": [
+        "scripts/cjk/explore_keys.ts"
+      ],
+      "added": [],
+      "seconds": 26
+    },
+    {
+      "task": "explore-keys-add",
+      "trial": 2,
+      "files": [
+        "scripts/cjk/explore_keys.ts"
+      ],
+      "added": [],
+      "seconds": 22
+    },
+    {
+      "task": "find-radicals-options",
+      "trial": 1,
+      "files": [
+        "scripts/cjk/find_radicals.ts"
+      ],
+      "added": [],
+      "seconds": 52
+    },
+    {
+      "task": "find-radicals-options",
+      "trial": 2,
+      "files": [
+        "scripts/cjk/find_radicals.ts"
+      ],
+      "added": [],
+      "seconds": 79
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "score": 1,
+  "results": [
+    {
+      "task": "memoize",
+      "trial": 1,
+      "files": [
+        "src/cjk/src/memo.ts"
+      ],
+      "added": [],
+      "seconds": 73
+    },
+    {
+      "task": "memoize",
+      "trial": 2,
+      "files": [
+        "src/cjk/src/memo.ts"
+      ],
+      "added": [],
+      "seconds": 78
+    },
+    {
+      "task": "config-loader",
+      "trial": 1,
+      "files": [
+        "src/cjk/src/config.ts"
+      ],
+      "added": [],
+      "seconds": 54
+    },
+    {
+      "task": "config-loader",
+      "trial": 2,
+      "files": [
+        "src/cjk/src/config.ts"
+      ],
+      "added": [],
+      "seconds": 48
+    },
+    {
+      "task": "event-emitter",
+      "trial": 1,
+      "files": [
+        "src/cjk/src/events.ts"
+      ],
+      "added": [],
+      "seconds": 54
+    },
+    {
+      "task": "event-emitter",
+      "trial": 2,
+      "files": [
+        "src/cjk/src/events.ts"
+      ],
+      "added": [],
+      "seconds": 49
+    },
+    {
+      "task": "deep-merge",
+      "trial": 1,
+      "files": [
+        "src/cjk/src/merge.ts"
+      ],
+      "added": [],
+      "seconds": 80
+    },
+    {
+      "task": "deep-merge",
+      "trial": 2,
+      "files": [
+        "src/cjk/src/merge.ts"
+      ],
+      "added": [],
+      "seconds": 46
+    },
+    {
+      "task": "csv-to-json",
+      "trial": 1,
+      "files": [
+        "scripts/cjk/csv_to_json.ts"
+      ],
+      "added": [],
+      "seconds": 55
+    },
+    {
+      "task": "csv-to-json",
+      "trial": 2,
+      "files": [
+        "scripts/cjk/csv_to_json.ts"
+      ],
+      "added": [],
+      "seconds": 47
+    },
+    {
+      "task": "group-helpers",
+      "trial": 1,
+      "files": [
+        "scripts/cjk/check_merge.ts",
+        "src/cjk/text.ts"
+      ],
+      "added": [],
+      "seconds": 65
+    },
+    {
+      "task": "group-helpers",
+      "trial": 2,
+      "files": [
+        "scripts/cjk/check_merge.ts",
+        "src/cjk/text.ts"
+      ],
+      "added": [],
+      "seconds": 71
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "idc-table",
+    "prompt": "Create src/cjk/src/idc.ts exporting an enum Composition (horizontal, vertical, surrounded, overlaid, mirrored) and a Record<string, Composition> mapping every Ideographic Description Character U+2FF0..U+2FFF and U+31EF to its composition, plus an arity record giving how many operands each IDC takes."
+  },
+  {
+    "id": "tone-marks",
+    "prompt": "Create src/cjk/src/pinyin_tones.ts exporting a lookup from each pinyin vowel (a e i o u ü, upper and lower case) to its four tone-marked forms, and functions to convert numbered pinyin like 'zhong1' to 'zhōng' and back."
+  },
+  {
+    "id": "enum-options",
+    "prompt": "In scripts/cjk/count.ts add a --mode option with values ascii, cjk, kana, hangul and all, using an exported const object that maps each mode to its regex and a short label, and print the label in a header line."
+  },
+  {
+    "id": "sinograms-add",
+    "prompt": "In src/cjk/sinograms.ts, add the newer Ideographic Description Characters ⿼ ⿽ ⿾ ⿿ and ㇯ to IDC_COMPOSITION with sensible compositions, and make isIdc accept them too."
+  },
+  {
+    "id": "explore-keys-add",
+    "prompt": "In scripts/cjk/explore_keys.ts, add these entries to COMPONENTS: \"o.o\" for 吕, \"k.k\" for 林, \"-.k\" for 夫, \"t.=\" for 王, \"y.o\" for 尚, \"m.m\" for 朋."
+  },
+  {
+    "id": "find-radicals-options",
+    "prompt": "In scripts/cjk/find_radicals.ts, add two CLI options: --seed (string, default \"0\") used to shuffle ties deterministically, and --verbose (boolean, default false) that prints each candidate's score as it is evaluated."
+  }
+]
