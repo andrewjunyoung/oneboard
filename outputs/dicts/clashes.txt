@@ -1,178 +1,214 @@
-Layout marker: keys that only differ by their leading marker: 41
-  none dropped its marker · kept: 玥 _19=; 青 |19=
-  none dropped its marker · kept: 亓 |-h=, 开 |-h=; 井 )-h=
-  none dropped its marker · kept: 丁 |-i= · (𠃍 -i=, 𠃌 -i= has the bare key)
-  none dropped its marker · kept: 扪 _ju=; 击 )ju=
-  none dropped its marker · kept: 扒 _j8=, 刊 _j8=; 平 )j8=
-  none dropped its marker · kept: 枳 _mo8, 剌 _mo8; 柬 )mo8
-  none dropped its marker · kept: 束 )mo=; 杏 |mo=
-  none dropped its marker · kept: 荆 _h-h8; 荊 |h-h8
-  none dropped its marker · kept: 雀 |yjd; 惟 _yjd
-  none dropped its marker · kept: 闲 )um=; 宋 |um=
-  none dropped its marker · kept: 闳 )ur'q; 宏 |ur'q
-  none dropped its marker · kept: 闾 )uoo; 宫 |uoo
-  none dropped its marker · kept: 阛 )unh2ola; 寰 |unh2ola
-  none dropped its marker · kept: 阁 )ux'o; 客 |ux'o
-  none dropped its marker · kept: 旰 _ej=; 旱 |ej=
-  none dropped its marker · kept: 杲 |em=; 果 )em=
-  none dropped its marker · kept: 貝 |b8= · (贝 b8= has the bare key)
-  none dropped its marker · kept: 景 |e2oy; 晾 _e2oy
-  none dropped its marker · kept: 暈 |en70T; 暉 _en70T
-  none dropped its marker · kept: 晕 |en70; 晖 _en70
-  none dropped its marker · kept: 呐 _ona; 呙 |ona
-  none dropped its marker · kept: 呗 _ob8; 员 |ob8
-  none dropped its marker · kept: 只 |o8=; 叭 _o8=
-  none dropped its marker · kept: 屺 _iupv; 岂 |iupv
-  none dropped its marker · kept: 午 |f0= · (牛 f0= has the bare key)
-  化 a7= dropped its marker · kept: 仑 |a7=
-  none dropped its marker · kept: 翕 |a-o1d; 翖 _a-o1d
-  none dropped its marker · kept: 旭 _9'e; 旮 |9'e
-  none dropped its marker · kept: 勺 )x= · (夕 x has the bare key)
-  none dropped its marker · kept: 凤 )/s4 · (殳 /s4= has the bare key)
-  none dropped its marker · kept: 录 |p-i2a; 隶 )p-i2a
-  none dropped its marker · kept: 鷿 |po2h0/dT; 鸊 _po2h0/dT
-  none dropped its marker · kept: 尺 )p\=; 飞 _p\=
-  none dropped its marker · kept: 弔 )psi; 引 _psi
-  none dropped its marker · kept: 习 )v2= · (彐 v2= has the bare key)
-  none dropped its marker · kept: 标 _m5=; 柰 |m5=
-  none dropped its marker · kept: 另 |op'; 叻 _op'
-  none dropped its marker · kept: 户 |\p= · (戶 \p= has the bare key)
-  none dropped its marker · kept: 兄 |ol= · (四 ol= has the bare key)
-  none dropped its marker · kept: 匹 )7l= · (兂 7l= has the bare key)
-  none dropped its marker · kept: 枞 _maa; 來 )maa
+Layout marker: keys that only differ by their leading marker: 52
+  青 19 dropped its marker · kept: 玥 19=
+  亓 -h=, 开 -h= dropped its marker · kept: 井 O-h=
+  丁 -i= dropped its marker · (𠃍 -i=, 𠃌 -i= has the bare key)
+  none dropped its marker · kept: 扪 ju=; 击 Oju=
+  none dropped its marker · kept: 扒 j8=, 刊 j8=; 平 Oj8=
+  none dropped its marker · kept: 枳 mo8=, 剌 mo8=; 柬 Omo8
+  杏 mo= dropped its marker · kept: 束 Omo=
+  泵 roiva dropped its marker · kept: 砅 roiva=
+  荊 h-h8 dropped its marker · kept: 荆 h-h8=
+  雀 ya21 dropped its marker · kept: 惟 ya21=
+  宋 um= dropped its marker · kept: 闲 Oum=
+  宏 uxq= dropped its marker · kept: 闳 Ouxq
+  宫 uoo= dropped its marker · kept: 闾 Ouoo
+  寰 unh2ola dropped its marker · kept: 阛 Ounh2ola
+  客 uso= dropped its marker · kept: 阁 Ouso
+  旱 ej dropped its marker · kept: 旰 ej=
+  杲 em= dropped its marker · kept: 果 Oem=
+  貝 b8=T dropped its marker · (贝 b8= has the bare key)
+  景 e2oy dropped its marker · kept: 晾 e2oy=
+  暈 en70T dropped its marker · kept: 暉 en70=T
+  晕 en70 dropped its marker · kept: 晖 en70=
+  呙 ona dropped its marker · kept: 呐 ona=
+  员 ob8 dropped its marker · kept: 呗 ob8=
+  只 o8 dropped its marker · kept: 叭 o8=
+  none dropped its marker · kept: 吧 o`di= · (邑 o`di has the bare key)
+  岂 iupv dropped its marker · kept: 屺 iupv=
+  午 f0= dropped its marker · (牛 f0= has the bare key)
+  季 \vi- dropped its marker · kept: 秄 \vi-=
+  竺 f2= dropped its marker · (𠂒 f2= has the bare key)
+  none dropped its marker · kept: 迤 cfviv=; 施 Ocfviv
+  讐 a212i dropped its marker · kept: 雠 Oa212i
+  雥 a213 dropped its marker · kept: 雦 a213=
+  化 a7=; 仑 a7= dropped its marker
+  翕 a-o1d dropped its marker · kept: 翖 a-o1d=
+  旮 9de dropped its marker · kept: 旭 9de=
+  none dropped its marker · kept: 勺 Ow= · (夕 w has the bare key)
+  none dropped its marker · kept: 凤 O`4= · (殳 `4= has the bare key)
+  粪 8mh-8 dropped its marker · kept: 粠 8mh-8=
+  娄 8mz dropped its marker · kept: 籹 8mz=
+  宀 u dropped its marker · (门 u, 凵 u has the bare key)
+  窵 u8/dT dropped its marker · kept: 鴪 u8/d=T
+  录 p-i2a dropped its marker · kept: 隶 Op-i2a
+  鷿 po"0/dT dropped its marker · kept: 鸊 po"0/d=T
+  none dropped its marker · kept: 尺 Op\= · (刃 p\= has the bare key)
+  none dropped its marker · kept: 弔 Opsi; 引 psi=
+  翌 1d" dropped its marker · kept: 翋 1d"=
+  none dropped its marker · kept: 习 Ov2= · (彐 v2= has the bare key)
+  柰 m5 dropped its marker · kept: 标 m5=
+  另 o` dropped its marker · kept: 叻 o`=
+  户 \p= dropped its marker · (戶 \p=T has the bare key)
+  none dropped its marker · kept: 匹 O7l= · (兂 7l= has the bare key)
+  none dropped its marker · kept: 枞 maa=; 來 Omaa
 
-Skip key [3, 1]: nobody new gets it: 9
-  r-/sd: wanted by 銎, 鞏
-  0-2sd: wanted by 聱, 螯, 鏊
-  rvas8: wanted by 顑, 顣
-  ad/s8: wanted by 锧, 鑕
-  /s/so: wanted by 颱, 颳
+Skip key [3, 1]: nobody new gets it: 10
+  0-csd: wanted by 聱, 獒, 螯
+  nh3s8: wanted by 黷, 黰
+  nh3sh: wanted by 黸, 黭
+  /a2sa: wanted by 躛, 躗
+  8nisd: wanted by 蟞, 鳖
+  8nisi: wanted by 幣, 鄨
   8nisdT: wanted by 鷩, 鱉
   u-hsa: wanted by 蹇, 褰
-  po2sa: wanted by 躄, 襞
-  po2sd: wanted by 鐾, 䴙
+  iposd: wanted by 韎, 韣
+  vijs': wanted by 鄈, 鄧
 
-Skip key [2, 2]: nobody new gets it: 2
-  rvsb8: wanted by 顑, 顣
-  adsb8: wanted by 锧, 鑕
+Skip key [2, 2]: nobody new gets it: 1
+  /asfa: wanted by 躛, 躗
 
-Single key: the single-key char wins, the old owners move to key=: 38
-  1: 说 wins, 𠃋 王 → 1=
+Single key: the single-key char wins, the old owners move to key=: 42
+  ": 下 wins, 立 → "=
+  1: 以 wins, 𠃋 王 → 1=
+  3: 们 wins, 三 → 3=
+  5: 可 wins, 工 示 → 5=
+  p: 上 wins, 尸 刀 コ ユ → p=
+  s: 是 wins, 夂 夊 乙 𠂆 → s=
+  y: 子 wins, 小 𫶧 心 → y=
+  z: 也 wins, 女 → z=
+  -: 一 wins, 乛 一 → -=
+  /: 我 wins, 丿 → /=
+  \: 和 wins, 丶 乀 → \=
   2: 就 wins, 二 → 2=
   4: 对 wins, 又 → 4=
+  6: 国 wins, 囗 田 → 6=
+  c: 这 wins, 方 辶 → c=
   e: 时 wins, 日 → e=
-  o: 国 wins, 口 → o=
+  f: 生 wins, 卜 竹 → f=
+  h: 着 wins, 丌 廾 卄 → h=
+  j: 于 wins, 干 𰀁 → j=
+  k: 大 wins, 大 犭 → k=
+  o: 中 wins, 口 → o=
   r: 不 wins, 厂 丆 → r=
   t: 地 wins, 土 → t=
-  u: 出 wins, 门 凵 → u=
-  v: 了 wins, 那 → v=
-  y: 经 wins, 小 𫶧 心 → y=
-  0: 过 wins, 十 𬺰 → 0=
-  3: 所 wins, 三 → 3=
+  u: 出 wins, 宀 门 凵 → u=
+  v: 了 wins, 金 → v=
+  x: 在 wins, 㐅 乂 𠂇 → x=
+  ': 那 wins, 阝 → '=
+  `: 为 wins, 力 几 𠘨 → `=
+  =: 个 wins, 疒 → ==
+  0: 得 wins, 十 𬺰 广 → 0=
   7: 能 wins, 匕 匚 七 → 7=
-  8: 来 wins, 刂 八 リ → 8=
+  8: 到 wins, 刂 八 リ → 8=
   9: 有 wins, 月 → 9=
-  b: 道 wins, 目 → b=
+  b: 自 wins, 目 → b=
+  d: 要 wins, 路 → d=
   g: 你 wins, 勹 → g=
-  h: 要 wins, 丌 卄 → h=
   i: 他 wins, 言 𠄌 丨 亅 → i=
-  j: 我 wins, 干 𰀁 → j=
-  m: 和 wins, 木 → m=
-  p: 为 wins, 尸 刀 コ ユ → p=
-  q: 会 wins, 厶 → q=
-  x: 这 wins, 㐅 乂 夕 → x=
-  5: 种 wins, 示 → 5=
-  6: 在 wins, 田 → 6=
-  c: 的 wins, 辶 → c=
-  f: 后 wins, 卜 → f=
-  k: 可 wins, 大 → k=
-  l: 到 wins, 儿 → l=
-  n: 以 wins, 冂 → n=
-  s: 是 wins, 收 → s=
-  w: 行 wins, 乜 → w=
-  z: 也 wins, 女 → z=
-  /: 个 wins, 丿 → /=
-  \: 们 wins, 丶 乀 → \=
-  d: 中 wins, 路 → d=
-  ': 上 wins, 队 → '=
+  l: 说 wins, 糸 儿 → l=
+  m: 来 wins, 木 → m=
+  n: 而 wins, 冂 → n=
+  q: 会 wins, 卩 厶 → q=
+  w: 的 wins, 夕 乜 → w=
 
-smol_dict.txt: shared keys (all kept as candidates): 74
-  ): 子 卫 孑
-  )2d: 疗 疖
-  )g: 勻 匀
-  )p0: 丑 肀
-  -: 乛 一
-  -i=: 𠃍 𠃌
-  /8m6': 鄱 釉
-  /s: 几 𠘨
-  0=: 十 𬺰
+smol_dict.txt: shared keys (all kept as candidates): 95
+  -=: 乛 一
+  -d: 覀 西
+  -h: 亓 开
+  -i=: 𠃍 𠃌 丁
+  0=: 十 𬺰 广
   1=: 𠃋 王
+  36l: 泗 漯
+  3e=: 汩 汨
+  5': 邛 祁
+  5=: 工 示
+  6=: 囗 田
+  6l: 累 四
   7=: 匕 匚 七
   8=: 刂 八 リ
+  9`=: 肌 肋
+  9go: 朐 胊
+  O=: 疗 疖
+  Op0: 丑 肀
+  Ov: 子 卫 孑
+  Ox: 丈 义
   \=: 丶 乀
-  _1: 瑶 瑤
-  _3: 汲 沒
-  _3o: 泗 況
-  _5: 禎 祯
-  _9: 脫 脱
-  _9g: 朐 胊
-  _9v: 胪 臚
-  _\: 稅 税
-  _\w: 郞 郎
-  _a: 仵 件
-  _ad8T: 釟 釗
-  _adT: 銳 鋭
-  _adyT: 鈔 鉍
-  _af: 侦 偵
-  _c: 逮 逯
-  _i: 讹 论
-  _i-T: 訂 订
-  _i8T: 說 説
-  _j: 摇 搖
-  _j8: 扒 刊
-  _lT: 缝 縫
-  _ld: 腌 醃
-  _mf: 楨 桢
-  _mo: 枳 剌
-  _muT: 欄 栏
-  _n: 刚 剛
-  _ni: 帧 幀
-  _od: 蛻 蜕
-  _wT: 駝 驼
-  _y8: 悅 悦
+  \wd': 郞 郎
+  `=: 力 几 𠘨
   a3: 仨 众
+  a5: 佘 仝
+  a7=: 化 仑
+  a`=: 仉 仂
+  af0: 仵 件
   ai: 信 个
-  fd|: ⺮ 𥫗
+  ax: 仗 仪
+  c=: 方 辶
+  cp-: 逮 逯
+  e0: 早 旷
+  f0=: 午 牛
+  f2: 先 笎
+  f2=: 竺 𠂒
+  f=: 卜 竹
+  ff9: 肯 肻
   fnxT: 鹵 卣
-  h=: 丌 卄
+  f|: ⺮ 𥫗 𠂉
+  gdy/T: 魦 鮅
+  gev: 銞 龟
+  gi: 食 訇
+  h-o1: 菫 堇
+  h2v: 荒 莣
+  h=: 丌 廾 卄
+  ha: 花 芲
+  ham: 茠 茶
+  hdp: 靭 靱
+  hem: 菒 菓
+  hh/T: 鵶 鵧
   hnl: 苋 萦
-  hx: 艾 芍
+  hnt: 茔 苒
+  hww: 茤 苑
+  h|: 䒑 艹
   i-=: 𠃊 乚
+  i-iT: 訂 订
+  i8oT: 說 説
   i=: 言 𠄌 丨 亅
-  j': 邗 于
+  ia: 讹 论
+  j8: 扒 刊
   j=: 干 𰀁
+  k=: 大 犭
+  kt: 奢 猪
+  l=: 糸 儿
+  lcsT: 缝 縫
+  m5: 杠 柰
+  mnl: 枧 枕
+  mo8: 枳 剌
+  muT: 欄 栏
+  o`: 另 叽
   oi=: 唁 中
+  p/dT: 鳲 鳭
   p=: 尸 刀 コ ユ
-  r-: 乙 工
-  r-p=: 厉 巨
+  q=: 卩 厶
   r=: 厂 丆
-  u=: 门 凵
+  s=: 夂 夊 乙 𠂆
+  u=: 宀 门 凵
   ui=: 訚 屮
-  vi=: 卩 了 𠄐
-  x=: 㐅 乂 夕
+  v8=T: 釟 釗
+  v8olT: 銳 鋭
+  v\=: ス 鉌
+  v`=: 釠 釛
+  vi=: 了 𠄐
+  vj=: 釬 𭃂
+  vpsi: 鈏 鈟
+  vv=: 钆 鍂
+  vw=T: 釣 釸
+  vy/T: 鈔 鉍
+  w-6: 骡 驷
+  w-6T: 騾 駟
+  w-uT: 駝 驼
+  w=: 夕 乜
+  x=: 㐅 乂 𠂇
   y=: 小 𫶧 心
-  |: 亓 开
-  |8: 兌 兑
-  |c: 導 导
-  |f: 肯 肻
-  |fb: 贞 貞
-  |h: 茲 兹
-  |h-: 菫 堇
-  |he: 菒 菓
-  |hn: 茔 苒
-  |o/: 呂 膂
 
-stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1061
+stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1068
   ----iv-: 言 訁
   ----iv---i: 訏 訐
   ----iv--i: 計 訂
@@ -236,7 +272,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   -/iv-: 石 右
   -/iv--: 有 百
   -/iv---/\: 頁 砆
-  -/iv--i: 㕅 矴
+  -/iv--i: 矴 㕅
   -/iv-/--i: 㸴 䂜
   -/iv-/-v: 矻 矺
   -/iv-//-i: 斫 厛
@@ -322,7 +358,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   -i--iv\\\\-/\\: 䭾 駄
   -i--iv\\\\-/i: 䭶 馵
   -i--iv\\\\/\/\: 䭸 駁
-  -i--iv\\\\/v\: 䭵 馰
+  -i--iv\\\\/v\: 馰 䭵
   -i--iv\\\\iv-/\: 駚 駛
   -i--iv\\\\v-/\: 駃 駅
   -i--ivii--i/\: 塛 搮
@@ -454,7 +490,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   -i-i-i-: 址 扯
   -i-i-i-i//: 埗 捗
   -i-i-iv-: 拈 坫
-  -i-i-v--i-/\: 㨗 萐
+  -i-i-v--i-/\: 萐 㨗
   -i-i-v/-v/\/-i: 㙤 摢
   -i-i-v/-viv-i-ivii-: 壚 攎
   -i-i/\: 艾 䒔
@@ -484,7 +520,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   -i-iv-iv---/\: 塤 損
   -i-iv-iv-iv---i: 墠 撣
   -i-iv-iv/\: 损 埙 埚
-  -i-iv/\: 贡 坝 汞
+  -i-iv/\: 贡 坝 汞 㧏
   -i-iv/\-ivii-: 塭 搵
   -i-iv\/-ivi: 堈 掆
   -i-ivi-/ivii: 揣 㙐
@@ -562,6 +598,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   -ii-/v/\: 茂 茏
   -ii-iv--/-/\: 散 㪚
   -ii-iv--i/vv\: 靸 䩓 䩔
+  -ii-iv--iiv---: 靼 靻
   -ii-iv--iv/\: 靭 靱
   -ii-v: 世 䒓
   -ii\v/v\: 䒮 䒯
@@ -577,7 +614,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   -iv/v--v/: 䣥 䣦
   -ivi: 帀 巿
   -ivi/\-ivi/\: 棘 棗
-  -ivi\vv\: 䢌 迊
+  -ivi\vv\: 迊 䢌
   -ivii-: 襾 覀
   -v: 七 匚
   -vi-v: 轧 㐏
@@ -593,6 +630,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   /---viv/\: 钢 钠 钡
   /---vv: 钇 钆
   /--/\: 失 矢
+  /--/\/iv---v\\\\: 鴩 鴙
   /--i: 手 午 牛 丰
   /--i/--i/--i: 掱 犇
   /--i/\: 朱 耒
@@ -626,14 +664,14 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   /-i/\iv-/\: 积 秧
   /-i/\iv-i-/v\-: 䅢 稩
   /-i/\iv-iv-: 秱 稆
-  /-i/\ivi: 㟀 秈
+  /-i/\ivi: 秈 㟀
   /-i/\vi-: 季 秄
   /-v: 乞 乇
   ///iv//--i: 挈 㸷
   //i/vv\: 役 彶
   //v\-\/viv-: 船 䑦
   //v\-\/vv\: 般 䑥
-  //v\-\vi: 䑠 郍
+  //v\-\vi: 郍 䑠
   /\: 人 入 八 㐅 乂 𠆢
   /\--/\: 关 龹
   /\--/\v/: 券 劵
@@ -649,12 +687,12 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   /\--i\/-/--/\: 鉄 鉃
   /\--i\/-/--i/\: 銇 銖
   /\--i\/-/-i/\/v: 鋵 銹
-  /\--i\/-/-v: 䤜 釳
+  /\--i\/-/-v: 釳 䤜
   /\--i\/-/\: 釟 釞
-  /\--i\/-/v\: 釣 釩 釸 釻
+  /\--i\/-/v\: 釣 釸 釩 釻
   /\--i\/-/v\iv-: 銘 鉻
   /\--i\/-/viv-: 鉤 鉛
-  /\--i\/-/vv\: 鈎 鈒 鈠
+  /\--i\/-/vv\: 鈒 鈠 鈎
   /\--i\/-\v/v: 鈂 䤟
   /\--i\/-iv---: 鉏 鉬 鉭
   /\--i\/-iv---i-: 鋰 鋥
@@ -667,7 +705,8 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   /\--i\/-v: 釔 釓
   /\--i\/-v-/\: 鈌 鈬
   /\--i\/-v-iv-: 鈻 鉰
-  /\--i\/-v/: 釛 釢 釖 釚
+  /\--i\/-v-vi: 鈏 鈟
+  /\--i\/-v/: 釛 釢 釚 釖
   /\-/v\vi: 郄 㕁
   /\-iv-/--i: 拿 㧱
   /\-iv-iv-/\/\v/\: 劒 劔
@@ -675,7 +714,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   /\/\: 从 父 爻
   /\/\--i\/-: 釜 釡
   /\/\/\/\: 㸚 𠈌
-  /\/\iv--/v\: 㞃 谹
+  /\/\iv--/v\: 谹 㞃
   /\\: 义 亽
   /\\/-i/\: 采 籴
   /\\v--v\: 侌 飠
@@ -683,7 +722,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   /\iv/\: 氽 汆
   /\v: 㐈 亾 兦
   /\v\: 公 乏
-  /\v\/iv---v\\\\: 䲲 鴔
+  /\v\/iv---v\\\\: 鴔 䲲
   /i--i: 㐵 仠
   /i--i-iv---/\: 債 賃
   /i--v\: 传 伝
@@ -692,7 +731,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   /i-/iv-: 佑 佦
   /i-i: 什 仃
   /i-i-: 丘 仕 仜
-  /i-i-v\vi: 㑢 郔
+  /i-i-v\vi: 郔 㑢
   /i-v---i-/vv\: 毁 毀
   /i-v\ivi: 岱 帒
   /i-vv\: 延 佤
@@ -741,7 +780,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   /v--iv-/\: 胑 胦
   /v--v: 甩 肊
   /v--v/: 肋 肍
-  /v--v/\: 肒 肕
+  /v--v/\: 肕 肒
   /v-/iv---/\: 頃 頄
   /v-i/\: 杂 朵
   /v-i/\ii: 剁 刴
@@ -772,10 +811,10 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   /viv--: 旨 旬 旭 旮
   /viv-i-\\\\--i/\: 鮇 䱅 䱈
   /viv-i-\\\\-/\-i: 䱁 鮃
-  /viv-i-\\\\-/v\: 魬 魷
+  /viv-i-\\\\-/v\: 魷 魬
   /viv-i-\\\\-i-/-v: 鮱 鮳
   /viv-i-\\\\-ivi: 魳 䰽
-  /viv-i-\\\\-v-v: 魮 鮔
+  /viv-i-\\\\-v-v: 鮔 魮
   /viv-i-\\\\/\: 魜 魞
   /viv-i-\\\\/i-v: 魸 魤
   /viv-i-\\\\iv---: 䱇 䱉
@@ -796,7 +835,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   \-/\-iv-i-: 㾄 㾆
   \-/\-vi: 疗 疖
   \-/\/iv---v\\\\: 鳼 鴍
-  \-/\\v--v/\: 斏 飡
+  \-/\\v--v/\: 飡 斏
   \-/\\v\: 这 冷
   \-/\vi: 㐫 㓙
   \-/i/\ivi: 峦 帟
@@ -808,7 +847,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   \/-i/\-/\: 类 粀
   \/-i/\-ii-/\: 粪 粠
   \/-i/\-v-v: 粃 粔
-  \/-i/\iv-i-: 畨 粙
+  \/-i/\iv-i-: 粙 畨
   \/-i/\v/-: 娄 籹
   \/-vv\vv\/iv---v\\\\: 鶿 鷀
   \//\-ivii--i-: 㷑 煙
@@ -865,6 +904,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   \\v/v/v\: 穸 䆒
   \v: 冖 讠
   \v--i: 讦 𬣙
+  \v--v/\vi: 郞 郎
   \v--v\v/: 㓪 勆
   \v-/v//\/\: 冢 诼
   \v-i: 计 订
@@ -874,6 +914,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   \v/v: 讥 冗
   \v/v/\: 农 讽
   \vi/\--i: 衦 衧
+  \vi/\iv---: 袒 袓
   \vi/\iv-i-: 袖 袡
   \vi\: 讣 㓀 礻
   \vi\-/iv-: 祐 祏
@@ -889,7 +930,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   i--i-iv-iv: 茝 茞
   i--i-ivi: 芾 䒥
   i--i-vv/: 芘 苆
-  i--i/--/\: 䒨 苵
+  i--i/--/\: 苵 䒨
   i--i/--i: 䒜 䒠
   i--i/--i/\: 茱 䒹
   i--i/--v: 芼 芞
@@ -918,7 +959,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   i--iiv-i-: 苗 苒 苖
   i--iiv-iv--/iv---/\iv-iv-: 虈 䖀
   i--iiv-iv-iv---ivvi: 鄿 䕤
-  i--iv/: 艿 艽 艻 芀
+  i--iv/: 艿 艽 芀 艻
   i--iv/iv-: 茄 苕
   i--iv/v/v/: 荔 茘
   i--ivi-v: 芭 芤
@@ -929,13 +970,14 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   iv-: 口 囗
   iv--: 日 曰
   iv---: 目 且 旦
-  iv-----i/\: 眎 眜
+  iv-----i/\: 眎 眜 眛
   iv----/\: 具 昊
   iv----i: 盯 旱 旰 㕩 旴
   iv----i/\: 昧 昩
   iv---/--i: 盽 咞
   iv---/\: 吴 呋 貝 旲
   iv---/i\---i-: 睢 雎
+  iv---/iv---v\\\\: 鴠 鴡
   iv---/v: 見 呒 㫕
   iv---/v-i\: 䙷 䙸
   iv---/v\iv-: 眳 䀩
@@ -978,12 +1020,12 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   iv--ii\/-: 显 哑
   iv--iv--: 昌 門
   iv--iv---: 冒 閂
-  iv--iv----i: 晘 閈
+  iv--iv----i: 閈 晘
   iv--iv---/v: 㒻 㫯 晛
   iv--iv---i-/iv--\: 闍 龧
   iv--iv---v/: 勖 勗
   iv--iv--/\: 哽 閃
-  iv--iv--\-/v: 閌 閍
+  iv--iv--\-/v: 閍 閌
   iv--iv--\//\: 焛 焸
   iv--iv--iv--: 晶 間 晿
   iv--iv--vv\vv\\\\\: 㬤 闗
@@ -1009,7 +1051,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   iv-i--i: 町 甼
   iv-i-/v\-: 胃 胄 畇
   iv-i-/v\iv-: 略 畧
-  iv-i-\-/iv--: 蛕 蛨
+  iv-i-\-/iv--: 蛨 蛕
   iv-i-\-/v///\: 蛖 䖶
   iv-i-\-v-v: 蚍 蚷
   iv-i-\/v--: 蚏 蚐
@@ -1103,7 +1145,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   ivi\/--i-/-i-v/\: 㠖 嶬
   ivi\/iv-/v: 㟋 帨
   ivi\v--v/\: 㟍 崀
-  ivi\v\: 㞫 辿
+  ivi\v\: 辿 㞫
   ivi\viv--\-/\: 㟰 幎
   ivii-: 皿 罒
   ivii--i\v--/v///\: 㠓 幪
@@ -1130,7 +1172,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   iviv\\//-iv-\/-: 嶝 㡠
   ivivi: 出 邖
   ivv\-: 㘝 囜
-  ivv\v/v\---i: 骬 骭
+  ivv\v/v\---i: 骭 骬
   ivv\v/v\-v/: 骩 䯇
   v: 乙 乛 𠃍 𠃌 𠄌 𠃊 乚 𠃋
   v-: 刁 コ
@@ -1139,7 +1181,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   v--i\-/\: 录 隶
   v--ivi: 㞪 帇
   v--v\-v/v-i/\: 㮣 槩
-  v-//iv---v\\\\: 䲩 鳲
+  v-//iv---v\\\\: 鳲 䲩
   v-/\: 尺 夨 夬
   v-/\\v\: 迟 迉
   v-/iv-\-\/--i/iv---v\\\\: 鸊 鷿
@@ -1166,7 +1208,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   v/-v/-: 㚣 奻
   v/-v/iv-: 㚳 妱
   v/-v\/--i: 㛌 拏
-  v//iv---v\\\\: 鳩 䲥 鳭
+  v//iv---v\\\\: 鳩 鳭 䲥
   v//v//\-\/-: 翌 翋
   v/\: 飞 刃
   v/\vv\: 边 辸 辺
@@ -1210,6 +1252,7 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   vv-/v\iv-: 络 骆
   vv-/vv--: 绉 驺
   vv-\-iv-iv---ii-/v/\: 骧 𬙋
+  vv-\\v--i/\: 综 骔
   vv-\v-/iv-ii: 编 骗
   vv-iv---: 组 驵
   vv-iv---i-/\: 缇 𫘨
@@ -1225,9 +1268,9 @@ stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1
   vv\\\\v/: 䊵 糼 糿
   vv\\\\v/vi-vv/: 㔃 㔢
   vv\i/\-/v\: 紘 紌
-  vv\i/\-v-v: 䋌 紕
+  vv\i/\-v-v: 紕 䋌
   vv\i/\/--i/\: 䋘 絑
-  vv\i/\\-/v: 䋁 紡
+  vv\i/\\-/v: 紡 䋁
   vv\i/\iv---: 組 䋎
   vv\i/\iv-i-: 細 紬
   vv\i/\iv/\: 納 䋄
