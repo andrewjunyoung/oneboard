@@ -886,6 +886,7 @@
             <when state="cyrl" next="cyrl" output="ъ"/>
             <when state="deva" next="deva" output="ो"/>
             <when state="tibt" next="tibt" output="ཉ"/>
+            <when state="hrkt" next="hrkt_small"/>
         </action>
         <action id="#">
             <when state="none" output="#"/>
@@ -914,6 +915,7 @@
             <when state="laoo" next="laoo" output="ອ"/>
             <when state="thaa" next="thaa" output="އ"/>
             <when state="tibt" next="tibt" output="ང"/>
+            <when state="hrkt" next="hrkt_small"/>
         </action>
         <action id="(">
             <when state="none" output="["/>
@@ -1189,6 +1191,17 @@
             <when state="hrkt_w" next="hrkt" output="わ"/>
             <when state="hrkt_y" next="hrkt" output="や"/>
             <when state="hrkt_z" next="hrkt" output="ざ"/>
+            <when state="hrkt_small" next="hrkt" output="ァ"/>
+            <when state="hrkt_small_y" next="hrkt" output="ゃ"/>
+            <when state="hrkt_small_Y" next="hrkt" output="ャ"/>
+            <when state="hrkt_small_w" next="hrkt" output="ゎ"/>
+            <when state="hrkt_small_W" next="hrkt" output="ヮ"/>
+            <when state="hrkt_small_k" next="hrkt" output="ゕ"/>
+            <when state="hrkt_small_K" next="hrkt" output="ヵ"/>
+            <when state="hrkt_small_h" next="hrkt" output="ㇵ"/>
+            <when state="hrkt_small_H" next="hrkt" output="ㇵ"/>
+            <when state="hrkt_small_r" next="hrkt" output="ㇻ"/>
+            <when state="hrkt_small_R" next="hrkt" output="ㇻ"/>
         </action>
         <action id="B">
             <when state="none" output="B"/>
@@ -1299,6 +1312,13 @@
             <when state="hrkt_s" next="hrkt" output="せ"/>
             <when state="hrkt_t" next="hrkt" output="て"/>
             <when state="hrkt_z" next="hrkt" output="ぜ"/>
+            <when state="hrkt_small" next="hrkt" output="ェ"/>
+            <when state="hrkt_small_k" next="hrkt" output="ゖ"/>
+            <when state="hrkt_small_K" next="hrkt" output="ヶ"/>
+            <when state="hrkt_small_h" next="hrkt" output="ㇸ"/>
+            <when state="hrkt_small_H" next="hrkt" output="ㇸ"/>
+            <when state="hrkt_small_r" next="hrkt" output="ㇾ"/>
+            <when state="hrkt_small_R" next="hrkt" output="ㇾ"/>
         </action>
         <action id="F">
             <when state="none" output="F"/>
@@ -1350,6 +1370,7 @@
             <when state="latn_rotated_upper" output="H"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ʜ"/>
             <when state="tfng" next="tfng" output="ⵃ"/>
+            <when state="hrkt_small" next="hrkt_small_H"/>
         </action>
         <action id="I">
             <when state="none" output="I"/>
@@ -1390,6 +1411,13 @@
             <when state="hrkt_s" next="hrkt" output="し"/>
             <when state="hrkt_t" next="hrkt" output="ち"/>
             <when state="hrkt_z" next="hrkt" output="じ"/>
+            <when state="hrkt_small" next="hrkt" output="ィ"/>
+            <when state="hrkt_small_s" next="hrkt" output="ㇱ"/>
+            <when state="hrkt_small_S" next="hrkt" output="ㇱ"/>
+            <when state="hrkt_small_h" next="hrkt" output="ㇶ"/>
+            <when state="hrkt_small_H" next="hrkt" output="ㇶ"/>
+            <when state="hrkt_small_r" next="hrkt" output="ㇼ"/>
+            <when state="hrkt_small_R" next="hrkt" output="ㇼ"/>
         </action>
         <action id="J">
             <when state="none" output="J"/>
@@ -1443,6 +1471,7 @@
             <when state="mymr" next="mymr" output="ခ"/>
             <when state="sinh" next="sinh" output="ඛ"/>
             <when state="thai" next="thai" output="ข"/>
+            <when state="hrkt_small" next="hrkt_small_K"/>
         </action>
         <action id="L">
             <when state="none" output="L"/>
@@ -1471,6 +1500,7 @@
             <when state="latn_rotated_lower" output="Ɯ"/>
             <when state="latn_rotated_upper" output="ꟽ"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ᴍ"/>
+            <when state="hrkt_small" next="hrkt_small_M"/>
         </action>
         <action id="N">
             <when state="none" output="N"/>
@@ -1494,6 +1524,7 @@
             <when state="sinh" next="sinh" output="ඞ"/>
             <when state="taml" next="taml" output="ங"/>
             <when state="thai" next="thai" output="ง"/>
+            <when state="hrkt_small" next="hrkt_small_N"/>
         </action>
         <action id="O">
             <when state="none" output="O"/>
@@ -1544,6 +1575,15 @@
             <when state="hrkt_w" next="hrkt" output="を"/>
             <when state="hrkt_y" next="hrkt" output="よ"/>
             <when state="hrkt_z" next="hrkt" output="ぞ"/>
+            <when state="hrkt_small" next="hrkt" output="ォ"/>
+            <when state="hrkt_small_y" next="hrkt" output="ょ"/>
+            <when state="hrkt_small_Y" next="hrkt" output="ョ"/>
+            <when state="hrkt_small_t" next="hrkt" output="ㇳ"/>
+            <when state="hrkt_small_T" next="hrkt" output="ㇳ"/>
+            <when state="hrkt_small_h" next="hrkt" output="ㇹ"/>
+            <when state="hrkt_small_H" next="hrkt" output="ㇹ"/>
+            <when state="hrkt_small_r" next="hrkt" output="ㇿ"/>
+            <when state="hrkt_small_R" next="hrkt" output="ㇿ"/>
         </action>
         <action id="P">
             <when state="none" output="P"/>
@@ -1568,6 +1608,7 @@
             <when state="sinh" next="sinh" output="ඵ"/>
             <when state="taml" next="taml" output="ப"/>
             <when state="thai" next="thai" output="พ"/>
+            <when state="hrkt_small" next="hrkt_small_P"/>
         </action>
         <action id="Q">
             <when state="none" output="Q"/>
@@ -1599,6 +1640,7 @@
             <when state="sinh" next="sinh" output="ඵ"/>
             <when state="taml" next="taml" output="ப"/>
             <when state="thai" next="thai" output="พ"/>
+            <when state="hrkt_small" next="hrkt_small_R"/>
         </action>
         <action id="S">
             <when state="none" output="S"/>
@@ -1619,6 +1661,7 @@
             <when state="math" output="∮"/>
             <when state="mong" next="mong" output="ᠱ"/>
             <when state="tfng" next="tfng" output="ⵚ"/>
+            <when state="hrkt_small" next="hrkt_small_S"/>
         </action>
         <action id="T">
             <when state="none" output="T"/>
@@ -1643,6 +1686,7 @@
             <when state="taml" next="taml" output="த"/>
             <when state="tfng" next="tfng" output="ⵟ"/>
             <when state="thai" next="thai" output="ถ"/>
+            <when state="hrkt_small" next="hrkt_small_T"/>
         </action>
         <action id="U">
             <when state="none" output="U"/>
@@ -1684,6 +1728,25 @@
             <when state="hrkt_t" next="hrkt" output="つ"/>
             <when state="hrkt_y" next="hrkt" output="ゆ"/>
             <when state="hrkt_z" next="hrkt" output="ず"/>
+            <when state="hrkt_small" next="hrkt" output="ゥ"/>
+            <when state="hrkt_small_y" next="hrkt" output="ゅ"/>
+            <when state="hrkt_small_Y" next="hrkt" output="ュ"/>
+            <when state="hrkt_small_k" next="hrkt" output="ㇰ"/>
+            <when state="hrkt_small_K" next="hrkt" output="ㇰ"/>
+            <when state="hrkt_small_t" next="hrkt" output="っ"/>
+            <when state="hrkt_small_T" next="hrkt" output="ッ"/>
+            <when state="hrkt_small_s" next="hrkt" output="ㇲ"/>
+            <when state="hrkt_small_S" next="hrkt" output="ㇲ"/>
+            <when state="hrkt_small_n" next="hrkt" output="ㇴ"/>
+            <when state="hrkt_small_N" next="hrkt" output="ㇴ"/>
+            <when state="hrkt_small_h" next="hrkt" output="ㇷ"/>
+            <when state="hrkt_small_H" next="hrkt" output="ㇷ"/>
+            <when state="hrkt_small_p" next="hrkt" output="ㇷ゚"/>
+            <when state="hrkt_small_P" next="hrkt" output="ㇷ゚"/>
+            <when state="hrkt_small_m" next="hrkt" output="ㇺ"/>
+            <when state="hrkt_small_M" next="hrkt" output="ㇺ"/>
+            <when state="hrkt_small_r" next="hrkt" output="ㇽ"/>
+            <when state="hrkt_small_R" next="hrkt" output="ㇽ"/>
         </action>
         <action id="V">
             <when state="none" output="V"/>
@@ -1713,6 +1776,7 @@
             <when state="tfng" next="tfng" output="ⵯ"/>
             <when state="thai" next="thai" output="ฐ"/>
             <when state="hrkt" next="hrkt_W"/>
+            <when state="hrkt_small" next="hrkt_small_W"/>
         </action>
         <action id="X">
             <when state="none" output="X"/>
@@ -1746,6 +1810,7 @@
             <when state="latn_small_caps" next="latn_small_caps" output="ʏ"/>
             <when state="tfng" next="tfng" output="ⵖ"/>
             <when state="hrkt" next="hrkt_Y"/>
+            <when state="hrkt_small" next="hrkt_small_Y"/>
         </action>
         <action id="Z">
             <when state="none" output="Z"/>
@@ -1895,6 +1960,17 @@
             <when state="hrkt_W" next="hrkt" output="ワ"/>
             <when state="hrkt_Y" next="hrkt" output="ヤ"/>
             <when state="hrkt_Z" next="hrkt" output="ザ"/>
+            <when state="hrkt_small" next="hrkt" output="ぁ"/>
+            <when state="hrkt_small_y" next="hrkt" output="ゃ"/>
+            <when state="hrkt_small_Y" next="hrkt" output="ャ"/>
+            <when state="hrkt_small_w" next="hrkt" output="ゎ"/>
+            <when state="hrkt_small_W" next="hrkt" output="ヮ"/>
+            <when state="hrkt_small_k" next="hrkt" output="ゕ"/>
+            <when state="hrkt_small_K" next="hrkt" output="ヵ"/>
+            <when state="hrkt_small_h" next="hrkt" output="ㇵ"/>
+            <when state="hrkt_small_H" next="hrkt" output="ㇵ"/>
+            <when state="hrkt_small_r" next="hrkt" output="ㇻ"/>
+            <when state="hrkt_small_R" next="hrkt" output="ㇻ"/>
         </action>
         <action id="alt+X">
             <when state="none" output="͓"/>
@@ -2206,6 +2282,13 @@
             <when state="hrkt_S" next="hrkt" output="セ"/>
             <when state="hrkt_T" next="hrkt" output="テ"/>
             <when state="hrkt_Z" next="hrkt" output="ゼ"/>
+            <when state="hrkt_small" next="hrkt" output="ぇ"/>
+            <when state="hrkt_small_k" next="hrkt" output="ゖ"/>
+            <when state="hrkt_small_K" next="hrkt" output="ヶ"/>
+            <when state="hrkt_small_h" next="hrkt" output="ㇸ"/>
+            <when state="hrkt_small_H" next="hrkt" output="ㇸ"/>
+            <when state="hrkt_small_r" next="hrkt" output="ㇾ"/>
+            <when state="hrkt_small_R" next="hrkt" output="ㇾ"/>
         </action>
         <action id="f">
             <when state="none" output="f"/>
@@ -2301,6 +2384,7 @@
             <when state="thaa" next="thaa" output="ހ"/>
             <when state="thai" next="thai" output="ห"/>
             <when state="tibt" next="tibt" output="ཿ"/>
+            <when state="hrkt_small" next="hrkt_small_h"/>
         </action>
         <action id="i">
             <when state="none" output="i"/>
@@ -2393,6 +2477,13 @@
             <when state="hrkt_S" next="hrkt" output="シ"/>
             <when state="hrkt_T" next="hrkt" output="チ"/>
             <when state="hrkt_Z" next="hrkt" output="ジ"/>
+            <when state="hrkt_small" next="hrkt" output="ぃ"/>
+            <when state="hrkt_small_s" next="hrkt" output="ㇱ"/>
+            <when state="hrkt_small_S" next="hrkt" output="ㇱ"/>
+            <when state="hrkt_small_h" next="hrkt" output="ㇶ"/>
+            <when state="hrkt_small_H" next="hrkt" output="ㇶ"/>
+            <when state="hrkt_small_r" next="hrkt" output="ㇼ"/>
+            <when state="hrkt_small_R" next="hrkt" output="ㇼ"/>
         </action>
         <action id="j">
             <when state="none" output="j"/>
@@ -2461,6 +2552,7 @@
             <when state="thaa" next="thaa" output="ކ"/>
             <when state="thai" next="thai" output="ก"/>
             <when state="tibt" next="tibt" output="ཀ"/>
+            <when state="hrkt_small" next="hrkt_small_k"/>
         </action>
         <action id="khmr">
             <when state="none" next="khmr"/>
@@ -2527,6 +2619,7 @@
             <when state="thaa" next="thaa" output="މ"/>
             <when state="thai" next="thai" output="ม"/>
             <when state="tibt" next="tibt" output="མ"/>
+            <when state="hrkt_small" next="hrkt_small_m"/>
         </action>
         <action id="math">
             <when state="none" next="math"/>
@@ -2568,6 +2661,7 @@
             <when state="thaa" next="thaa" output="ނ"/>
             <when state="thai" next="thai" output="น"/>
             <when state="tibt" next="tibt" output="ན"/>
+            <when state="hrkt_small" next="hrkt_small_n"/>
         </action>
         <action id="o">
             <when state="none" output="o"/>
@@ -2645,6 +2739,15 @@
             <when state="hrkt_Y" next="hrkt" output="ヨ"/>
             <when state="hrkt_Z" next="hrkt" output="ゾ"/>
             <when state="hrkt_L" next="hrkt" output="ォ"/>
+            <when state="hrkt_small" next="hrkt" output="ぉ"/>
+            <when state="hrkt_small_y" next="hrkt" output="ょ"/>
+            <when state="hrkt_small_Y" next="hrkt" output="ョ"/>
+            <when state="hrkt_small_t" next="hrkt" output="ㇳ"/>
+            <when state="hrkt_small_T" next="hrkt" output="ㇳ"/>
+            <when state="hrkt_small_h" next="hrkt" output="ㇹ"/>
+            <when state="hrkt_small_H" next="hrkt" output="ㇹ"/>
+            <when state="hrkt_small_r" next="hrkt" output="ㇿ"/>
+            <when state="hrkt_small_R" next="hrkt" output="ㇿ"/>
         </action>
         <action id="p">
             <when state="none" output="p"/>
@@ -2675,6 +2778,7 @@
             <when state="thaa" next="thaa" output="ޕ"/>
             <when state="thai" next="thai" output="ป"/>
             <when state="tibt" next="tibt" output="པ"/>
+            <when state="hrkt_small" next="hrkt_small_p"/>
         </action>
         <action id="q">
             <when state="none" output="q"/>
@@ -2689,6 +2793,7 @@
             <when state="hebr" next="hebr" output="ק"/>
             <when state="laoo" next="laoo" output="ຖ"/>
             <when state="latn_rotated_lower" output="b"/>
+            <when state="latn_extensions" output="θ"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ꞯ"/>
             <when state="mong" next="mong" output="ᡂ"/>
             <when state="tfng" next="tfng" output="ⵇ"/>
@@ -2729,6 +2834,7 @@
             <when state="thaa" next="thaa" output="ރ"/>
             <when state="thai" next="thai" output="ร"/>
             <when state="tibt" next="tibt" output="ར"/>
+            <when state="hrkt_small" next="hrkt_small_r"/>
         </action>
         <action id="s">
             <when state="none" output="s"/>
@@ -2762,6 +2868,7 @@
             <when state="tfng" next="tfng" output="ⵙ"/>
             <when state="thaa" next="thaa" output="ސ"/>
             <when state="thai" next="thai" output="ส"/>
+            <when state="hrkt_small" next="hrkt_small_s"/>
         </action>
         <action id="sinh">
             <when state="none" next="sinh"/>
@@ -2801,6 +2908,7 @@
             <when state="thaa" next="thaa" output="ތ"/>
             <when state="thai" next="thai" output="ต"/>
             <when state="tibt" next="tibt" output="ཋ"/>
+            <when state="hrkt_small" next="hrkt_small_t"/>
         </action>
         <action id="taml">
             <when state="none" next="taml"/>
@@ -2908,6 +3016,25 @@
             <when state="hrkt_T" next="hrkt" output="ツ"/>
             <when state="hrkt_Y" next="hrkt" output="ユ"/>
             <when state="hrkt_Z" next="hrkt" output="ズ"/>
+            <when state="hrkt_small" next="hrkt" output="ぅ"/>
+            <when state="hrkt_small_y" next="hrkt" output="ゅ"/>
+            <when state="hrkt_small_Y" next="hrkt" output="ュ"/>
+            <when state="hrkt_small_k" next="hrkt" output="ㇰ"/>
+            <when state="hrkt_small_K" next="hrkt" output="ㇰ"/>
+            <when state="hrkt_small_t" next="hrkt" output="っ"/>
+            <when state="hrkt_small_T" next="hrkt" output="ッ"/>
+            <when state="hrkt_small_s" next="hrkt" output="ㇲ"/>
+            <when state="hrkt_small_S" next="hrkt" output="ㇲ"/>
+            <when state="hrkt_small_n" next="hrkt" output="ㇴ"/>
+            <when state="hrkt_small_N" next="hrkt" output="ㇴ"/>
+            <when state="hrkt_small_h" next="hrkt" output="ㇷ"/>
+            <when state="hrkt_small_H" next="hrkt" output="ㇷ"/>
+            <when state="hrkt_small_p" next="hrkt" output="ㇷ゚"/>
+            <when state="hrkt_small_P" next="hrkt" output="ㇷ゚"/>
+            <when state="hrkt_small_m" next="hrkt" output="ㇺ"/>
+            <when state="hrkt_small_M" next="hrkt" output="ㇺ"/>
+            <when state="hrkt_small_r" next="hrkt" output="ㇽ"/>
+            <when state="hrkt_small_R" next="hrkt" output="ㇽ"/>
         </action>
         <action id="v">
             <when state="none" output="v"/>
@@ -2978,6 +3105,7 @@
             <when state="sinh" next="sinh" output="ට"/>
             <when state="tfng" next="tfng" output="ⵡ"/>
             <when state="thai" next="thai" output="ฏ"/>
+            <when state="hrkt_small" next="hrkt_small_w"/>
         </action>
         <action id="x">
             <when state="none" output="x"/>
@@ -3030,6 +3158,7 @@
             <when state="thaa" next="thaa" output="ޔ"/>
             <when state="thai" next="thai" output="ย"/>
             <when state="tibt" next="tibt" output="ཡ"/>
+            <when state="hrkt_small" next="hrkt_small_y"/>
         </action>
         <action id="z">
             <when state="none" output="z"/>
