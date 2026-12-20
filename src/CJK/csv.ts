@@ -55,24 +55,17 @@ export function readCsv(path: string): { header: string[]; rows: Row[] } {
   return { header, rows };
 }
 
-const NA = new Set(["", "#N/A", "#N/A N/A", "#NA", "-1.#IND", "-1.#QNAN", "-NaN", "-nan", "1.#IND",
-  "1.#QNAN", "<NA>", "N/A", "NA", "NULL", "NaN", "None", "n/a", "nan", "null"]);
-
-export const isNA = (v: string | undefined | null): v is undefined | null | "" =>
-  v === undefined || v === null || NA.has(v);
-
-export const pdStr = (v: string | undefined | null): string => (isNA(v) ? "nan" : v);
-
 function quote(field: string): string {
   return /[",\r\n]/.test(field) ? '"' + field.replace(/"/g, '""') + '"' : field;
 }
 
-export function formatCsv(rows: (string | number)[][], lineEnd = "\r\n"): string {
-  return rows.map(r => (r.length === 1 && r[0] === "" ? '""' : r.map(f => quote(String(f))).join(","))
-    + lineEnd).join("");
+export function formatCsv(rows: (string | number)[][]): string {
+  const formatRow = (row: (string | number)[]): string =>
+    row.length === 1 && row[0] === "" ? '""' : row.map(field => quote(String(field))).join(",");
+  return rows.map(row => formatRow(row) + "\n").join("");
 }
 
 export function writeCsv(path: string, header: string[], rows: Row[]): void {
-  const cells = rows.map(r => header.map(h => (isNA(r[h]) ? "" : r[h])));
-  writeFileSync(path, formatCsv([header, ...cells], "\n"));
+  const cells = rows.map(row => header.map(column => row[column] ?? ""));
+  writeFileSync(path, formatCsv([header, ...cells]));
 }
