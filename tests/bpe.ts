@@ -2,8 +2,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { formatCsv } from "../src/cjk/csv.ts";
-import { chars, cmp, fixed, isMain, padEnd, padStart, pct, signed } from "../src/cjk/text.ts";
-import type { keystroke, Sinogram } from "../src/cjk/types/types.tsx";
+import { keystrokes } from "../src/cjk/glyph.ts";
+import { cmp, fixed, isMain, padEnd, padStart, pct, signed } from "../src/cjk/text.ts";
+import type { Keystroke, Sinogram } from "../src/cjk/types/types.tsx";
 import { ROOT, SMOL_DICT, shortestCodes } from "./graph.ts";
 
 export const SINGLES_OUT = join(ROOT, "outputs/analysis/bpe_candidates.csv");
@@ -11,7 +12,7 @@ export const PAIRS_OUT = join(ROOT, "outputs/analysis/bpe_pairs.csv");
 const LENGTHS = [2, 3];
 export const POOL = 60;
 
-type Codes = Map<Sinogram, keystroke[]>;
+type Codes = Map<Sinogram, Keystroke[]>;
 type Weights = Map<Sinogram, number>;
 type Index = Map<string, Set<Sinogram>>;
 type Single = [seq: string, weighted: number, raw: number];
@@ -27,7 +28,7 @@ function expectedLength(codes: Codes, p: Weights): number {
   return e;
 }
 
-function minKeystrokes(key: keystroke[], newKeys: keystroke[][]): number {
+function minKeystrokes(key: Keystroke[], newKeys: Keystroke[][]): number {
   const best = [0, ...key.map(() => key.length)];
   for (let i = 1; i <= key.length; i++) {
     best[i] = best[i - 1] + 1;
@@ -57,7 +58,7 @@ function indexSequences(codes: Codes): Index {
 const hitsOf = (newKeys: string[], index: Index) => new Set(newKeys.flatMap(seq => [...index.get(seq)!]));
 
 function gain(newKeys: string[], codes: Codes, p: Weights, index: Index): [number, number] {
-  const split = newKeys.map(chars);
+  const split = newKeys.map(keystrokes);
   let weighted = 0, raw = 0;
   for (const char of hitsOf(newKeys, index)) {
     const key = codes.get(char)!;
@@ -120,7 +121,7 @@ export interface Candidates {
 }
 
 export function buildCandidates(dictPath = SMOL_DICT): Candidates {
-  const codes: Codes = new Map([...shortestCodes(dictPath)].map(([c, k]) => [c, chars(k)]));
+  const codes: Codes = new Map([...shortestCodes(dictPath)].map(([c, k]) => [c, keystrokes(k)]));
   const p = charWeights([...codes.keys()]);
   const base = expectedLength(codes, p);
   const index = indexSequences(codes);

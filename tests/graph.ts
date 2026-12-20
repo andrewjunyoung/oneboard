@@ -1,16 +1,23 @@
 #!/usr/bin/env -S npx tsx
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readCsv } from "../src/cjk/csv.ts";
 import { chars, cmp, cpLen, fixed, grouped, isMain, lines, pct, xmlEscape } from "../src/cjk/text.ts";
 import type { Sinogram } from "../src/cjk/types/types.tsx";
+import { lookup, sinogram } from "../src/cjk/glyph.ts";
 import { keyCaps, keyUsageCharts } from "./key_usage.ts";
-import { cheatsheetPage } from "./learn.ts";
-import { comparisonPage } from "./comparison.ts";
-import { componentsPage } from "./component_freq.ts";
-import { buildComponentDb, COMPONENT_CHARS, COMPONENT_DB, writeComponentDb } from "../scripts/cjk/component_db.ts";
-import type { KeyEntry, OracleData } from "../src/web/src/components/oracle/oracleData.ts";
+import { cheatsheetData } from "./learn.ts";
+import { componentCards } from "./component_freq.ts";
+import {
+  buildComponentDb,
+  COMPONENT_CHARS,
+  COMPONENT_DB,
+  writeComponentDb,
+  type ComponentDb,
+} from "../scripts/cjk/component_db.ts";
+import type { CheatsheetData, KeyEntry, OracleData } from "../src/web/src/components/oracle/oracleData.ts";
+import type { ComponentsData } from "../src/web/src/components/oracle/componentData.ts";
 import { keyShapes } from "../src/cjk/index.ts";
 import { isIdc } from "../src/cjk/sinograms.ts";
 import { ALL, LookalikeObject } from "../src/cjk/components.ts";
@@ -19,11 +26,11 @@ export const ROOT = resolve(fileURLToPath(import.meta.url), "../..");
 export const SMOL_DICT = join(ROOT, "outputs/dicts/smol_dict.txt");
 const FULL_DICT = join(ROOT, "outputs/dicts/dict.txt");
 const CHAR_DB = join(ROOT, "data/char_db.csv");
-const GRAPH = join(ROOT, "src/web/public/oracle/keystrokes.json");
-const GRAPH_BARE = join(ROOT, "src/web/public/oracle/keystrokes_no_XYST.json");
-const CHEATSHEET = join(ROOT, "src/web/public/oracle/cheatsheet.html");
-const COMPONENTS_PAGE = join(ROOT, "src/web/public/oracle/components.html");
-const COMPARISON = join(ROOT, "src/web/public/oracle/comparison.html");
+const GENERATED = join(ROOT, "src/web/src/generated");
+const GRAPH = join(GENERATED, "keystrokes.json");
+const GRAPH_BARE = join(GENERATED, "keystrokes_no_XYST.json");
+const CHEATSHEET = join(GENERATED, "cheatsheet.json");
+const COMPONENTS = join(GENERATED, "components.json");
 
 const MODIFIERS = "'YST";
 const GOAL = 5;
@@ -44,7 +51,8 @@ export function shortestCodes(dictPath = SMOL_DICT): Map<Sinogram, string> {
   for (const line of lines(readFileSync(dictPath, "utf-8"))) {
     const parts = line.split("\t");
     if (parts.length >= 2) {
-      const [key, char] = parts;
+      const [key, rawChar] = parts;
+      const char = sinogram(rawChar);
       if (!codes.has(char) || keyLen(key) < keyLen(codes.get(char)!)) codes.set(char, key);
     }
   }
@@ -67,19 +75,20 @@ export function decompositions(codes: Map<Sinogram, string>, charDb = CHAR_DB): 
   const lookalikes = latinLookalikes();
   const out = new Map<Sinogram, string>();
   for (const row of readCsv(charDb).rows) {
-    if (!codes.has(row.character)) continue;
+    const char = sinogram(row.character);
+    if (!codes.has(char)) continue;
     if (row.composition) {
-      const parts = chars(row.composition).filter(c => !isIdc(c)).map(c => lookalikes.get(c) ?? c);
-      out.set(row.character, parts.join(" "));
-    } else if (lookalikes.has(row.character)) {
-      out.set(row.character, lookalikes.get(row.character)!);
+      const parts = chars(row.composition).filter(c => !isIdc(c)).map(c => lookup(lookalikes, c) ?? c);
+      out.set(char, parts.join(" "));
+    } else if (lookalikes.has(char)) {
+      out.set(char, lookalikes.get(char)!);
     }
   }
   return out;
 }
 
 function charCounts(charDb = CHAR_DB): Map<Sinogram, number> {
-  return new Map(readCsv(charDb).rows.filter(r => r.count).map(r => [r.character, parseFloat(r.count)]));
+  return new Map(readCsv(charDb).rows.filter(r => r.count).map(r => [sinogram(r.character), parseFloat(r.count)]));
 }
 
 export function branchesPast(codes: Map<Sinogram, string>, cap = GOAL): Map<string, Sinogram[]> {
@@ -194,8 +203,9 @@ function buildSvg(
       if (sampled.has(length)) {
         chars(examples.join("")).reverse().forEach((c, k) => {
           const ty = base - h - 24 - 14 * k;
-          const label = xmlEscape(`${c} ${codes.get(c)}`);
-          const tipW = 30 + 7 * cpLen(codes.get(c)!);
+          const code = lookup(codes, c) ?? "";
+          const label = xmlEscape(`${c} ${code}`);
+          const tipW = 30 + 7 * cpLen(code);
           const tipX = cx - 14 - tipW;
           out.push(`<g class="s"><title>${label}</title>` +
                    `<rect class="hit" x="${f1(cx - 10)}" y="${f1(ty - 12)}" width="20" height="14"/>` +
@@ -287,26 +297,34 @@ function buildGraph(dictPath = SMOL_DICT, outPath = GRAPH, ignore = ""): string 
   return outPath;
 }
 
+function buildCheatsheet(): string {
+  const data: CheatsheetData = cheatsheetData(
+    keyCaps(),
+    shortestCodes(FULL_DICT),
+    Object.fromEntries(keyShapes()),
+  );
+  writeFileSync(CHEATSHEET, JSON.stringify(data));
+  return CHEATSHEET;
+}
+
+function buildComponents(componentDb: ComponentDb): string {
+  writeComponentDb(componentDb);
+  const data: ComponentsData = { cards: componentCards(componentDb.stats) };
+  writeFileSync(COMPONENTS, JSON.stringify(data));
+  return COMPONENTS;
+}
+
 export function buildGraphs(dictPath = SMOL_DICT): string[] {
   mkdirSync(dirname(CHEATSHEET), { recursive: true });
-  writeFileSync(CHEATSHEET, cheatsheetPage(basename(CHEATSHEET), {
-    caps: keyCaps(),
-    shapes: Object.fromEntries(keyShapes()),
-    fullKeys: shortestCodes(FULL_DICT),
-  }));
-  writeFileSync(COMPARISON, comparisonPage(basename(COMPARISON)));
   const componentDb = buildComponentDb({
     fullKeys: shortestCodes(FULL_DICT),
     typedKeys: shortestCodes(SMOL_DICT),
   });
-  writeComponentDb(componentDb);
-  writeFileSync(COMPONENTS_PAGE, componentsPage(basename(COMPONENTS_PAGE), componentDb.stats));
   return [
     buildGraph(dictPath, GRAPH),
     buildGraph(dictPath, GRAPH_BARE, MODIFIERS),
-    CHEATSHEET,
-    COMPARISON,
-    COMPONENTS_PAGE,
+    buildCheatsheet(),
+    buildComponents(componentDb),
     COMPONENT_DB,
     COMPONENT_CHARS,
   ];

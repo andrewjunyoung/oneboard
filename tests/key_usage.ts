@@ -102,8 +102,6 @@ function barChart(u: Usage, title: string, subtitle: string): string {
 export function keyUsageCharts(codes: Map<Sinogram, string>, freq: Map<Sinogram, number>): string[] {
   const ranked = [...codes.keys()].filter(c => freq.get(c)).length;
   return [
-    barChart(usage(codes, () => 1), "Share of keystrokes per key, every char equal",
-      `${grouped(codes.size)} chars, each typed once with its shortest key`),
     barChart(usage(codes, c => freq.get(c) ?? 0), "Share of keystrokes per key, weighted by char frequency",
       `${grouped(ranked)} chars with a corpus count, each typed as often as it's used`),
   ];
