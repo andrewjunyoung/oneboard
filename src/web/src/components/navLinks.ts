@@ -6,14 +6,9 @@ interface SiteLink {
 }
 
 export const CHINESE_HOME = "/chinese";
-export const CHINESE_STATS = "/chinese/stats";
 export const CHINESE_CHEATSHEET = "/chinese/cheatsheet";
 
 export const SITE_LINKS: SiteLink[] = [
-  {
-    href: "/demo",
-    label: "demo",
-  },
   {
     href: CHINESE_HOME,
     label: "chinese",
@@ -22,6 +17,5 @@ export const SITE_LINKS: SiteLink[] = [
 
 export const ORACLE_PAGES: [href: string, label: keyof Strings["oracleTabs"]][] = [
   [CHINESE_HOME, "oracle"],
-  [CHINESE_STATS, "stats"],
   [CHINESE_CHEATSHEET, "cheatsheet"],
 ];

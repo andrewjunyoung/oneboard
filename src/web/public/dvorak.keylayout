@@ -180,7 +180,7 @@
             <key code="26" action="U+003C;"/>
             <key code="27" output="{"/>
             <key code="28" action="U+003E;"/>
-            <key code="29" output="]"/>
+            <key code="29" action="]"/>
             <key code="30" action="+"/>
             <key code="31" action="R"/>
             <key code="32" action="G"/>
@@ -269,8 +269,8 @@
             <key code="3" action="alt+u"/>
             <key code="4" output=""/>
             <key code="5" action="alt+i"/>
-            <key code="6" output=""/>
-            <key code="7" output=""/>
+            <key code="6" output="’"/>
+            <key code="7" output="‘"/>
             <key code="8" action="alt+j"/>
             <key code="9" output=""/>
             <key code="10" output="□"/>
@@ -824,6 +824,11 @@
         </keyMap>
     </keyMapSet>
     <actions>
+        <action id="]">
+            <when state="none" output="]"/>
+            <when state="thai" next="thai" output="์"/>
+            <when state="laoo" next="laoo" output="໌"/>
+        </action>
         <action id=" ">
             <when state="none" output=" "/>
             <when state="arab" next="arab" output=" "/>
@@ -884,14 +889,19 @@
             <when state="cyrl" next="cyrl" output="ъ"/>
             <when state="deva" next="deva" output="ो"/>
             <when state="tibt" next="tibt" output="ཉ"/>
+            <when state="arab" next="arab" output="ُ"/>
         </action>
         <action id="#">
             <when state="none" output="#"/>
             <when state="deva" next="deva" output="ी"/>
+            <when state="thai" next="thai" output="๊"/>
+            <when state="laoo" next="laoo" output="໊"/>
         </action>
         <action id="$">
             <when state="none" output="$"/>
             <when state="deva" next="deva" output="े"/>
+            <when state="thai" next="thai" output="๋"/>
+            <when state="laoo" next="laoo" output="໋"/>
         </action>
         <action id="%">
             <when state="none" output="%"/>
@@ -901,6 +911,8 @@
             <when state="none" output="~"/>
             <when state="math" output="≈"/>
             <when state="armn" next="armn" output="Ց"/>
+            <when state="grek" next="grek" output="͂"/>
+            <when state="hrkt" next="hrkt" output="〜"/>
         </action>
         <action id="U+0027;">
             <when state="none" output="U+0027;"/>
@@ -912,6 +924,8 @@
             <when state="laoo" next="laoo" output="ອ"/>
             <when state="thaa" next="thaa" output="އ"/>
             <when state="tibt" next="tibt" output="ང"/>
+            <when state="thai" next="thai" output="ั"/>
+            <when state="grek" next="grek" output="̓"/>
         </action>
         <action id="(">
             <when state="none" output="["/>
@@ -921,6 +935,10 @@
         <action id="*">
             <when state="none" output="*"/>
             <when state="deva" next="deva" output="ॢ"/>
+            <when state="arab" next="arab" output="ً"/>
+            <when state="thai" next="thai" output="ใ"/>
+            <when state="laoo" next="laoo" output="ໃ"/>
+            <when state="hrkt" next="hrkt" output="※"/>
         </action>
         <action id="+">
             <when state="none" output="+"/>
@@ -939,6 +957,9 @@
             <when state="cyrl_i" output="й"/>
             <when state="armn" output="Ը"/>
             <when state="mong" next="mong" output="᠊"/>
+            <when state="thai" next="thai" output="ื"/>
+            <when state="laoo" next="laoo" output="ື"/>
+            <when state="grek" next="grek" output="ͅ"/>
         </action>
         <action id=".">
             <when state="none" output="."/>
@@ -947,12 +968,20 @@
             <when state="hrkt" next="hrkt" output="。"/>
             <when state="hebr" next="hebr_dagesh"/>
             <when state="mong" next="mong" output="᠃"/>
+            <when state="math" output="⋅"/>
+            <when state="arab" next="arab" output="ْ"/>
+            <when state="thai" next="thai" output="ฯ"/>
+            <when state="laoo" next="laoo" output="ຯ"/>
         </action>
         <action id="/">
             <when state="none" output="/"/>
             <when state="deva" next="deva" output="ऌ"/>
             <when state="mong" next="mong" output="᠀"/>
             <when state="math" output="≠"/>
+            <when state="arab" next="arab" output="َ"/>
+            <when state="thai" next="thai" output="ไ"/>
+            <when state="laoo" next="laoo" output="ໄ"/>
+            <when state="hrkt" next="hrkt" output="・"/>
         </action>
         <action id="0">
             <when state="none" output="0"/>
@@ -981,6 +1010,7 @@
             <when state="tamil" next="tamil" output="௧"/>
             <when state="thai" next="thai" output="๑"/>
             <when state="tibt" next="tibt" output="༡"/>
+            <when state="hebr" next="hebr" output="ֱ"/>
         </action>
         <action id="2">
             <when state="none" output="2"/>
@@ -997,6 +1027,7 @@
             <when state="tamil" next="tamil" output="௨"/>
             <when state="thai" next="thai" output="๒"/>
             <when state="tibt" next="tibt" output="༢"/>
+            <when state="hebr" next="hebr" output="ֲ"/>
         </action>
         <action id="3">
             <when state="none" output="3"/>
@@ -1013,6 +1044,7 @@
             <when state="tamil" next="tamil" output="௩"/>
             <when state="thai" next="thai" output="๓"/>
             <when state="tibt" next="tibt" output="༣"/>
+            <when state="hebr" next="hebr" output="ֳ"/>
         </action>
         <action id="4">
             <when state="none" output="4"/>
@@ -1059,6 +1091,7 @@
             <when state="tamil" next="tamil" output="௬"/>
             <when state="thai" next="thai" output="๖"/>
             <when state="tibt" next="tibt" output="༦"/>
+            <when state="math" output="∨"/>
         </action>
         <action id="7">
             <when state="none" output="7"/>
@@ -1106,6 +1139,7 @@
             <when state="deva" next="deva" output="ः"/>
             <when state="mong" next="mong" output="᠄"/>
             <when state="arab" next="arab" output="U+064C;"/>
+            <when state="hebr" next="hebr" output="ְ"/>
         </action>
         <action id=";">
             <when state="none" output="U+0022;"/>
@@ -1113,6 +1147,9 @@
             <when state="arrows_basic_dvorak" output="↖"/>
             <when state="deva" next="deva" output="ः"/>
             <when state="mong" next="mong" output="᠁"/>
+            <when state="thai" next="thai" output="ะ"/>
+            <when state="laoo" next="laoo" output="ະ"/>
+            <when state="hrkt" next="hrkt" output="゛"/>
         </action>
         <action id="U+003C;">
             <when state="none" output="U+003C;"/>
@@ -1124,12 +1161,15 @@
             <when state="deva" next="deva" output="ळ"/>
             <when state="hrkt" next="hrkt" output="＝"/>
             <when state="math" output="≒"/>
+            <when state="arab" next="arab" output="ّ"/>
+            <when state="thai" next="thai" output="ๆ"/>
+            <when state="laoo" next="laoo" output="ໆ"/>
         </action>
         <action id="U+003E;">
             <when state="none" output="U+003E;"/>
             <when state="math" output="≥"/>
             <when state="deva" next="deva" output="ु"/>
-            <when state="math" output="×"/>
+            <when state="thai" next="thai" output="็"/>
         </action>
         <action id="?">
             <when state="none" output="?"/>
@@ -1141,6 +1181,8 @@
         <action id="@">
             <when state="none" output="@"/>
             <when state="deva" next="deva" output="ि"/>
+            <when state="thai" next="thai" output="้"/>
+            <when state="laoo" next="laoo" output="້"/>
         </action>
         <action id="A">
             <when state="none" output="A"/>
@@ -1174,6 +1216,9 @@
             <when state="latn_slash" output="Ⱥ"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ᴀ"/>
             <when state="thaa" next="thaa" output="ާ"/>
+            <when state="hebr" next="hebr" output="ַ"/>
+            <when state="thai" next="thai" output="า"/>
+            <when state="laoo" next="laoo" output="າ"/>
         </action>
         <action id="B">
             <when state="none" output="B"/>
@@ -1191,6 +1236,7 @@
             <when state="sinh" next="sinh" output="භ"/>
             <when state="tfng" next="tfng" output="ⴲ"/>
             <when state="thai" next="thai" output="ภ"/>
+            <when state="latn_hook_top" output="Ɓ"/>
         </action>
         <action id="C">
             <when state="none" output="C"/>
@@ -1217,6 +1263,7 @@
             <when state="sinh" next="sinh" output="ඡ"/>
             <when state="taml" next="taml" output="ச"/>
             <when state="thai" next="thai" output="ฉ"/>
+            <when state="math" output="⊆"/>
         </action>
         <action id="D">
             <when state="none" output="D"/>
@@ -1240,11 +1287,12 @@
             <when state="taml" next="taml" output="த"/>
             <when state="tfng" next="tfng" output="ⴹ"/>
             <when state="thai" next="thai" output="ธ"/>
+            <when state="latn_hook_top" output="Ɗ"/>
         </action>
         <action id="E">
             <when state="none" output="E"/>
             <when state="arab" next="arab" output="ے"/>
-            <when state="armn" output="E"/>
+            <when state="armn" output="Ե"/>
             <when state="armn_2" output="Է"/>
             <when state="cyrl" next="cyrl" output="Е"/>
             <when state="cyrl_1" next="cyrl" output="Э"/>
@@ -1272,6 +1320,10 @@
             <when state="mong" next="mong" output="ᠧ"/>
             <when state="tfng" next="tfng" output="ⵄ"/>
             <when state="thaa" next="thaa" output="ޭ"/>
+            <when state="math" output="∃"/>
+            <when state="hebr" next="hebr" output="ֶ"/>
+            <when state="thai" next="thai" output="แ"/>
+            <when state="laoo" next="laoo" output="ແ"/>
         </action>
         <action id="F">
             <when state="none" output="F"/>
@@ -1284,6 +1336,7 @@
             <when state="latn_hook_palatal" output="Ƒ"/>
             <when state="latn_rotated_upper" output="Ⅎ"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ꜰ"/>
+            <when state="thai" next="thai" output="ฝ"/>
         </action>
         <action id="G">
             <when state="none" output="G"/>
@@ -1308,6 +1361,7 @@
             <when state="mymr" next="mymr" output="ဃ"/>
             <when state="sinh" next="sinh" output="ඝ"/>
             <when state="thai" next="thai" output="ฆ"/>
+            <when state="latn_hook_top" output="ʛ"/>
         </action>
         <action id="H">
             <when state="none" output="H"/>
@@ -1323,6 +1377,8 @@
             <when state="latn_rotated_upper" output="H"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ʜ"/>
             <when state="tfng" next="tfng" output="ⵃ"/>
+            <when state="thai" next="thai" output="ฮ"/>
+            <when state="laoo" next="laoo" output="ຮ"/>
         </action>
         <action id="I">
             <when state="none" output="I"/>
@@ -1350,6 +1406,9 @@
             <when state="latn_rotated_upper" output="I"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ɪ"/>
             <when state="thaa" next="thaa" output="ީ"/>
+            <when state="hebr" next="hebr" output="ִ"/>
+            <when state="thai" next="thai" output="ี"/>
+            <when state="laoo" next="laoo" output="ີ"/>
         </action>
         <action id="J">
             <when state="none" output="J"/>
@@ -1375,6 +1434,7 @@
             <when state="sinh" next="sinh" output="ඣ"/>
             <when state="taml" next="taml" output="ஜ"/>
             <when state="thai" next="thai" output="ฌ"/>
+            <when state="hrkt" next="hrkt" output="ヾ"/>
         </action>
         <action id="K">
             <when state="none" output="K"/>
@@ -1403,6 +1463,7 @@
             <when state="mymr" next="mymr" output="ခ"/>
             <when state="sinh" next="sinh" output="ඛ"/>
             <when state="thai" next="thai" output="ข"/>
+            <when state="latn_hook_top" output="Ƙ"/>
         </action>
         <action id="L">
             <when state="none" output="L"/>
@@ -1419,6 +1480,8 @@
             <when state="latn_slash" output="Ł"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ʟ"/>
             <when state="mong" next="mong" output="ᡀ"/>
+            <when state="thai" next="thai" output="ฬ"/>
+            <when state="laoo" next="laoo" output="ຼ"/>
         </action>
         <action id="M">
             <when state="none" output="M"/>
@@ -1431,6 +1494,8 @@
             <when state="latn_rotated_lower" output="Ɯ"/>
             <when state="latn_rotated_upper" output="ꟽ"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ᴍ"/>
+            <when state="thai" next="thai" output="ำ"/>
+            <when state="laoo" next="laoo" output="ຳ"/>
         </action>
         <action id="N">
             <when state="none" output="N"/>
@@ -1454,6 +1519,7 @@
             <when state="sinh" next="sinh" output="ඞ"/>
             <when state="taml" next="taml" output="ங"/>
             <when state="thai" next="thai" output="ง"/>
+            <when state="laoo" next="laoo" output="ໜ"/>
         </action>
         <action id="O">
             <when state="none" output="O"/>
@@ -1489,6 +1555,9 @@
             <when state="latn_small_caps" next="latn_small_caps" output="ᴏ"/>
             <when state="mong" next="mong" output="ᠥ"/>
             <when state="thaa" next="thaa" output="ޯ"/>
+            <when state="hebr" next="hebr" output="ֹ"/>
+            <when state="thai" next="thai" output="ณ"/>
+            <when state="laoo" next="laoo" output="ົ"/>
         </action>
         <action id="P">
             <when state="none" output="P"/>
@@ -1523,6 +1592,9 @@
             <when state="grek" next="grek" output="Θ"/>
             <when state="laoo" next="laoo" output="ທ"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ꞯ"/>
+            <when state="hebr" next="hebr" output="ָ"/>
+            <when state="thai" next="thai" output="ฎ"/>
+            <when state="hrkt" next="hrkt" output="ヽ"/>
         </action>
         <action id="R">
             <when state="none" output="R"/>
@@ -1536,14 +1608,16 @@
             <when state="grek" next="grek" output="Ρ"/>
             <when state="khmr" next="khmr" output="ផ"/>
             <when state="hrkt" next="kata_r"/>
-            <when state="latn_bar" output="Ᵽ"/>
-            <when state="latn_rotated_lower" output="d"/>
+            <when state="latn_bar" output="Ɍ"/>
+            <when state="latn_rotated_lower" output="ʁ"/>
             <when state="latn_rotated_upper" output="d"/>
-            <when state="latn_small_caps" next="latn_small_caps" output="ᴘ"/>
+            <when state="latn_small_caps" next="latn_small_caps" output="ʀ"/>
             <when state="mymr" next="mymr" output="ဖ"/>
             <when state="sinh" next="sinh" output="ඵ"/>
             <when state="taml" next="taml" output="ப"/>
-            <when state="thai" next="thai" output="พ"/>
+            <when state="thai" next="thai" output="ฤ"/>
+            <when state="math" output="⊇"/>
+            <when state="latn_hook_retroflex" output="ɻ"/>
         </action>
         <action id="S">
             <when state="none" output="S"/>
@@ -1564,6 +1638,8 @@
             <when state="math" output="∮"/>
             <when state="mong" next="mong" output="ᠱ"/>
             <when state="tfng" next="tfng" output="ⵚ"/>
+            <when state="hebr" next="hebr" output="ׁ"/>
+            <when state="thai" next="thai" output="ซ"/>
         </action>
         <action id="T">
             <when state="none" output="T"/>
@@ -1588,6 +1664,7 @@
             <when state="taml" next="taml" output="த"/>
             <when state="tfng" next="tfng" output="ⵟ"/>
             <when state="thai" next="thai" output="ถ"/>
+            <when state="hebr" next="hebr" output="ֵ"/>
         </action>
         <action id="U">
             <when state="none" output="U"/>
@@ -1616,6 +1693,9 @@
             <when state="latn_small_caps" next="latn_small_caps" output="ᴜ"/>
             <when state="mong" next="mong" output="ᠦ"/>
             <when state="thaa" next="thaa" output="ޫ"/>
+            <when state="hebr" next="hebr" output="ֻ"/>
+            <when state="thai" next="thai" output="ู"/>
+            <when state="laoo" next="laoo" output="ູ"/>
         </action>
         <action id="V">
             <when state="none" output="V"/>
@@ -1627,6 +1707,8 @@
             <when state="latn_rotated_upper" output="Ʌ"/>
             <when state="latn_slash" output="Ꝟ"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ᴠ"/>
+            <when state="thai" next="thai" output="ผ"/>
+            <when state="hrkt" next="hrkt" output="ヴ"/>
         </action>
         <action id="W">
             <when state="none" output="W"/>
@@ -1644,6 +1726,7 @@
             <when state="sinh" next="sinh" output="ඨ"/>
             <when state="tfng" next="tfng" output="ⵯ"/>
             <when state="thai" next="thai" output="ฐ"/>
+            <when state="laoo" next="laoo" output="ໝ"/>
         </action>
         <action id="X">
             <when state="none" output="X"/>
@@ -1663,6 +1746,7 @@
             <when state="sinh" next="sinh" output="ෂ"/>
             <when state="taml" next="taml" output="ஷ"/>
             <when state="thai" next="thai" output="ษ"/>
+            <when state="hebr" next="hebr" output="ׂ"/>
         </action>
         <action id="Y">
             <when state="none" output="Y"/>
@@ -1676,6 +1760,9 @@
             <when state="latn_rotated_upper" output="⅄"/>
             <when state="latn_small_caps" next="latn_small_caps" output="ʏ"/>
             <when state="tfng" next="tfng" output="ⵖ"/>
+            <when state="math" output="⊨"/>
+            <when state="thai" next="thai" output="ญ"/>
+            <when state="laoo" next="laoo" output="ຽ"/>
         </action>
         <action id="Z">
             <when state="none" output="Z"/>
@@ -1706,12 +1793,14 @@
             <when state="none" output="\"/>
             <when state="deva" next="deva" output="ॅ"/>
             <when state="mong" next="mong" output="᠅"/>
+            <when state="arab" next="arab" output="ِ"/>
         </action>
         <action id="^">
             <when state="none" output="^"/>
             <when state="arab" next="arab" output="ظ"/>
             <when state="deva" next="deva" output="ै"/>
             <when state="latn_extensions" output="Ƅ"/>
+            <when state="math" output="∧"/>
         </action>
         <action id="_">
             <when state="none" output="-"/>
@@ -1720,6 +1809,8 @@
             <when state="deva" next="deva" output="ञ"/>
             <when state="hrkt" next="hrkt" output="ー"/>
             <when state="mong" next="mong" output="᠆"/>
+            <when state="thai" next="thai" output="ึ"/>
+            <when state="laoo" next="laoo" output="ຶ"/>
         </action>
         <action id="`">
             <when state="none" output="`"/>
@@ -1727,6 +1818,9 @@
             <when state="arab_hamza_above" output="ځ"/>
             <when state="armn" output="ց"/>
             <when state="deva" next="deva" output="ृ"/>
+            <when state="math" output="¬"/>
+            <when state="hrkt" next="hrkt" output="゜"/>
+            <when state="grek" next="grek" output="̔"/>
         </action>
         <action id="a">
             <when state="none" output="a"/>
@@ -1810,6 +1904,7 @@
             <when state="tfng" next="tfng" output="ⴰ"/>
             <when state="thaa" next="thaa" output="ަ"/>
             <when state="thai" next="thai" output="อ"/>
+            <when state="laoo" next="laoo" output="ັ"/>
         </action>
         <action id="alt+X">
             <when state="none" output="͓"/>
@@ -1876,7 +1971,7 @@
             <when state="none" next="latn_e"/>
         </action>
         <action id="alt+h">
-            <when state="none" output=" "/>
+            <when state="none" next="latn_hook_top"/>
             <when state="arab" next="arab_ring_below"/>
         </action>
         <action id="alt+u">
@@ -1943,6 +2038,7 @@
             <when state="thaa" next="thaa" output="ބ"/>
             <when state="thai" next="thai" output="บ"/>
             <when state="tibt" next="tibt" output="བ"/>
+            <when state="latn_hook_top" output="ɓ"/>
         </action>
         <action id="beng">
             <when state="none" next="beng"/>
@@ -1983,6 +2079,7 @@
             <when state="thaa" next="thaa" output="ޗ"/>
             <when state="thai" next="thai" output="จ"/>
             <when state="tibt" next="tibt" output="ཚ"/>
+            <when state="latn_hook_top" output="ƈ"/>
         </action>
         <action id="ctrl+i">
             <when state="none" next="cans"/>
@@ -2024,6 +2121,8 @@
             <when state="thaa" next="thaa" output="ދ"/>
             <when state="thai" next="thai" output="ท"/>
             <when state="tibt" next="tibt" output="ཏ"/>
+            <when state="math" output="∂"/>
+            <when state="latn_hook_top" output="ɗ"/>
         </action>
         <action id="deva">
             <when state="none" next="deva"/>
@@ -2108,6 +2207,10 @@
             <when state="taml" next="taml" output="ஏ"/>
             <when state="tfng" next="tfng" output="ⴻ"/>
             <when state="thaa" next="thaa" output="ެ"/>
+            <when state="thai" next="thai" output="เ"/>
+            <when state="laoo" next="laoo" output="ເ"/>
+            <when state="hrkt_w" next="hrkt" output="ゑ"/>
+            <when state="kata_w" next="hrkt" output="ヱ"/>
         </action>
         <action id="f">
             <when state="none" output="f"/>
@@ -2133,6 +2236,7 @@
             <when state="tfng" next="tfng" output="ⴼ"/>
             <when state="thaa" next="thaa" output="ފ"/>
             <when state="thai" next="thai" output="ฟ"/>
+            <when state="laoo" next="laoo" output="ຝ"/>
         </action>
         <action id="g">
             <when state="none" output="g"/>
@@ -2170,6 +2274,7 @@
             <when state="thaa" next="thaa" output="ގ"/>
             <when state="thai" next="thai" output="ค"/>
             <when state="tibt" next="tibt" output="ག"/>
+            <when state="latn_hook_top" output="ɠ"/>
         </action>
         <action id="geez">
             <when state="none" next="geez"/>
@@ -2203,6 +2308,8 @@
             <when state="thaa" next="thaa" output="ހ"/>
             <when state="thai" next="thai" output="ห"/>
             <when state="tibt" next="tibt" output="ཿ"/>
+            <when state="math" output="∋"/>
+            <when state="latn_hook_top" output="ɦ"/>
         </action>
         <action id="i">
             <when state="none" output="i"/>
@@ -2282,6 +2389,9 @@
             <when state="tfng" next="tfng" output="ⵉ"/>
             <when state="thaa" next="thaa" output="ި"/>
             <when state="thai" next="thai" output="อิ"/>
+            <when state="laoo" next="laoo" output="ິ"/>
+            <when state="hrkt_w" next="hrkt" output="ゐ"/>
+            <when state="kata_w" next="hrkt" output="ヰ"/>
         </action>
         <action id="j">
             <when state="none" output="j"/>
@@ -2315,6 +2425,8 @@
             <when state="thaa" next="thaa" output="ޖ"/>
             <when state="thai" next="thai" output="ช"/>
             <when state="tibt" next="tibt" output="ཅ"/>
+            <when state="latn_hook_top" output="ʄ"/>
+            <when state="hrkt" next="hrkt" output="ゞ"/>
         </action>
         <action id="k">
             <when state="none" output="k"/>
@@ -2350,6 +2462,7 @@
             <when state="thaa" next="thaa" output="ކ"/>
             <when state="thai" next="thai" output="ก"/>
             <when state="tibt" next="tibt" output="ཀ"/>
+            <when state="latn_hook_top" output="ƙ"/>
         </action>
         <action id="khmr">
             <when state="none" next="khmr"/>
@@ -2386,6 +2499,7 @@
             <when state="thaa" next="thaa" output="ލ"/>
             <when state="thai" next="thai" output="ล"/>
             <when state="tibt" next="tibt" output="ལ"/>
+            <when state="latn_e" output="ɮ"/>
         </action>
         <action id="laoo">
             <when state="none" next="laoo"/>
@@ -2457,6 +2571,7 @@
             <when state="thaa" next="thaa" output="ނ"/>
             <when state="thai" next="thai" output="น"/>
             <when state="tibt" next="tibt" output="ན"/>
+            <when state="latn_extensions" output="ɲ"/>
         </action>
         <action id="o">
             <when state="none" output="o"/>
@@ -2518,6 +2633,9 @@
             <when state="mong" next="mong" output="ᠣ"/>
             <when state="tfng" next="tfng" output="ⵧ"/>
             <when state="thaa" next="thaa" output="ޮ"/>
+            <when state="math" output="∘"/>
+            <when state="thai" next="thai" output="โ"/>
+            <when state="laoo" next="laoo" output="ໂ"/>
         </action>
         <action id="p">
             <when state="none" output="p"/>
@@ -2549,6 +2667,7 @@
             <when state="thaa" next="thaa" output="ޕ"/>
             <when state="thai" next="thai" output="ป"/>
             <when state="tibt" next="tibt" output="པ"/>
+            <when state="latn_hook_top" output="ƥ"/>
         </action>
         <action id="q">
             <when state="none" output="q"/>
@@ -2567,6 +2686,9 @@
             <when state="mong" next="mong" output="ᡂ"/>
             <when state="tfng" next="tfng" output="ⵇ"/>
             <when state="tibt" next="tibt" output="ཆ"/>
+            <when state="latn_tones" output="ʘ"/>
+            <when state="thai" next="thai" output="ด"/>
+            <when state="hrkt" next="hrkt" output="ゝ"/>
         </action>
         <action id="r">
             <when state="none" output="r"/>
@@ -2604,6 +2726,7 @@
             <when state="thaa" next="thaa" output="ރ"/>
             <when state="thai" next="thai" output="ร"/>
             <when state="tibt" next="tibt" output="ར"/>
+            <when state="math" output="⊃"/>
         </action>
         <action id="s">
             <when state="none" output="s"/>
@@ -2677,6 +2800,7 @@
             <when state="thaa" next="thaa" output="ތ"/>
             <when state="thai" next="thai" output="ต"/>
             <when state="tibt" next="tibt" output="ཋ"/>
+            <when state="latn_hook_top" output="ƭ"/>
         </action>
         <action id="taml">
             <when state="none" next="taml"/>
@@ -2771,6 +2895,8 @@
             <when state="taml" next="taml" output="உ"/>
             <when state="tfng" next="tfng" output="ⵓ"/>
             <when state="thaa" next="thaa" output="ު"/>
+            <when state="thai" next="thai" output="ุ"/>
+            <when state="laoo" next="laoo" output="ຸ"/>
         </action>
         <action id="v">
             <when state="none" output="v"/>
@@ -2820,6 +2946,7 @@
             <when state="tfng" next="tfng" output="ⵠ"/>
             <when state="thaa" next="thaa" output="ވ"/>
             <when state="thai" next="thai" output="ว"/>
+            <when state="hrkt" next="hrkt" output="ゔ"/>
         </action>
         <action id="w">
             <when state="none" output="w"/>
@@ -2842,6 +2969,7 @@
             <when state="sinh" next="sinh" output="ට"/>
             <when state="tfng" next="tfng" output="ⵡ"/>
             <when state="thai" next="thai" output="ฏ"/>
+            <when state="laoo" next="laoo" output="ໍ"/>
         </action>
         <action id="x">
             <when state="none" output="x"/>
@@ -2867,6 +2995,7 @@
             <when state="tfng" next="tfng" output="ⵅ"/>
             <when state="thaa" next="thaa" output="ށ"/>
             <when state="thai" next="thai" output="ศ"/>
+            <when state="hrkt" next="hrkt" output="々"/>
         </action>
         <action id="y">
             <when state="none" output="y"/>
@@ -2895,6 +3024,7 @@
             <when state="thaa" next="thaa" output="ޔ"/>
             <when state="thai" next="thai" output="ย"/>
             <when state="tibt" next="tibt" output="ཡ"/>
+            <when state="math" output="⊢"/>
         </action>
         <action id="z">
             <when state="none" output="z"/>
@@ -2933,10 +3063,14 @@
             <when state="none" output="|"/>
             <when state="arrows_basic_dvorak" output="↕"/>
             <when state="deva" next="deva" output="पॉ"/>
+            <when state="latn_tones" output="ǂ"/>
+            <when state="arab" next="arab" output="ٍ"/>
         </action>
         <action id="~">
             <when state="none" output="U+0026;"/>
             <when state="deva" next="deva" output="ा"/>
+            <when state="thai" next="thai" output="่"/>
+            <when state="laoo" next="laoo" output="່"/>
         </action>
         <action id=" ">
             <when state="none" output=" "/>
@@ -3040,6 +3174,7 @@
         <when state="latn_tones" output="l"/>
         <when state="latn_hook_palatal" output=" ̡"/>
         <when state="latn_hook_retroflex" output="◌̢"/>
+        <when state="latn_hook_top" output="◌̉"/>
         <when state="latn_rotated_lower" output="ɐ"/>
         <when state="latn_rotated_upper" output="Ɐ"/>
         <when state="latn_slash" output="/"/>

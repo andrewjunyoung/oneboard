@@ -195,7 +195,7 @@ async function genTokens(interactive = false): Promise<Row[]> {
   return tokens;
 }
 
-const WHOLE_COMPONENTS = new Set(sinogramComponents(..."鼠弓己已巳也玉成重斗舟酉饣麻"));
+const WHOLE_COMPONENTS = new Set(sinogramComponents(..."鼠弓己已巳也玉成重斗舟酉饣麻少"));
 
 const BENDY_STROKES = new Set(sinogramComponents(..."乛𠃍㇍㇈𠃌㇇乙⺄𠄌𠃊乚𠃋㇂"));
 const BENDY_KEY = keystroke("v");
@@ -886,9 +886,26 @@ export function genDict(
   }
   entries.push(...formEntries);
   console.log(`Generated dict.txt with ${entries.length} entries`);
-  const result = addTerminators(markTraditionalClashes(entries, traditionalChars(filteredRows)));
+  const standalone = standaloneKeyed(entries);
+  const result = addTerminators(markTraditionalClashes(standalone, traditionalChars(filteredRows)));
   if (clashes) noteMarkerClashes(clashes, initialDict, dropped, result);
   return result;
+}
+
+const STANDALONE_KEYS = new Map<Sinogram, string>([
+  [sinogram("尸"), "p/"],
+]);
+
+function standaloneKeyed(entries: DictEntry[]): DictEntry[] {
+  const owners = new Map(entries.map(({ key, char }) => [key, char]));
+  for (const [char, key] of STANDALONE_KEYS) {
+    const owner = owners.get(key);
+    if (owner !== undefined && owner !== char) throw new Error(`STANDALONE_KEYS: ${key} for ${char} is ${owner}'s`);
+  }
+  return entries.map(({ key, char }) => ({
+    key: STANDALONE_KEYS.get(char) ?? key,
+    char,
+  }));
 }
 
 function sideSuffixed(key: string): string {

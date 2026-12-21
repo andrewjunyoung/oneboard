@@ -5,14 +5,14 @@ import { CHINESE_HOME, ORACLE_PAGES } from "../navLinks";
 import styles from "./OraclePage.module.css";
 
 export const SITE_TOKENS: Record<string, string> = {
-  "--page": "#050a18",
-  "--surface": "#0f172a",
-  "--text-1": "#e4e4e7",
-  "--text-2": "#a1a1aa",
-  "--text-3": "#71717a",
-  "--grid": "#263248",
-  "--series": "#818cf8",
-  "--highlight": "#fbbf24",
+  "--page": "#05060a",
+  "--surface": "#0d0f16",
+  "--text-1": "#f4efe4",
+  "--text-2": "#a8a294",
+  "--text-3": "#6f6a60",
+  "--grid": "#23242c",
+  "--series": "#8fa3c8",
+  "--highlight": "#c9a961",
 };
 
 export function OracleTabs(): JSX.Element {

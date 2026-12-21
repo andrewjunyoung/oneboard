@@ -72,9 +72,9 @@ Single key: the single-key char wins, the old owners move to key=: 42
   1: 以 wins, 𠃋 王 → 1=
   3: 们 wins, 三 → 3=
   5: 可 wins, 工 示 → 5=
-  p: 上 wins, 尸 刀 コ ユ → p=
+  p: 上 wins, 刀 コ ユ → p=
   s: 是 wins, 夂 夊 乙 𠂆 → s=
-  y: 子 wins, 小 𫶧 心 → y=
+  y: 子 wins, 小 𫶧 → y=
   z: 也 wins, 女 → z=
   -: 一 wins, 乛 一 → -=
   /: 我 wins, 丿 → /=
@@ -111,7 +111,7 @@ Single key: the single-key char wins, the old owners move to key=: 42
   q: 会 wins, 卩 厶 → q=
   w: 的 wins, 夕 乜 → w=
 
-smol_dict.txt: shared keys (all kept as candidates): 95
+smol_dict.txt: shared keys (all kept as candidates): 94
   -=: 乛 一
   -d: 覀 西
   -h: 亓 开
@@ -152,11 +152,9 @@ smol_dict.txt: shared keys (all kept as candidates): 95
   ff9: 肯 肻
   fnxT: 鹵 卣
   f|: ⺮ 𥫗 𠂉
-  gdy/T: 魦 鮅
   gev: 銞 龟
   gi: 食 訇
   h-o1: 菫 堇
-  h2v: 荒 莣
   h=: 丌 廾 卄
   ha: 花 芲
   ham: 茠 茶
@@ -165,6 +163,7 @@ smol_dict.txt: shared keys (all kept as candidates): 95
   hh/T: 鵶 鵧
   hnl: 苋 萦
   hnt: 茔 苒
+  hty: 恙 羔
   hww: 茤 苑
   h|: 䒑 艹
   i-=: 𠃊 乚
@@ -185,7 +184,7 @@ smol_dict.txt: shared keys (all kept as candidates): 95
   o`: 另 叽
   oi=: 唁 中
   p/dT: 鳲 鳭
-  p=: 尸 刀 コ ユ
+  p=: 刀 コ ユ
   q=: 卩 厶
   r=: 厂 丆
   s=: 夂 夊 乙 𠂆
@@ -200,13 +199,13 @@ smol_dict.txt: shared keys (all kept as candidates): 95
   vpsi: 鈏 鈟
   vv=: 钆 鍂
   vw=T: 釣 釸
-  vy/T: 鈔 鉍
   w-6: 骡 驷
   w-6T: 騾 駟
   w-uT: 駝 驼
   w=: 夕 乜
   x=: 㐅 乂 𠂇
-  y=: 小 𫶧 心
+  y=: 小 𫶧
+  y\: 灬 心
 
 stroke_dict.txt: shared stroke keys (all kept as candidates, commonest first): 1068
   ----iv-: 言 訁

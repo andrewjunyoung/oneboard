@@ -1,4 +1,5 @@
 import type { CSSProperties, JSX, ReactNode } from "react";
+import { classes } from "./classes.ts";
 import { BOTTOM_ROW, HOME_ROW, NUMBER_ROW, TOP_ROW, TOP_ROW_END } from "./layout.ts";
 import type { Modifier, Modifiers } from "./useModifiers.ts";
 
@@ -11,7 +12,9 @@ export interface KeyFace {
 interface KeyboardViewProps {
   face: (code: number) => KeyFace;
   modifiers: Modifiers;
+  pressed?: ReadonlySet<number>;
   options?: ReactNode;
+  footer?: ReactNode;
   showFunctionRow?: boolean;
   onKeyClick?: (code: number) => void;
   onKeyHover?: (code: number | null) => void;
@@ -37,8 +40,6 @@ const keySize = (width: number): CSSProperties => ({
   height: `${KEY_UNIT}px`,
 });
 
-const classes = (...names: (string | false | undefined)[]): string => names.filter(Boolean).join(" ");
-
 function FixedKey({ label, width = 1, className, onClick }: FixedKeyProps): JSX.Element {
   return (
     <div className={classes("key", className)} style={keySize(width)} onClick={onClick}>
@@ -50,7 +51,9 @@ function FixedKey({ label, width = 1, className, onClick }: FixedKeyProps): JSX.
 export default function KeyboardView({
   face,
   modifiers,
+  pressed,
   options,
+  footer,
   showFunctionRow = true,
   onKeyClick,
   onKeyHover,
@@ -61,7 +64,7 @@ export default function KeyboardView({
     return (
       <div
         key={code}
-        className={classes("key", className)}
+        className={classes("key", className, pressed?.has(code) && "key-pressed")}
         style={{ ...keySize(width), ...style }}
         onClick={onKeyClick && (() => onKeyClick(code))}
         onMouseEnter={onKeyHover && (() => onKeyHover(code))}
@@ -129,6 +132,8 @@ export default function KeyboardView({
           <FixedKey label="Menu" width={1.25} className="mod-key" />
           {modifierKey("Control", "control", 1.6)}
         </div>
+
+        {footer && <div className="keyboard-footer">{footer}</div>}
       </div>
     </div>
   );

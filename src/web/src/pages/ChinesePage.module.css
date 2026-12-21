@@ -1,224 +1,151 @@
-body {
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
-  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
-  color: #e4e4e7;
-  overflow-x: hidden;
-}
-
 .container {
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 16px;
   position: relative;
   z-index: 10;
 }
 
-.floatingElements {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.floatingChar {
-  position: absolute;
-  font-size: 1.5rem;
-  color: rgba(251, 191, 36, 0.1);
-  animation: float 20s linear infinite;
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(100vh) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-100px) rotate(360deg);
-    opacity: 0;
-  }
-}
-
 .hero {
-  min-height: 80vh;
   display: flex;
   flex-direction: column;
+  gap: 28px;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 80px 0;
+  padding: clamp(8px, 3vh, 40px) 0 clamp(16px, 4vh, 40px);
 }
 
-.heroContent {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  align-items: center;
+.sectionTitle {
+  margin: 0 0 32px;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--vellum);
+  text-align: center;
+  text-wrap: balance;
 }
 
 .heroTitle {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 800;
-  background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1.1;
-  margin-bottom: 20px;
+  max-width: 26ch;
+  font-family: var(--font-ui);
+  font-size: clamp(1.75rem, min(4.2vw, 6.2vh), 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--vellum);
+  text-wrap: balance;
+  margin: 0 auto;
 }
 
-.painPoint {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  border-radius: 12px;
-  padding: 20px;
-  max-width: 600px;
-  margin-bottom: 30px;
-}
-
-.painPoint h3 {
-  color: #fca5a5;
-  font-size: 1.1rem;
-  margin-bottom: 10px;
-}
-
-.painPoint p {
-  color: #d1d5db;
-  font-size: 1rem;
+.heroPunchline {
+  display: block;
+  margin-top: 0.3em;
+  font-weight: 700;
+  color: var(--vellum);
 }
 
 .features {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
   width: 100%;
-  max-width: 720px;
-  margin: 40px 0;
+  max-width: 880px;
+  margin: 0 auto clamp(16px, 4vh, 40px);
 }
 
-@media (max-width: 600px) {
-  .features {
-    grid-template-columns: 1fr;
-  }
+.firstDownload {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 96px;
 }
+
 
 .feature {
-  padding: 30px;
-  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(16px, 3.5vh, 40px) 28px clamp(16px, 3.2vh, 36px);
+  background: var(--panel);
   backdrop-filter: blur(20px);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  border: 1px solid var(--panel-line);
   text-align: center;
-  transition: all 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .feature:hover {
-  transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-4px);
+  border-color: rgba(var(--gold-rgb), 0.45);
 }
 
 .featureIcon {
-  font-size: 2.5rem;
-  margin-bottom: 20px;
+  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+  font-size: clamp(2.25rem, 7vh, 4.5rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--gold);
+  margin-bottom: clamp(10px, 2.5vh, 28px);
 }
 
 .feature h3 {
-  color: #fbbf24;
-  margin-bottom: 15px;
-  font-size: 1.3rem;
+  margin: 0 0 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--vellum-2);
 }
 
 .feature p {
-  color: #a1a1aa;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--vellum);
+  text-wrap: balance;
 }
 
 .typingDemo {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 30px;
   width: 100%;
   max-width: 600px;
-  position: relative;
-}
-
-.typingDemo::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: -1px;
-  right: -1px;
-  bottom: -1px;
-  background: linear-gradient(
-    135deg,
-    rgba(251, 191, 36, 0.3),
-    rgba(245, 158, 11, 0.3)
-  );
-  border-radius: 16px;
-  z-index: -1;
+  margin: 0 auto 16px;
+  padding: 32px;
+  background: var(--panel);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--panel-line);
+  border-radius: 24px;
 }
 
 .demoTitle {
+  margin: 0 0 20px;
   text-align: center;
-  margin-bottom: 20px;
-  color: #fbbf24;
-  font-size: 1.2rem;
+  font-size: 1.125rem;
   font-weight: 600;
-}
-
-.demoStep {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 15px 0;
-  padding: 15px;
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 8px;
-  transition: all 0.3s ease;
-}
-
-.demoStep:hover {
-  background: rgba(0, 0, 0, 0.3);
-  transform: translateX(5px);
-}
-
-.demoChar {
-  font-size: 2rem;
-  color: #fbbf24;
-  font-weight: bold;
-}
-
-.demoArrow {
-  color: #10b981;
-  font-size: 1.5rem;
-}
-
-.demoKeys {
-  font-family: "JetBrains Mono", monospace;
-  background: rgba(16, 185, 129, 0.2);
-  color: #10b981;
-  padding: 8px 12px;
-  border-radius: 6px;
-  font-weight: bold;
+  letter-spacing: -0.01em;
+  color: var(--vellum);
 }
 
 .demoExplanation {
   text-align: center;
   margin-top: 20px;
-  color: #6b7280;
-  font-size: 0.9rem;
+  color: var(--vellum-3);
+  font-size: 0.875rem;
+}
+
+.stats {
+  padding: 0 0 96px;
+  color: var(--text-1);
+  font: 14px var(--font-ui);
+  text-align: left;
+  color-scheme: dark;
+  scroll-margin-top: 80px;
+}
+
+.stats > div {
+  margin: 0 auto;
 }
 
 .ctaSection {
@@ -227,7 +154,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 40px 0;
+  padding: 40px 0 96px;
   text-align: center;
 }
 
@@ -239,17 +166,34 @@ body {
 
 .ctaTitle {
   font-size: 2.5rem;
-  font-weight: bold;
-  color: #fbbf24;
-  margin-bottom: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--vellum);
+  margin-bottom: 32px;
 }
 
 @media (max-width: 768px) {
-  .heroTitle {
-    font-size: 2.5rem;
-  }
-
   .ctaTitle {
     font-size: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .features {
+    gap: 8px;
+  }
+
+  .feature {
+    padding: 16px 8px;
+    border-radius: 16px;
+  }
+
+  .featureIcon {
+    font-size: 2.25rem;
+    margin-bottom: 10px;
+  }
+
+  .feature p {
+    font-size: 0.8125rem;
   }
 }

@@ -3,13 +3,14 @@ import { Link, NavLink } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useStrings } from '../i18n/LanguageContext';
-import LanguageToggle from './LanguageToggle';
+import LanguageMenu from './LanguageMenu';
 import { SITE_LINKS } from './navLinks';
 import './NavBar.css';
 
 const LINK_CLASSES = cn(
-  'text-base text-white no-underline hover:bg-white/10 hover:text-white',
-  'aria-[current=page]:bg-white/10',
+  'h-8 rounded-full px-3 text-sm font-medium text-white/60 no-underline',
+  'hover:bg-transparent hover:text-white',
+  'aria-[current=page]:bg-white/10 aria-[current=page]:text-white',
 );
 
 const NavBar: React.FC = () => {
@@ -18,7 +19,7 @@ const NavBar: React.FC = () => {
     <nav className="nav-bar">
       <div className="nav-left">
         <div className="nav-logo">
-          <Link to="/">Oneβóard</Link>
+          <Link to="/">Oracle</Link>
         </div>
         <div className="flex gap-1">
           {SITE_LINKS.map(({ href, label }) => (
@@ -28,7 +29,7 @@ const NavBar: React.FC = () => {
           ))}
         </div>
       </div>
-      <LanguageToggle />
+      <LanguageMenu />
     </nav>
   );
 };

@@ -1,4 +1,5 @@
 import type { JSX, ReactNode } from "react";
+import { classes } from "../components/keyboard/classes";
 import KeyboardView from "../components/keyboard/KeyboardView";
 import type { KeyFace } from "../components/keyboard/KeyboardView";
 import { NO_MODIFIERS } from "../components/keyboard/useModifiers";
@@ -12,17 +13,13 @@ import cheatsheetStyles from "../components/oracle/Cheatsheet.module.css";
 import { useStrings } from "../i18n/LanguageContext";
 import type { Strings } from "../i18n/translations";
 
-type Item = [keys: string, meaning: string, example?: string];
-
-const WIDE_MEANING = 26;
+type Item = [keys: string, meaning: string, example: string];
 
 const LONG_MAIN = 2;
 
 const LONG_SUB = 4;
 
 const glyphCount = (text: string): number => [...text.replace(/\s/g, "")].length;
-
-const classes = (...names: (string | false | undefined)[]): string => names.filter(Boolean).join(" ");
 
 interface BoardProps {
   data: CheatsheetData;
@@ -35,16 +32,12 @@ function Board({ data, keyboard, legend }: BoardProps): JSX.Element {
     const cap = data.caps[code]?.base ?? "";
     if (!cap) return { content: null };
     const entry = keyboard.keys[cap];
-    const shape = keyboard.showShapes ? data.shapes[cap] : undefined;
     return {
       className: classes("sheet-key", !entry && "sheet-unused", entry?.tone && `sheet-${entry.tone}`),
       content: (
-        <div className="sheet-face">
-          <span className="sheet-cap">{cap}</span>
-          <span className={classes("sheet-shape", entry?.corner && "sheet-corner")}>
-            {entry?.corner ?? (entry?.radical ? "" : shape) ?? ""}
-          </span>
-          {entry?.radical && <span className="sheet-radical">{entry.radical}</span>}
+        <div className="key-face">
+          <span className="key-cap">{cap}</span>
+          {entry?.corner && <span className="key-shape sheet-corner">{entry.corner}</span>}
           {entry && (
             <span className={classes("sheet-main", glyphCount(entry.main) > LONG_MAIN && "sheet-long")}>
               {entry.main}
@@ -78,14 +71,13 @@ function Board({ data, keyboard, legend }: BoardProps): JSX.Element {
 }
 
 function Items({ items }: { items: Item[] }): JSX.Element {
-  const wide = items.some(([, meaning]) => meaning.length >= WIDE_MEANING);
   return (
-    <ul className={wide ? cheatsheetStyles.wide : undefined}>
+    <ul className={cheatsheetStyles.wide}>
       {items.map(([keys, meaning, example]) => (
-        <li key={`${keys} ${meaning}`}>
+        <li key={keys}>
           <kbd>{keys}</kbd>
           <span>{meaning}</span>
-          {example && <span className={cheatsheetStyles.example}>{example}</span>}
+          <span className={cheatsheetStyles.example}>{example}</span>
         </li>
       ))}
     </ul>
@@ -94,18 +86,16 @@ function Items({ items }: { items: Item[] }): JSX.Element {
 
 interface SectionProps {
   title: string;
-  note?: ReactNode;
   hasKeyboard?: boolean;
   children?: ReactNode;
 }
 
-function Section({ title, note, hasKeyboard, children }: SectionProps): JSX.Element {
+function Section({ title, hasKeyboard, children }: SectionProps): JSX.Element {
   const kindClass = hasKeyboard ? cheatsheetStyles.keyboardGroup : cheatsheetStyles.listGroup;
   return (
     <div className={`${cheatsheetStyles.group} ${kindClass}`}>
       <div>
         <h3>{title}</h3>
-        {note && <p className={cheatsheetStyles.note}>{note}</p>}
         {children}
       </div>
     </div>
@@ -115,93 +105,60 @@ function Section({ title, note, hasKeyboard, children }: SectionProps): JSX.Elem
 function Sheet({ data }: { data: CheatsheetData }): JSX.Element {
   const { keyboards } = data;
   const strings = useStrings().cheatsheet;
-  const { legend, meanings } = strings;
+  const { keys, radicals, build, shortcuts } = strings;
   return (
     <section className={cheatsheetStyles.learn} aria-label={strings.title}>
-      <Section
-        title={strings.singleKeys}
-        hasKeyboard
-      >
-        <Board
-          data={data}
-          keyboard={keyboards.singleKeys}
-          legend={{
-            first: legend.first,
-            inside: legend.inside,
-            heart: legend.heart,
-          }}
-        />
+      <Section title={keys.title} hasKeyboard>
+        <Board data={data} keyboard={keyboards.strokes} legend={{ stroke: keys.strokeLegend }} />
       </Section>
 
-      <Section
-        title={strings.strokes}
-        hasKeyboard
-        note={strings.strokesNote}
-      >
-        <Board data={data} keyboard={keyboards.strokes} legend={{ stroke: legend.stroke }} />
-      </Section>
-
-      <Section title={strings.collapse} note={strings.collapseNote}>
-        <Items
-          items={[
-            ["vv → w", meanings.twoBends, "成 rwa"],
-            ["-v → 7", meanings.horizontalBend, "七 7"],
-            ["v/ → p", meanings.knife, "分 8p"],
-          ]}
-        />
-      </Section>
-
-      <Section title={strings.multiples} note={strings.multiplesNote}>
-        <Items
-          items={[
-            ["2", meanings.two, "元 2l, 川 /2"],
-            ["3", meanings.three, "彡 /3, 品 o3, 森 m3"],
-          ]}
-        />
-      </Section>
-
-      <Section title={strings.positional} note={strings.positionalNote}>
-        <Items
-          items={[
-            ["_", meanings.beside],
-            ["|", meanings.aboveBelow],
-          ]}
-        />
-      </Section>
-
-      <Section
-        title={strings.radicals}
-        hasKeyboard
-        note={strings.radicalsNote}
-      >
+      <Section title={radicals.title} hasKeyboard>
         <Board data={data} keyboard={keyboards.radicals} legend={{}} />
+      </Section>
+
+      <Section title={build.title}>
         <Items
           items={[
-            ["yn", meanings.yn, "學 ynxx, 觉 ynnl"],
+            ["3", build.triple, "品 o3, 森 m3"],
+            ["=", build.end, "羊 hj=, 口 o="],
+            ["O", build.layout, "开 -h=, 井 O-h="],
           ]}
         />
       </Section>
 
-      <Section title={strings.markers}>
-        <Items
-          items={[
-            ["T", meanings.traditional, "貨 a7bT"],
-            ["=", meanings.end, "羊 hj=, 音 2he=, 大 k="],
-            ["_ | O", meanings.layout, "仑 |a vs 化 a7"],
-            ["d", meanings.skipLhs, "期 d9, 物 dg, 很 dw"],
-          ]}
-        />
-      </Section>
-
-      <Section title={strings.typing}>
-        <Items
-          items={[
-            [strings.prefix, meanings.prefix, "陆 wiju"],
-            [strings.skip, meanings.skip, "爾 -8nsx"],
-          ]}
-        />
-      </Section>
+      <Section title={shortcuts.title} />
     </section>
+  );
+}
+
+function Advanced(): JSX.Element {
+  const strings = useStrings().cheatsheet;
+  const { advanced, skips, alone, traditional } = strings;
+  return (
+    <details className={`${cheatsheetStyles.learn} ${cheatsheetStyles.advanced}`}>
+      <summary>{advanced.title}</summary>
+      <Section title={skips.title}>
+        <Items
+          items={[
+            ["d", skips.left, "很 dw, 期 d9"],
+            ["s", skips.middle, "爾 -8nsx"],
+          ]}
+        />
+      </Section>
+
+      <Section title={alone.title}>
+        <Items items={[["_ |", alone.rule, "亻 a_, 艹 h|"]]} />
+      </Section>
+
+      <Section title={traditional.title}>
+        <Items
+          items={[
+            ["T", traditional.marker, "货 a7b, 貨 a7bT"],
+            ["yn", traditional.yn, "觉 ynnl, 學 ynxxvi-"],
+          ]}
+        />
+      </Section>
+    </details>
   );
 }
 
@@ -218,8 +175,9 @@ export default function ChineseCheatsheetPage(): JSX.Element {
   return (
     <OraclePage title={strings.title}>
       <Blurb paragraphs={strings.blurb} />
-      <KeyTreeExplorer data={KEYSTROKES} />
       <Sheet data={CHEATSHEET} />
+      <KeyTreeExplorer data={KEYSTROKES} />
+      <Advanced />
     </OraclePage>
   );
 }

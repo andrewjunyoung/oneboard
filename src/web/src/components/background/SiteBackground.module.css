@@ -1,0 +1,118 @@
+.background {
+  --ink: #05060a;
+  --gold: #c9a961;
+  --vellum: 237, 228, 208;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: linear-gradient(180deg, #0a0b12 0%, var(--ink) 55%, #04050a 100%);
+}
+
+.background * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.background *::selection {
+  background: transparent;
+}
+
+.dawn {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(201, 169, 97, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(56, 78, 140, 0.16), transparent 70%);
+}
+
+.geometry {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 135vmin;
+  height: 135vmin;
+  transform: translate(-50%, -50%);
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1;
+  opacity: 0.13;
+}
+
+.geometry circle,
+.geometry rect,
+.geometry line {
+  vector-effect: non-scaling-stroke;
+}
+
+.geometry .ticks {
+  vector-effect: none;
+  stroke-width: 9;
+  stroke-dasharray: 1.2 15.555;
+  transform-origin: center;
+  animation: orbit 900s linear infinite;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.inscriptions {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.row,
+.rowReversed {
+  position: absolute;
+  left: 0;
+  display: inline-flex;
+  width: max-content;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgba(var(--vellum), 0.055);
+  transform: translateY(-50%);
+  animation: procession 300s linear infinite;
+  will-change: transform;
+}
+
+.rowReversed {
+  animation-direction: reverse;
+}
+
+@keyframes procession {
+  from {
+    transform: translate(0, -50%);
+  }
+  to {
+    transform: translate(-50%, -50%);
+  }
+}
+
+.word {
+  padding-right: 3.5em;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 55% 50% at 50% 50%, rgba(5, 6, 10, 0.72), transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .rowReversed,
+  .geometry .ticks {
+    animation: none;
+  }
+}

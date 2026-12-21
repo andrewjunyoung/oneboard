@@ -8,8 +8,6 @@ export interface TreeNode {
   sample: string[];
 }
 
-export type Measure = "weighted" | "equal";
-
 const SAMPLE_SIZE = 12;
 
 export const isTypeable = (key: string | undefined): key is string => !!key && !/[^ -~]/.test(key);
@@ -59,5 +57,3 @@ export function nodeAt(root: TreeNode, path: string[]): TreeNode {
   return node;
 }
 
-export const measureOf = (node: TreeNode, measure: Measure): number =>
-  measure === "weighted" ? node.weight : node.count;
