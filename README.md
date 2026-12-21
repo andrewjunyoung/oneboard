@@ -15,11 +15,7 @@ You shouldn't have to learn a new keyboard layout for every new language, or loo
 
 ## How?
 
-There are 2 ways to type:
-1. Type-by-shape: Type characters by using visually similar characters
-2. Type-by-sound: Type characters by how they sound
-
-We use a universal sound system (romanization), which maps to the letters in every other alphabet.
+We use a universal sound system, which maps to the letters in every other alphabet.
 
 Any combining characters, like the accent marks in á and ä, can be found above graphically similar charcters, so that ȧ = a + .
 
@@ -30,8 +26,8 @@ Therefore, if i want to type russian but i don't know how to write it, that i ca
 This keyboard was designed according to the following tenets:
 
 1. *Make typing in english fast, comfortable, and low-effort*
-  - The alphabet is arranged in the Dvorak layout. Common English punctuation is all in the lower 3 rows
-2. *Support other common symbols in an intuitive way (EG greek, cyrillic, arrows, math symbols, japanese)*
+  - Common English punctuation is all in the lower 3 rows
+2. *Support all other symbols in one universal way (EG greek, cyrillic, arrows, math symbols, japanese)*
   - Use a universal romanization system that maps all non-latin characters to similar sounding latin letters. For example, ك = k, к = k, and か = k + a.
   - Diacritics are placed near or above graphically similar characters. For example, ȧ = a + .
 
@@ -63,13 +59,8 @@ Albanian, Arabic, romanization (ALA-LC; ISO), Arabic, Asturian, Azerbaijani, Bel
 
 #### Problem 1
 Many non-latin alphabets have letters for sounds that latin doesn't have, especially sounds like "ts", "ch", "zh", and "sh".
-*Solution*: Use the universal romanization scheme, and allow typing of diacritics. To get russian "ц", type "ts". To get "тс", type "t-s". Common sounds like "sh" are simply "x".
+*Solution*: Use the universal romanization scheme, and allow typing of diacritics. In general, type "c" for <s> sounds, "s" for <sh>, "j" for <zh>, and "tc" for <ts>, and "ts" for <ch>. To get "тс", type "t's".
 
 #### Problem 2
 Languages have messy writing systems. English has 3 letters that all make the /k/ sound (q; k; c), and many languages also have the same kind of problem. 
 *Solution*: For these cases, we use "t", "t1" and "t2", and which one is which will be sorted alphabetically. So in English, you can imagine that "c" maps to "k", "k" maps "k1", and "q" maps to "k2".
-
-#### Example 1
-- Perso-Arabic script has a /gh/ sound and a /g/ sound.
-- Greek has a single letter which can sound like /gh/ or /g/.
-Therefore, Greek would allow you to simply type /g/, But in perso-arabic script, there is a separate letter for /g/ and /gh/. So you would have to distinguish the two when you write Persian.
