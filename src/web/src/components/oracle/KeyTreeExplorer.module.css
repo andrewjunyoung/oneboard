@@ -5,13 +5,17 @@
 }
 
 .explorer h2 {
-  font-size: 15px;
-  margin: 16px 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 32px 0 12px;
 }
 
 .explorer h2 span {
   color: var(--text-2);
+  font-size: 14px;
   font-weight: 400;
+  letter-spacing: 0;
 }
 
 .result {
@@ -45,7 +49,3 @@
   min-width: 64px;
 }
 
-.hint {
-  color: var(--text-2);
-  margin: 0 0 8px;
-}

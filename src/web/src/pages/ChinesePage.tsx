@@ -1,83 +1,80 @@
 import type { CSSProperties, JSX } from "react";
 import { OracleTabs, SITE_TOKENS } from "../components/oracle/OraclePage";
+import SingleKeyDemo from "../components/oracle/SingleKeyDemo";
+import ComponentDemo from "../components/oracle/ComponentDemo";
+import WaysToType from "../components/oracle/WaysToType";
+import { KeystrokeBreakdown, MethodComparison } from "../components/oracle/OracleStats";
+import { METHODS } from "../components/oracle/comparisonData";
+import type { OracleData } from "../components/oracle/oracleData";
 import DownloadButton from "../components/DownloadButton";
 import { useStrings } from "../i18n/LanguageContext";
 import styles from "./ChinesePage.module.css";
 
 const DICTIONARY = "CjkvDict";
+const BASELINE_METHOD = "pinyin";
 
-export default function ChinesePage(): JSX.Element {
+interface ChinesePageProps {
+  data: OracleData;
+}
+
+export default function ChinesePage({ data }: ChinesePageProps): JSX.Element {
   const strings = useStrings().chinese;
+  const pinyinAverage = Number(METHODS.find(method => method.name === BASELINE_METHOD)?.average);
+  const keysSaved = Math.round((1 - data.stats.weighted / pinyinAverage) * 100);
+  const tokens = SITE_TOKENS as CSSProperties;
+
   return (
     <div className={styles.container}>
-      <div className={styles.floatingElements}>
-        {["汉", "字", "输", "入", "法", "快", "速", "准", "确"].map(
-          (char, i) => (
-            <div
-              key={i}
-              className={styles.floatingChar}
-              style={{
-                left: `${10 + i * 10}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${i * 2}s`,
-              }}
-            >
-              {char}
-            </div>
-          )
-        )}
-      </div>
-
-      <div className={styles.tabs} style={SITE_TOKENS as CSSProperties}>
+      <div className={styles.tabs} style={tokens}>
         <OracleTabs />
       </div>
 
       <section className={styles.hero}>
-        <div className={styles.heroContent}>
-          <div>
-            <h1 className={styles.heroTitle}>
-              {strings.heroTitle[0]}
-              <br/>
-              {strings.heroTitle[1]}
-            </h1>
-          </div>
+        <h1 className={styles.heroTitle}>
+          {strings.heroTitle[0]}
+          <span className={styles.heroPunchline}>{strings.heroTitle[1]}</span>
+        </h1>
+      </section>
 
-          <div className={styles.painPoint}>
-            <h3>{strings.painTitle}</h3>
-            <p>{strings.painText}</p>
+      <section className={styles.features}>
+        {strings.features.map(({ icon, title, text }) => (
+          <div key={icon} className={styles.feature}>
+            <div className={styles.featureIcon}>{icon}</div>
+            <h3>{title}</h3>
+            <p>{text}</p>
           </div>
+        ))}
+      </section>
 
-          <div className={styles.features}>
-            {strings.features.map(({ icon, title, text }) => (
-              <div key={icon} className={styles.feature}>
-                <div className={styles.featureIcon}>{icon}</div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            ))}
-          </div>
+      <div className={styles.firstDownload}>
+        <DownloadButton file={DICTIONARY} label={strings.download} />
+      </div>
 
-          <div className={styles.typingDemo}>
-            <h3 className={styles.demoTitle}>{strings.demoTitle}</h3>
-            <div className={styles.demoStep}>
-              <span className={styles.demoChar}>会</span>
-              <span className={styles.demoArrow}>→</span>
-              <span style={{ color: "#a1a1aa" }}>⿱人⿱二厶</span>
-              <span className={styles.demoArrow}>→</span>
-              <span className={styles.demoKeys}>a=q</span>
-            </div>
-            <div className={styles.demoExplanation}>
-              {strings.demoExplanation}
-            </div>
-          </div>
+      <section id="stats" className={styles.stats} style={tokens}>
+        <h2 className={styles.sectionTitle}>{strings.proofTitle(keysSaved)}</h2>
+        <MethodComparison data={data} />
+      </section>
+
+      <section id="how-it-works">
+        <h2 className={styles.sectionTitle}>{strings.demoTitle}</h2>
+        <div className={styles.typingDemo}>
+          <h3 className={styles.demoTitle}>{strings.singleKeyTitle}</h3>
+          <SingleKeyDemo />
         </div>
+        <div className={styles.typingDemo}>
+          <ComponentDemo />
+          <div className={styles.demoExplanation}>{strings.demoExplanation}</div>
+        </div>
+        <WaysToType />
+      </section>
+
+      <section className={styles.stats} style={tokens}>
+        <h2 className={styles.sectionTitle}>{strings.detailTitle}</h2>
+        <KeystrokeBreakdown data={data} />
       </section>
 
       <section className={styles.ctaSection}>
-        <h2 className={styles.ctaTitle}>
-          {strings.ctaTitle}
-        </h2>
-
+        <h2 className={styles.ctaTitle}>{strings.ctaTitle}</h2>
         <DownloadButton file={DICTIONARY} label={strings.download} />
       </section>
     </div>

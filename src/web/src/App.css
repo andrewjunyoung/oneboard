@@ -1,13 +1,38 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@900&display=swap");
+
+:root {
+  --ink: #05060a;
+  --ink-raised: #0d0f16;
+  --ink-line: #23242c;
+  --gold: #c9a961;
+  --gold-bright: #e3c987;
+  --gold-rgb: 201, 169, 97;
+  --vellum: #f4efe4;
+  --vellum-2: #a8a294;
+  --vellum-3: #6f6a60;
+  --vellum-rgb: 244, 239, 228;
+  --steel: #8fa3c8;
+  --panel: rgba(var(--vellum-rgb), 0.035);
+  --panel-line: rgba(var(--vellum-rgb), 0.1);
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "PingFang SC", sans-serif;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
 
 body {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-ui);
   height: 100vh;
   width: 100vw;
-  background-color: #050a18;
+  background-color: var(--ink);
+  color: var(--vellum);
+  overflow-x: hidden;
 }
 
 .app-container {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   min-height: 100vh;

@@ -3,7 +3,7 @@ import type { JSX, ReactNode } from "react";
 import { TRANSLATIONS } from "./translations";
 import type { Language, Strings } from "./translations";
 
-const STORAGE_KEY = "oneboard-language";
+const STORAGE_KEY = "oracle-language";
 
 interface LanguageState {
   language: Language;

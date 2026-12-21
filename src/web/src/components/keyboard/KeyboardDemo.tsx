@@ -1,13 +1,13 @@
 import { useRef, useState } from "react";
 import type { JSX } from "react";
 import { SearchIcon } from "lucide-react";
-import Keyboard from "../components/keyboard/Keyboard";
-import type { KeyboardHandle } from "../components/keyboard/Keyboard";
-import type { KeySequence } from "../components/keyboard/Keylayout";
+import Keyboard from "./Keyboard";
+import type { KeyboardHandle } from "./Keyboard";
+import type { KeySequence } from "./Keylayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useStrings } from "../i18n/LanguageContext";
-import styles from "./DemoPage.module.css";
+import { useStrings } from "../../i18n/LanguageContext";
+import styles from "./KeyboardDemo.module.css";
 
 function keyPath(result: KeySequence): string {
   const deadKey = result.deadKey ? `${result.deadKey.press} + ${result.deadKey.code} → ` : "";
@@ -15,7 +15,7 @@ function keyPath(result: KeySequence): string {
   return `${deadKey}${keyPress}${result.code}`;
 }
 
-export default function DemoPage(): JSX.Element {
+export default function KeyboardDemo(): JSX.Element {
   const strings = useStrings().demo;
   const keyboardRef = useRef<KeyboardHandle>(null);
   const [query, setQuery] = useState("");
@@ -28,9 +28,9 @@ export default function DemoPage(): JSX.Element {
   };
 
   return (
-    <div className={styles.demoPage}>
+    <section id="demo" className={styles.demo}>
       <div className={styles.demoContent}>
-        <h1>{strings.title}</h1>
+        <h2>{strings.title}</h2>
         <p>{strings.subtitle}</p>
         <div className="mb-2.5 flex w-full gap-2">
           <Input
@@ -47,6 +47,6 @@ export default function DemoPage(): JSX.Element {
         {message && <div className={styles.searchResponse}>{message}</div>}
         <Keyboard ref={keyboardRef} />
       </div>
-    </div>
+    </section>
   );
 }

@@ -3,6 +3,9 @@ import type { JSX } from "react";
 import KeyboardView from "./KeyboardView";
 import "./Keyboard.css";
 import type { KeyFace } from "./KeyboardView";
+import { classes } from "./classes";
+import StatePicker from "./StatePicker";
+import { usePhysicalKeys } from "./physicalKeys";
 import { useModifiers } from "./useModifiers";
 import type { Modifiers } from "./useModifiers";
 import { loadKeylayoutFile } from "./parser";
@@ -11,9 +14,13 @@ import {
   getKeyOutputForLayer,
   getModifierString,
   findDeadKeySequence,
+  IDLE_STATE,
   isKeyDead,
+  nextStateOf,
+  pressKey,
+  stateOutputs,
 } from "./Keylayout";
-import type { KeySequence } from "./Keylayout";
+import type { EntryKey, KeySequence } from "./Keylayout";
 import { useStrings } from "../../i18n/LanguageContext";
 
 function isCombiningCharacter(text: string | null | undefined): boolean {
@@ -41,8 +48,7 @@ export interface KeyboardHandle {
   searchKeyOutput: (query: string) => KeySequence | null;
 }
 
-const ALL_LAYERS = [1, 2, 3, 4];
-const REGION_POSITIONS = ["nw", "se", "ne", "sw"];
+const PREVIEW_LENGTH = 16;
 
 function layerFor({ shift, alt, control }: Modifiers): number {
   if (control) return 6;
@@ -50,58 +56,57 @@ function layerFor({ shift, alt, control }: Modifiers): number {
   return alt ? 2 : 4;
 }
 
-function collectStates(keylayout: ParsedKeylayout): string[] {
-  const states = new Set<string>();
-  Object.values(keylayout.actions).forEach(action => {
-    action.forEach(condition => {
-      if (condition.next) states.add(condition.next);
-      if (condition.state && condition.state !== "none") states.add(condition.state);
-    });
-  });
-  keylayout.terminators.forEach(terminator => {
-    if (terminator.state) states.add(terminator.state);
-  });
-  return Array.from(states).sort();
-}
-
 const Keyboard = forwardRef<KeyboardHandle, object>((_props, ref) => {
   const strings = useStrings().keyboard;
   const [keylayout, setKeylayout] = useState<ParsedKeylayout | null>(null);
-  const [availableStates, setAvailableStates] = useState<string[]>([]);
-  const [seeEverything, setSeeEverything] = useState(false);
-  const [currState, setCurrState] = useState<string>("");
+  const [currState, setCurrState] = useState<string>(IDLE_STATE);
+  const [typed, setTyped] = useState("");
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [hint, setHint] = useState<EntryKey | null>(null);
   const modifiers = useModifiers();
   const layer = layerFor(modifiers);
+
+  const press = (code: number, pressLayer: number): boolean => {
+    const { output, next } = pressKey(keylayout, currState, pressLayer, code);
+    setCurrState(next);
+    if (output) setTyped(text => text + output);
+    return true;
+  };
+
+  const pressed = usePhysicalKeys({
+    onKey: (code, event) => press(code, layerFor({
+      shift: event.shiftKey,
+      alt: event.altKey,
+      control: event.ctrlKey,
+    })),
+    onSpace: () => {
+      setCurrState(IDLE_STATE);
+      setTyped(text => `${text} `);
+      return true;
+    },
+    onBackspace: () => {
+      setTyped(text => [...text].slice(0, -1).join(""));
+      return true;
+    },
+    onEscape: () => {
+      if (currState === IDLE_STATE) setTyped("");
+      setCurrState(IDLE_STATE);
+      return true;
+    },
+  });
 
   const simpleFace = (code: number): KeyFace => {
     const output = getKeyOutputForLayer(keylayout, currState, layer, code);
     const isDead = isKeyDead(keylayout, currState, layer, code);
     return {
       content: <div className="key-content">{output}</div>,
-      className: [isDead && "dead-key", isCombiningCharacter(output) && "combining-key"].filter(Boolean).join(" "),
+      className: classes(
+        isDead && "dead-key",
+        isCombiningCharacter(output) && "combining-key",
+        hint?.code === code && "key-hint",
+      ),
     };
   };
-
-  const detailedFace = (code: number): KeyFace => ({
-    content: (
-      <div className="detailed-key">
-        {ALL_LAYERS.map((keyLayer, i) => {
-          const output = getKeyOutputForLayer(keylayout, currState, keyLayer, code);
-          const regionClasses = [
-            "key-region",
-            `key-region-${REGION_POSITIONS[i]}`,
-            isKeyDead(keylayout, currState, keyLayer, code) && "dead-region",
-            isCombiningCharacter(output) && "combining-region",
-          ];
-          return (
-            <div key={keyLayer} className={regionClasses.filter(Boolean).join(" ")}>
-              <span>{output}</span>
-            </div>
-          );
-        })}
-      </div>
-    ),
-  });
 
   function findKeyByOutput(searchOutput: string): KeySequence | null {
     if (!keylayout) return null;
@@ -132,10 +137,7 @@ const Keyboard = forwardRef<KeyboardHandle, object>((_props, ref) => {
   useEffect(() => {
     const fetchKeylayout = async (): Promise<void> => {
       const result = await loadKeylayoutFile("/dvorak.keylayout");
-      if (result) {
-        setKeylayout(result);
-        setAvailableStates(["default"].concat(collectStates(result)));
-      }
+      if (result) setKeylayout(result);
     };
     fetchKeylayout();
   }, []);
@@ -153,69 +155,58 @@ const Keyboard = forwardRef<KeyboardHandle, object>((_props, ref) => {
     },
   ];
 
+  const describeKey = (code: number): string => {
+    const output = getKeyOutputForLayer(keylayout, currState, layer, code);
+    const next = nextStateOf(keylayout, currState, layer, code);
+    if (next) {
+      const preview = stateOutputs(keylayout, next).slice(0, PREVIEW_LENGTH).join(" ");
+      return `${strings.stateKey} ${output} → ${preview} · ${strings.stateKeyHelp[1]}`;
+    }
+    if (isCombiningCharacter(output)) return `${strings.diacritic} ${output} · ${strings.diacriticHelp[1]}`;
+    return output;
+  };
+
   const options: JSX.Element = (
     <>
-      <label className="checkbox-label">
-        <input
-          type="checkbox"
-          checked={seeEverything}
-          onChange={event => setSeeEverything(event.target.checked)}
-        />
-        {strings.seeEverything}
-      </label>
-
-      {seeEverything && (
-        <div className="key-legend">
-          <div className="legend-item">
-            <div className="legend-color sw"></div>
-            <span>{strings.normal}</span>
-          </div>
-          <div className="legend-item">
-            <div className="legend-color nw"></div>
-            <span>{strings.shift}</span>
-          </div>
-          <div className="legend-item">
-            <div className="legend-color se"></div>
-            <span>{strings.alt}</span>
-          </div>
-          <div className="legend-item">
-            <div className="legend-color ne"></div>
-            <span>{strings.altShift}</span>
-          </div>
-        </div>
-      )}
       <div className="keyboard-legend">
         {legend.map(({ colour, label, help }) => (
-          <span key={label} className="legend-help" title={help.join("\n")}>
+          <span key={label} className="legend-help" tabIndex={0}>
             <span className="legend-swatch" style={{ backgroundColor: colour }} />
-            {label}
-            <sup>(?)</sup>
+            <span className="legend-term">{label}</span>
+            <span className="legend-tip" role="tooltip">
+              {help.map(line => (
+                <span key={line}>{line}</span>
+              ))}
+            </span>
           </span>
         ))}
       </div>
 
-      <div className="state-selector">
-        <select
-          value={currState}
-          onChange={event => setCurrState(event.target.value)}
-          aria-label={strings.selectState}
-        >
-          {availableStates.map(state => (
-            <option key={state} value={state}>
-              {state}
-            </option>
-          ))}
-        </select>
-      </div>
+      <StatePicker
+        keylayout={keylayout}
+        state={currState}
+        onStateChange={setCurrState}
+        onEntryKeyHint={setHint}
+      />
     </>
   );
 
   return (
-    <KeyboardView
-      face={seeEverything ? detailedFace : simpleFace}
-      modifiers={modifiers}
-      options={options}
-    />
+    <>
+      <output className="typed-line" aria-live="polite">
+        {typed ? <span className="typed-text">{typed}</span> : <span className="typed-hint">{strings.typeHere}</span>}
+        {currState !== IDLE_STATE && <span className="typed-state">{currState}</span>}
+      </output>
+      <KeyboardView
+        face={simpleFace}
+        modifiers={modifiers}
+        pressed={pressed}
+        options={options}
+        footer={hovered === null ? strings.hoverHint : describeKey(hovered)}
+        onKeyClick={code => press(code, layer)}
+        onKeyHover={setHovered}
+      />
+    </>
   );
 });
 

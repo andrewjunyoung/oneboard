@@ -10,27 +10,6 @@
   opacity: 0.45;
 }
 
-.face {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.cap {
-  position: absolute;
-  top: 5px;
-  left: 7px;
-  font: 12px ui-monospace, monospace;
-}
-
-.shape {
-  position: absolute;
-  top: 4px;
-  right: 6px;
-  font: 12px system-ui, sans-serif;
-  opacity: 0.8;
-}
-
 .exact,
 .deeper {
   position: absolute;

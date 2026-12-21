@@ -1,10 +1,18 @@
 .comparison {
-  max-width: 720px;
+  max-width: 760px;
+  padding: 24px 24px 12px;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
 }
 
 .comparison h3 {
-  font-size: 15px;
-  margin: 24px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+  margin: 0 0 12px;
 }
 
 .comparison table {
@@ -16,22 +24,40 @@
 .comparison th,
 .comparison td {
   text-align: right;
-  padding: 6px 8px;
-  border-bottom: 1px solid var(--grid);
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--panel-line);
 }
 
 .comparison th:first-child,
 .comparison td:first-child {
   text-align: left;
+  color: var(--text-2);
 }
 
 .comparison th {
   color: var(--text-2);
+  font-size: 12px;
   font-weight: 500;
 }
 
-.comparison tfoot td {
+.comparison th:last-child,
+.comparison td:last-child {
+  color: var(--gold-bright);
   font-weight: 600;
+}
+
+.comparison tbody tr:hover td {
+  background: rgba(var(--vellum-rgb), 0.03);
+}
+
+.comparison tfoot td {
+  border-bottom: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.comparison tfoot td:first-child {
+  color: var(--text-1);
 }
 
 .comparison ul {

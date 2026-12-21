@@ -59,7 +59,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 58,𠃌,15372.047,1448.075,167,6,-i,2,-i=,true,,,成:rw 方:c= 门:u=
 59,田,15354.605,5354.318,305,30,6,1,6=,true,6,1.00,里:6t 理:16 重:/-
 60,禾,14999.186,14397.963,208,125,/m,2,/m,false,\,0.99,和:\ 种:\o 利:\8
-61,心,14407.410,904.251,187,3,y,1,y=,true,y/,1.00,"想:mb 意:""e 感:rd"
+61,心,14407.410,904.251,187,3,y\,2,y\,true,y\/,1.00,"想:mb 意:""e 感:rd"
 62,纟,14270.802,13934.478,154,146,l,1,l_,true,l,1.00,经:lv 给:la 结:lc
 63,了,13542.119,4142.579,114,13,vi,2,v,true,vi,0.85,子:y 学:yn 好:zv
 64,厂,13451.485,2988.127,268,40,r,1,r=,true,r,1.00,"应:0y 产:""/ 度:0h"
@@ -72,7 +72,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 71,彳,11540.655,11437.437,77,54,//i,3,//i=,false,/a,0.98,得:0 行:/a 很:dw
 72,囗,11378.224,10593.129,134,25,6,1,6=,true,6,1.00,国:6 因:6k 回:6o
 73,夂,11220.982,4558.550,174,11,s,1,s=,true,s,1.00,处:sf 各:so 条:sm
-74,尸,11098.080,4242.707,182,57,p,1,p=,true,p,0.98,所:\p 声:0- 展:ph
+74,尸,11098.080,4242.707,182,57,p,1,p/=,true,p,0.98,所:\p 声:0- 展:ph
 75,攵,11026.867,0.000,146,0,fx,2,fx=,false,,,政:df 教:dfx 数:8m
 76,凵,10998.397,4050.762,178,17,u,1,u=,true,u,0.88,出:u 离:2u 脑:92
 77,门,10481.405,4001.430,73,53,u,1,u=,true,u,0.91,们:3 间:ue 问:uo
@@ -113,7 +113,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 112,乀,6757.360,0.000,57,0,\,1,\=,true,,,之:\v 及:g4 展:ph
 113,尢,6600.215,162.648,28,4,rv,2,rv=,true,rv,1.00,就:2 无:-r 优:ar
 114,共,6550.625,5125.211,66,11,h-8,3,h-,false,h,1.00,其:h3 斯:ds 期:d9
-115,灬,6518.827,0.000,101,0,y\,2,y\=,true,,,然:w\ 点:fo 照:ep
+115,灬,6518.827,0.000,101,0,y\,2,y\,true,,,然:w\ 点:fo 照:ep
 116,未,6466.828,5578.846,35,3,-m,2,-m,true,-,1.00,来:m 味:o-m 朱:/-m
 117,至,6419.036,5400.523,29,6,-qt,3,-q,false,-qt,1.00,到:8 致:-qt 倒:a-q
 118,卜,6408.302,0.005,37,1,f,1,f=,true,,,"下:"" 外:wf 处:sf"
@@ -148,7 +148,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 147,覀,4788.515,4567.331,62,19,-d,2,-d,true,-d,1.00,要:d 票:-d5 腰:9-d
 148,牛,4645.830,2547.722,33,7,f0,2,f0=,true,f0,1.00,制:d8 特:dt 解:gn
 149,页,4645.200,0.000,58,0,rb8,3,rb,true,,,题:e- 领:qd 须:/3
-150,隹,4609.102,740.766,184,14,a21,3,a21=,true,a21,1.00,难:4a 准:2a2 集:a2
+150,隹,4609.102,740.766,184,14,a21,3,a21=,true,a21,0.93,难:4a 准:2a2 集:a2
 151,殳,4521.978,0.000,59,0,`4,2,`4,true,,,没:3` 设:i` 投:j`4
 152,尤,4516.190,0.000,17,0,rv\,3,rv,false,,,就:2 优:ar 犹:kr
 153,耳,4479.544,2091.199,109,46,'d,2,'d=,true,'d,1.00,最:e' 取:'d 联:'d8
@@ -161,7 +161,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 160,朩,4235.549,0.000,42,0,m,1,m|,true,,,"新:""m 条:sm 除:'a-"
 161,⺕,4166.579,47.027,41,1,p-,2,,true,,,事:-o 争:gp 静:19g
 162,廿,4101.996,2134.821,87,14,h-,2,h-=,false,h,1.00,世:h7 度:0h 某:h2
-163,火,4062.865,1716.385,153,85,8a,2,8a,true,8a,0.99,谈:i8a 灵:p- 炮:8ag
+163,火,4062.865,1716.385,153,85,8a,2,8a,true,8a,0.99,谈:i8 灵:p- 炮:8ag
 164,冋,4017.833,0.000,56,0,,0,,false,,,高:2o 向:/n 响:o/
 165,欠,3897.142,0.000,73,0,ga,2,ga,false,,,次:2g 资:2ga 欢:4g
 166,青,3894.248,267.995,33,6,19,2,19,false,19,1.00,情:y1 清:31 请:i1
@@ -178,7 +178,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 177,𠂒,3631.814,2146.268,47,9,f2,2,f2=,true,f2,1.00,先:f2 告:f2o 造:cf2
 178,⺝,3627.990,1334.738,53,5,9,1,,true,9-,1.00,且:9- 组:l9 助:9-`
 179,几,3616.244,159.935,73,2,`,1,`=,true,,,机:m` 沉:3n` 抗:j2
-180,山,3594.942,1253.949,161,92,iu,2,iu,true,iu,1.00,击:Oju 密:uy/ 陆:'j
+180,山,3594.942,1253.949,161,92,iu,2,iu,true,iu,1.00,击:Oju 密:uy\ 陆:'j
 181,舌,3594.347,796.599,25,10,id,2,id=,false,id,1.00,话:ii 活:3i 敌:id
 182,㐄,3580.342,0.000,41,0,,0,,false,,,年:f0 降:'s 舞:fh
 183,开,3499.207,1358.598,38,4,-h,2,-h,false,-h,1.00,并:hh 形:d/ 研:d-
@@ -262,12 +262,12 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 261,㠯,1943.212,0.000,34,0,,0,,false,,,管:fu 官:ui 追:c/
 262,𦍌,1908.432,1851.271,34,15,,0,,false,ht,1.00,美:ht 差:ht/ 盖:htn
 263,主,1904.422,0.000,15,0,\1,2,\1,false,,,住:a\ 往:d\ 注:3\
-264,夬,1875.963,0.005,16,1,,0,,false,,,决:2v 快:yv 块:tv
+264,夬,1875.963,0.005,16,1,vk,2,vk=,false,,,决:2v 快:yv 块:tv
 265,⺄,1866.712,635.057,12,4,-i,2,,true,v,1.00,气:f7 飞:va 迅:cv
 266,帀,1855.343,182.818,21,4,-ni,3,-ni=,true,,,市:2n 师:8-n 雨:4d=
 267,早,1800.486,0.000,60,0,e0,2,e0,false,,,"章:""e0 朝:0e 草:he"
 268,疒,1789.903,1774.254,97,95,=,1,==,true,=,0.98,病:=- 痛:=q 疗:O=
-269,𡭔,1781.593,1248.864,32,2,,0,,false,,,少:i8 省:i8/ 沙:3i8
+269,𡭔,1781.593,1248.864,32,2,,0,,false,,,少:y/ 省:y/b 沙:3y/
 270,廴,1772.497,1113.993,37,5,4,1,4_,true,4/,0.80,建:4p 庭:04/ 健:a4p
 271,用,1743.097,0.000,23,0,nj,2,nj,false,,,通:cq 痛:=q 拥:jnj
 272,/,1732.994,1724.586,46,32,,0,,false,,,股:9` 占:fo= 露:4d3
@@ -395,7 +395,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 394,充,857.812,0.000,4,0,2ql,3,2ql,false,,,统:l2 铳:v2q 統:l2T
 395,支,848.634,33.746,26,3,04,2,04,false,04,1.00,技:j0 鼓:cdh 枝:m04
 396,买,836.294,0.000,12,0,v\\k,4,v\,false,,,续:l0 读:i0v 卖:0v
-397,少,835.782,303.053,31,1,y/,2,i8,true,,,省:i8/ 沙:3i8 妙:zi
+397,少,835.782,303.053,31,1,y/,2,y/,true,,,省:y/b 沙:3y/ 妙:zy
 398,谷,833.394,150.121,26,8,8ao,3,8ao=,false,8ao,1.00,容:u8a 欲:8ao 俗:a8ao
 399,尹,817.705,554.697,14,5,px,2,px=,false,pxo,1.00,群:px 伊:ap 君:pxo
 400,𣥂,810.738,0.000,19,0,,0,,false,,,步:ff/ 涉:3ff 频:ff/i
@@ -449,7 +449,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 448,缶,664.349,234.652,44,12,f0u,3,f0u=,false,f0u,1.00,缺:dvk 摇:j/y 陶:'gf
 449,㐬,663.759,0.000,14,0,,0,,false,,,流:32q 疏:d2q 梳:m2q
 450,𠫝,663.759,0.000,14,0,qy,2,qy,true,,,流:32q 疏:d2q 梳:m2q
-451,必,659.212,0.067,18,2,y/,2,y/,false,,,密:uy/ 秘:\y 瑟:12y
+451,必,659.212,0.067,18,2,y\/,3,y\/,false,,,密:uy\ 秘:\y 瑟:12y
 452,𡗗,648.034,543.643,29,7,,0,,false,3/\,1.00,春:3/\ 泰:3/\i 奉:3/\j
 453,多,647.295,0.000,12,0,ww,2,ww,false,,,够:dww 移:\ww 爹:8xw
 454,卅,644.013,644.013,1,1,/2-,3,/2-=,false,,,带:/2-
@@ -467,7 +467,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 466,𰆊,575.684,0.000,4,0,,0,,false,,,节:hv 爷:8xv 栉:mhv
 467,以,575.193,0.000,5,0,v\a,3,1,false,,,似:av 拟:jv\ 苡:hv\
 468,曾,574.929,1.096,16,2,8ny-e,5,8n,false,,,增:t8 僧:a8n 赠:b88
-469,炎,574.154,0.946,14,2,8a2,3,8a2,false,,,谈:i8a 淡:38 毯:/-78
+469,炎,574.154,0.946,14,2,8a2,3,8a2,false,,,谈:i8 淡:38 毯:/-78
 470,景,568.619,563.519,4,2,e2oy,4,e2o,false,,,影:e2 憬:ye2 颢:e2oyr
 471,亢,567.250,0.103,18,1,2`,2,2`,false,,,抗:j2 航:2d2 坑:t2`
 472,冏,566.971,0.000,16,0,,0,,false,,,商:28 裔:2lan 橘:msd
@@ -518,7 +518,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 517,曲,435.929,149.305,31,7,e2,2,e2=,false,e2,1.00,典:e28 遭:c-e 曹:-e2
 518,𡈼,428.570,0.000,17,0,,0,,false,,,庭:04/ 艇:d4 挺:j4/
 519,洛,427.077,0.000,1,0,3so,3,3so,false,,,落:h3s
-520,迶,426.860,0.000,1,0,,0,,false,,,随:'c
+520,迶,426.860,0.000,1,0,cr9,3,cr9,false,,,随:'c
 521,亾,425.795,0.000,26,0,,0,,false,,,喝:oe 揭:jeg 歇:egv
 522,匃,425.780,0.000,25,0,,0,,false,,,喝:oe 揭:jeg 歇:egv
 523,曷,425.036,45.157,24,3,egva,4,egva,false,egva,1.00,喝:oe 揭:jeg 歇:egv
@@ -538,7 +538,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 537,君,399.625,389.532,9,4,pxo,3,pxo,false,pxo,1.00,群:px 郡:pxo' 窘:u8px
 538,𠂢,397.356,0.005,4,1,,0,,false,,,派:3s 哌:os/ 脈:9s/
 539,军,392.995,0.961,12,2,n70,3,n7,false,,,挥:jn 辉:dn7 浑:3n7
-540,宓,390.468,389.625,3,2,uy/,3,uy/=,false,,,密:uy/ 蜜:uy/o 嘧:ouy
+540,宓,390.468,389.625,3,2,uy\/,4,uy\/,false,,,密:uy\ 蜜:uy\/o 嘧:ouy
 541,鬼,390.152,36.470,31,13,/c,2,/c,false,/c,1.00,魔:md/c 魂:2q/ 魏:\z/
 542,公,386.215,56.542,25,6,8q,2,8q,false,8q,1.00,松:m8q 滚:32l 讼:i8q
 543,禹,385.724,0.000,7,0,/onq,4,/o,false,,,属:p/ 嘱:op/ 瞩:bp/
@@ -592,7 +592,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 591,𠂤,308.454,5.633,17,2,,0,,false,,,追:c/ 薛:h/i 孽:h/ip
 592,龙,307.751,153.098,20,7,xd,2,xd,true,xd,1.00,袭:xd2 庞:0x 笼:fx
 593,享,306.289,259.954,23,7,vd-,3,vd-,false,vd-,1.00,熟:vd 敦:vd-f 郭:vd-'
-594,急,303.374,0.000,3,0,gp-y,4,gp-,false,,,隐:'g 稳:\gp 瘾:='
+594,急,303.374,0.000,3,0,gp-y\,5,gp-,false,,,隐:'g 稳:\gp 瘾:='
 595,爰,301.849,0.010,12,1,/y-x4,5,/y-,false,,,缓:l/y 援:j/y- 暖:e/
 596,出,299.560,6.310,20,2,uiu,3,u,false,,,础:dui 屈:pu 掘:jpu
 597,术,299.550,0.000,7,0,m\,2,m\,false,,,述:cm\ 術:/a2im 秫:\m
@@ -615,7 +615,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 614,间,275.896,0.000,3,0,ue,2,ue,false,,,简:fue 涧:3ue 锏:vue
 615,𢆶,275.271,0.000,25,0,vq2,3,vq2,true,,,慈:hvq 幽:iuv 磁:dhv
 616,㚘,274.067,138.829,6,3,,0,,false,2a2,1.00,替:2a2e 潜:32a 撵:j2a2
-617,氾,274.067,0.000,1,0,3w,2,3w=,false,,,范:h3w
+617,氾,274.067,0.000,1,0,3wT,3,3w=T,false,,,范:h3w
 618,卓,273.431,0.000,9,0,fe0,3,fe0,false,,,掉:jf 罩:nhf 绰:lf
 619,或,272.899,61.131,8,1,7ao-,4,7a,false,,,域:t7 惑:7ao 阈:u7a
 620,寅,272.305,0.000,3,0,u-6d8,5,u-6,false,,,演:3u 夤:wu 縯:du-6
@@ -708,7 +708,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 707,毌,183.004,74.226,7,2,,0,,false,,,惯:yw 贯:w0 掼:jw
 708,兼,182.704,30.346,22,2,hph8,4,hp,false,,,廉:0hp 嫌:zhp 歉:hph
 709,百,180.642,0.000,9,0,re,2,re,false,,,缩:lu 宿:uar 陌:'r
-710,昏,179.599,0.000,5,0,/v7e,4,/v7e,false,,,婚:z/ 阍:u/v 睧:b/v7
+710,昏,179.599,0.000,5,0,/v7e,4,/v7e,false,,,婚:z/ 阍:u/v 睧:b/v7e
 711,夗,179.020,61.978,21,4,,0,,false,ww,1.00,怨:wwy 碗:duw 宛:uww
 712,巟,178.570,0.000,3,0,,0,,false,,,荒:h2v 慌:yh2 谎:ih2v
 713,并,178.369,53.544,19,1,hh,2,hh,false,,,"瓶:d""d 拼:jhh 屏:phh"
@@ -727,7 +727,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 726,兹,164.875,74.980,9,3,hvq2,4,hvq2,false,hvq2,1.00,慈:hvq 磁:dhv 滋:3hv
 727,孚,164.565,45.854,11,2,/yvi-,5,/yvi,false,,,浮:3/y 乳:/yv 俘:a/y
 728,ユ,161.718,41.689,11,1,p,1,p=,true,,,纽:lp0 扭:jp0 丑:Op0
-729,臽,159.950,0.010,10,1,,0,,false,,,陷:'ge 焰:dge 阎:ug
+729,臽,159.950,0.010,10,1,ged,3,ged=,false,,,陷:'ge 焰:dge 阎:ug
 730,昆,159.806,0.016,14,1,e77,3,e77,false,,,混:3e7 棍:me7 琨:1e
 731,觜,158.989,0.000,1,0,ff7gnt,6,ff7g,false,,,嘴:off
 732,复,158.932,0.000,9,0,fes,3,fe,false,,,腹:9fe 履:p/a 覆:-d/
@@ -872,7 +872,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 871,登,79.823,15.111,15,2,vija-oh,7,vij,false,,,瞪:bv 凳:vija- 澄:3vi
 872,肙,79.642,9.137,10,1,o9,2,o9=,false,,,捐:jo9 绢:lo9 娟:zo9
 873,散,79.533,0.000,4,0,h-9fx,5,h-9,false,,,撒:jh- 霰:4dh- 馓:dh-9
-874,耤,79.451,0.000,2,0,,0,,false,,,籍:f2m 藉:h2m
+874,耤,79.451,0.000,2,0,2mh-e,5,2mh-,false,,,籍:f2m 藉:h2m
 875,保,79.156,71.043,5,3,aom,3,ao,false,aom,1.00,堡:aom 褒:2laa 葆:hao
 876,肃,79.006,0.000,5,0,p0/i8,5,p0/,true,,,萧:hp0 啸:op0 潇:3hp
 877,金,78.846,3.468,25,2,v,1,v=,true,,,鉴:2f\v 鑫:v3= 鋆:tg2
@@ -892,7 +892,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 891,臿,72.903,0.233,4,1,/0ed,4,/0ed,false,,,插:j/0 锸:v/0e 歃:/0e
 892,亶,72.324,41.813,15,4,,0,,false,26oe-,1.00,颤:26 擅:j26 檀:m26
 893,𫥞,71.234,0.000,1,0,,0,,false,,,佩:a`
-894,慧,71.053,0.000,1,0,3i2v2y,6,3i2,false,,,愤:y0
+894,慧,71.053,0.000,1,0,3i2v2y\,7,3i2,false,,,愤:y0
 895,彦,70.924,66.350,4,2,"""//3",4,"""//3",false,,,"颜:""// 谚:i"" 顔:""//T"
 896,戒,70.676,0.000,3,0,7ah,3,7ah,false,,,械:m7 诫:i7a 誡:i7aT
 897,夸,70.639,1.178,15,6,k2s,3,k2,false,k2s,1.00,跨:ddk 垮:tk 挎:jk2
@@ -929,12 +929,12 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 928,𱅑,58.619,0.000,1,0,,0,,false,,,腾:982
 929,容,58.407,0.000,8,0,u8ao,4,u8a,false,,,溶:3u8 蓉:hu8 熔:8au
 930,盾,57.942,0.010,5,1,s0b,3,s0b,false,,,循:/as 遁:cs0 輴:70s0T
-931,翏,57.932,7.437,16,3,,0,,false,1da/3,1.00,谬:i1d 廖:01 寥:u1d
+931,翏,57.932,7.437,16,3,1da/3,5,1da/3,false,1da/3,1.00,谬:i1d 廖:01 寥:u1d
 932,般,57.585,4.532,4,2,2d`4,4,2d`,false,,,搬:j2d 磐:2d`4 瘢:=2
-933,孙,57.239,0.000,3,0,vi-y,4,dy,false,,,逊:cvi 荪:hvi- 狲:kvi
+933,孙,57.239,0.000,3,0,vi-y,4,dy,false,,,逊:cvi 荪:hvi-y 狲:kvi
 934,糹,57.224,56.965,203,192,l,1,l_T,true,l,1.00,缝:dc 變:lilT 結:lcT
 935,𤴔,56.330,41.865,2,1,,0,,false,,,疏:d2q 蔬:hvf
-936,总,56.149,0.000,2,0,8oy,3,8o,false,,,聪:d8o 縂:l8oT
+936,总,56.149,0.000,2,0,8oy\,4,8o,false,,,聪:d8o 縂:l8oT
 937,务,56.128,0.000,2,0,s`,2,s`,false,,,雾:4ds 霧:4dsds
 938,末,55.740,0.000,7,0,-md,3,-md,true,,,抹:j-m 沫:3-m 茉:h-m
 939,活,55.456,0.000,2,0,3id,3,3i,false,,,阔:u3id 闊:u3idT
@@ -1005,8 +1005,8 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1004,粦,40.873,0.036,13,1,8mw0v,5,8mw0v,false,,,麟:7d8 鳞:gd8 磷:ro8
 1005,隽,40.816,0.000,3,0,a21s/,5,a21s,false,,,携:ja21 镌:va21s 鎸:va21sT
 1006,𭔰,40.423,0.000,3,0,-oh0\,5,-oh0\,true,,,厨:r-o 橱:mr- 蹰:ddr-
-1007,沙,40.020,8.362,12,5,3i8/,4,3i8,false,3i8/,1.00,莎:h3i 鲨:3i8/ 娑:3i8/z
-1008,豙,39.746,39.720,2,1,,0,,false,,,"毅:""l 藙:h""l"
+1007,沙,40.020,8.362,12,5,3y/,3,3y/,false,3y/,1.00,莎:h3y 鲨:3y/g 娑:3y/z
+1008,豙,39.746,39.720,2,1,"""l3i",4,"""l3i",false,,,"毅:""l 藙:h""l"
 1009,汒,39.581,0.000,1,0,,0,,false,,,茫:h32
 1010,咢,39.183,14.925,13,5,,0,,false,oo2s,1.00,愕:yo 鄂:oo2 鳄:doo
 1011,如,38.821,33.059,7,3,zo,2,zo,false,zo,1.00,恕:zoy 絮:zol 茹:hzo
@@ -1014,7 +1014,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1013,𡗞,38.175,0.000,8,0,,0,,false,,,溪:3/yv 奚:/yvq 蹊:d/yvq
 1014,旋,37.994,0.000,5,0,cfvfa,5,cfv,false,,,璇:1c 漩:3cf 镟:vcfv
 1015,攸,37.963,34.268,7,4,aifx,4,aifx,false,aifx,1.00,悠:aif 筱:fai 莜:hai
-1016,息,37.860,0.000,4,0,/by,3,/by,false,,,媳:z/b 熄:d/b 螅:d/by
+1016,息,37.860,0.000,4,0,/by\,4,/by,false,,,媳:z/b 熄:d/b 螅:d/by
 1017,名,37.643,0.000,6,0,wo,2,wo,false,,,铭:vwo 茗:hwo 酩:dwo
 1018,𦐇,37.415,0.000,10,0,,0,,false,,,塌:te1 榻:me1 蹋:de1
 1019,鹿,37.147,22.403,41,25,7d,2,7d,true,7d,1.00,麟:7d8 麓:mm7 漉:37d
@@ -1026,9 +1026,9 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1025,赖,36.578,0.000,5,0,mogb8,5,dgb,false,,,懒:ym 籁:fmog 濑:3mog
 1026,属,36.547,0.000,2,0,p/onq,5,p/,false,,,嘱:op/ 瞩:bp/
 1027,皆,36.294,0.000,11,0,77/e,4,77/,false,,,谐:i77 楷:m77 揩:j77/
-1028,感,36.242,0.000,5,0,rd-oy,5,rd,false,,,憾:yrd 撼:jrd 鳡:drd-
+1028,感,36.242,0.000,5,0,rd-oy\,6,rd,false,,,憾:yrd 撼:jrd 鳡:drd-
 1029,师,36.154,0.000,3,0,8-ni,4,8-n,false,,,狮:k8 筛:f8 蛳:d8-n
-1030,恩,36.020,0.000,3,0,6ky,3,6ky,false,,,嗯:o6ky 摁:j6k 蒽:h6ky
+1030,恩,36.020,0.000,3,0,6ky\,4,6ky,false,,,嗯:o6ky 摁:j6k 蒽:h6ky
 1031,奏,35.917,0.000,6,0,3/\-k,5,3/\-,false,,,凑:23 揍:j3/ 辏:703
 1032,虎,35.607,21.638,16,2,fdl,3,fdl,false,,,彪:fdl/ 唬:ofdl 饕:o-s
 1033,庶,34.966,0.708,6,1,0h-y\,5,0h-y,false,,,遮:c0h 蔗:h0h 鹧:0h-y\
@@ -1054,27 +1054,27 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1053,舜,31.627,0.000,2,0,/ynw0v,6,/ynw,false,,,瞬:b/y 蕣:h/yn
 1054,春,31.508,28.640,5,1,3/\e,4,3/\,false,,,蠢:3/\e 椿:m3/\ 蝽:od3/
 1055,夊,31.121,0.000,9,0,s,1,s=,true,,,後:dvq 麴:dg8m 麥:maas
-1056,豖,31.007,0.000,6,0,,0,,false,,,冢:ny 琢:1yd 啄:oyd
+1056,豖,31.007,0.000,6,0,yd\,3,yd\,false,,,冢:ny 琢:1yd 啄:oyd
 1057,匍,30.713,0.000,1,0,g0\9,4,g0,false,,,葡:hg0
 1058,匊,30.594,0.000,7,0,,0,,false,,,菊:hg8 鞠:dg8 掬:jg8
 1059,孔,30.558,0.000,2,0,vi7,3,vi7,false,,,吼:ovi 芤:hvi7
-1060,甹,30.516,0.000,5,0,,0,,false,,,聘:'d6 骋:w-6d 娉:z6d
+1060,甹,30.516,0.000,5,0,,0,,false,,,聘:'d6 骋:d6d-s 娉:z6d
 1061,宜,30.501,0.000,1,0,u9-,3,u9,false,,,谊:iu9
 1062,劳,29.958,0.000,7,0,hn`,3,hn`,false,,,捞:jhn 唠:ohn 涝:3hn
 1063,览,29.917,0.000,3,0,2ful,4,2fu,false,,,揽:j2f 缆:l2f 榄:m2fu
-1064,率,29.736,0.000,4,0,2vq880,6,2vq,false,,,摔:j2v 蟀:d2vq8 膟:92vq
+1064,率,29.736,0.000,4,0,2vq880,6,2vq,false,,,摔:j2v 蟀:d2vq8 膟:92vq8
 1065,珀,29.720,29.720,1,1,1/e,3,1/e=,false,,,碧:1/e
 1066,新,29.669,0.000,1,0,"""msr",4,"""m",false,,,"薪:h"""
 1067,彭,29.591,0.202,5,1,cdh/3,5,cdh/,false,,,膨:9cd 澎:3cdh 嘭:ocd
 1068,泙,29.178,0.000,1,0,,0,,false,,,萍:h3j
-1069,掌,29.147,0.000,2,0,yno/j,5,yno/,false,,,撑:jyn 鐣:vyno
+1069,掌,29.147,0.000,2,0,yno/j,5,yno/,false,,,撑:jyn 鐣:vyno/
 1070,𫂱,28.702,0.000,3,0,,0,,false,,,渊:3/8m 粛:p0/8 簘:fp0/8
 1071,詹,28.682,0.000,13,0,gr8i,4,gr8,false,,,瞻:bgr 檐:mgr 赡:b8gr
 1072,単,28.630,0.000,1,0,,0,,false,,,禅:5y
 1073,𠂔,28.516,0.000,3,0,,0,,false,,,姊:z/s 笫:f/s 秭:\/s
 1074,滕,28.511,0.000,2,0,982ai2a,7,982a,false,,,藤:h98 籐:f98
 1075,袁,28.485,0.000,6,0,tola,4,to,false,,,猿:kto 辕:70t 遠:cto
-1076,段,28.310,0.000,7,0,i22`4,5,d`,false,,,锻:vi2 缎:li2 椴:mi
+1076,段,28.310,0.000,7,0,i22`4,5,d`,false,,,锻:vi2 缎:li 椴:mi
 1077,华,27.968,0.000,6,0,a70,3,a70,false,,,哗:oa7 桦:ma7 晔:ea
 1078,棥,27.627,27.627,3,3,,0,,false,mxxmk,1.00,攀:mxx 樊:mxxm 蠜:mxxmk
 1079,系,27.514,0.000,10,0,/l,2,/l,false,,,徽:/ai 鲧:d/l 繇:/yf0
@@ -1082,7 +1082,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1081,乌,27.235,0.786,4,1,/vs-,4,/vs,false,,,呜:o/v 坞:t/vs 钨:v/vs
 1082,夏,27.188,0.000,2,0,-/bs,4,-/,false,,,厦:r-/ 嗄:o-/b
 1083,垂,27.157,0.016,11,1,/-ht,4,/05,true,,,锤:v/0 唾:o/05 捶:j/05
-1084,思,27.152,0.000,13,0,6y,2,6y,false,,,惫:s6y 腮:96 崽:iu6
+1084,思,27.152,0.000,13,0,6y\,3,6y,false,,,惫:s6y 腮:96 崽:iu6
 1085,男,27.023,0.377,5,1,6`,2,6`,false,,,舅:ed6 甥:d6` 嬲:6`z
 1086,泉,27.007,0.000,5,0,/eiva,5,/ei,false,,,腺:9/e 線:d/ei 鳈:d/eiv
 1087,便,26.919,0.000,4,0,a-ex,4,a-e,false,,,鞭:hda 缏:la- 箯:fa-e
@@ -1117,7 +1117,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1116,㸚,22.697,0.000,10,0,,0,,false,,,爽:kx 騻:dkx 穪:\-8
 1117,阁,22.527,0.000,1,0,Ouso,4,Ous,false,,,搁:jus
 1118,𰀂,22.242,0.000,3,0,,0,,false,,,虐:fdp 谑:ifd 疟:=p-
-1119,陏,22.108,15.385,2,1,,0,,false,,,堕:'r9 椭:m'
+1119,陏,22.108,15.385,2,1,'r9,3,'r9=,false,,,堕:'r9 椭:m'
 1120,定,22.077,0.000,8,0,u-fa,4,u-,false,,,绽:lu- 淀:3u-f 锭:vu-
 1121,𠣜,22.005,0.000,13,0,,0,,false,,,蜀:nhg 镯:vnhg 蠲:dnh
 1122,欶,21.705,0.000,6,0,,0,,false,,,嗽:omog 漱:3mo 簌:fmo
@@ -1186,7 +1186,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1185,觉,15.100,0.000,1,0,ynnl,4,ynn,false,,,搅:jynn
 1186,幼,14.816,0.005,8,1,vq`,3,vq`,false,,,黝:dvq` 拗:jvq 坳:tvq
 1187,写,14.553,0.000,1,0,n-s-,4,n-s,false,,,泻:3n-s
-1188,炭,14.527,0.000,2,0,iur8a,5,iur8,false,,,碳:diur 羰:hji
+1188,炭,14.527,0.000,2,0,iur8a,5,iur8,false,,,碳:roi 羰:hji
 1189,疏,14.465,0.000,1,0,vff2qy,6,d2q,false,,,蔬:hvf
 1190,善,14.320,0.780,6,1,hjho,4,hj,false,,,膳:9hj 缮:lh 蟮:dhjh
 1191,爵,14.227,0.000,3,0,/ynhvp-\0\,10,/ynh,false,,,嚼:o/y 爝:8a/y 穱:\/ynh
@@ -1227,7 +1227,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1226,戛,11.922,0.000,1,0,-/b7a,5,-/b,false,,,嘎:o-/
 1227,㇅,11.855,0.000,5,0,,0,,false,,,凹:uv- 兕:uv-i 臇:9a21i
 1228,兂,11.855,0.021,4,1,7l,2,7l=,true,,,僭:a7l 簪:f7l 谮:i7l
-1229,眇,11.829,0.000,3,0,bi8/,4,bi,false,,,渺:3bi 缈:lbi 緲:dbi
+1229,眇,11.829,0.000,3,0,by/,3,by/,false,,,渺:3by 缈:lby 緲:dby
 1230,㇎,11.819,0.000,1,0,,0,,false,,,凸:i-iv
 1231,历,11.726,0.000,8,0,r`,2,r`,false,,,雳:4dr` 沥:3r` 枥:mr`
 1232,匆,11.545,0.000,4,0,g//\,4,g//,false,,,葱:hg/ 偬:ag/ 茐:hg//\
@@ -1238,7 +1238,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1237,野,11.121,11.121,1,1,6tqvi,5,6tq,false,,,墅:6tqv
 1238,郭,11.075,0.000,2,0,vd-',4,vd-',false,,,廓:0vd 霩:4dv
 1239,癸,10.992,0.000,7,0,vija-k,6,vijsk,false,,,葵:hvij 睽:bvi 揆:jvij
-1240,恣,10.780,0.000,1,0,2gay,4,2gay,false,,,懿:d2g
+1240,恣,10.780,0.000,1,0,2gay\,5,2gay,false,,,懿:d2g
 1241,闲,10.713,0.202,3,1,Oum,3,Ou,false,,,娴:zum 痫:=u 鹇:um/
 1242,审,10.553,0.000,3,0,ueid,4,uei,false,,,婶:zue 渖:3uei 谉:iuei
 1243,𱁈,10.486,0.000,6,0,,0,,false,,,雍:2w/ 臃:92w 饔:2w/a
@@ -1247,7 +1247,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1246,贱,10.434,0.000,1,0,b87a-,5,b87a-,false,,,溅:3b8
 1247,闵,10.181,0.000,1,0,u2x,3,u2x,false,,,悯:yu
 1248,龱,10.155,0.000,9,0,,0,,false,,,卤:f6x 媲:z/6 蓖:h/6
-1249,惠,10.036,0.000,6,0,-eid-\y,7,-ei,false,,,穗:\- 蕙:h-ei 蟪:d-ei
+1249,惠,10.036,0.000,6,0,-eid-\y\,8,-ei,false,,,穗:\- 蕙:h-ei 蟪:d-ei
 1250,秦,10.036,0.000,6,0,3/\\,4,3/\\,false,,,臻:d3 榛:m3/\\ 嗪:o3/
 1251,后,10.026,0.016,6,1,s-o,3,s-,false,,,垢:ts- 逅:cs- 诟:is-
 1252,弁,9.974,0.000,2,0,qh,2,qh,false,,,拚:jqh 笲:fqh
@@ -1263,7 +1263,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1262,展,9.416,0.000,5,0,ph7\/,5,ph,false,,,辗:70p 碾:dph7 輾:70pT
 1263,频,9.204,1.096,2,1,ff/i/rb8,8,ff/i,false,,,濒:3ff/ 颦:ff/i/
 1264,𣦵,9.183,9.183,2,2,fn-,3,fn-=,true,,,睿:fn- 壑:fn-8
-1265,岁,9.178,0.475,4,2,iuw,3,iuw,false,,,秽:\iu 刿:iuw8 翙:iuw1
+1265,岁,9.178,0.475,4,2,iuw,3,iuw,false,,,秽:\i 刿:iuw8 翙:iuw1
 1266,於,9.039,0.000,4,0,ca\\,4,ca\,false,,,淤:3ca 瘀:=c 阏:uca
 1267,扇,8.858,0.000,4,0,\p1d,4,\p1,false,,,煽:8a\p 䥇:v\pT 骟:d\p1d
 1268,瞿,8.853,0.858,12,2,bba21,5,bb,false,,,攫:jb 衢:/a2ib 蠼:db
@@ -1281,7 +1281,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1280,夲,8.150,0.000,5,0,,0,,false,,,皋:/ek 翱:/ek0 嗥:o/ek
 1281,蚩,8.129,0.000,2,0,ui-od,5,ui-,false,,,嗤:oui 媸:zui
 1282,𡇒,8.124,0.000,1,0,,0,,false,,,粤:/6
-1283,常,8.005,0.000,1,0,ynoni,5,yno,false,,,嫦:zy
+1283,常,8.005,0.000,1,0,ynoni,5,yno,false,,,嫦:zyn
 1284,爱,7.865,0.000,4,0,/ynx4,5,/yn,false,,,暧:e/y 嗳:o/yn 嫒:z/yn
 1285,守,7.824,0.000,1,0,u0\,3,u0,false,,,狩:ku
 1286,遂,7.752,0.000,8,0,c8yd,4,c8y,false,,,隧:'c8 燧:8ac 繸:lc8T
@@ -1292,14 +1292,14 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1291,魏,7.674,0.000,1,0,\z/c,4,\z/,false,,,巍:iu\
 1292,谒,7.664,0.000,2,0,iegva,5,ieg,false,,,蔼:hi 霭:4die
 1293,路,7.659,1.793,6,2,ddso,4,d=,false,,,璐:j-d 潞:3dd 鹭:ddso
-1294,念,7.617,0.000,7,0,a\vy,4,a\vy,false,,,捻:ja\ 鲶:gda 稔:\a\
-1295,忽,7.571,0.000,3,0,g//y,4,g/,false,,,惚:yg/ 唿:og// 锪:vg/
+1294,念,7.617,0.000,7,0,a\vy\,5,a\vy,false,,,捻:ja\ 鲶:gda 稔:\a\
+1295,忽,7.571,0.000,3,0,g//y\,5,g/,false,,,惚:yg/ 唿:og// 锪:vg/
 1296,萧,7.530,0.000,1,0,hp0/i8,6,hp0,false,,,潇:3hp
 1297,肴,7.478,0.000,3,0,xr9,3,xr,false,,,淆:3x 崤:dxr 餚:gixT
-1298,意,7.462,0.000,6,0,"""ey",3,"""e",false,,,"臆:9"" 噫:o"" 薏:h""e"
+1298,意,7.462,0.000,6,0,"""ey\",4,"""e",false,,,"臆:9"" 噫:o"" 薏:h""e"
 1299,廉,7.364,0.000,6,0,0hph8,5,0hp,false,,,镰:v0h 濂:30hp 臁:90h
 1300,筮,7.333,0.000,1,0,f5aa,4,f5a,false,,,噬:of5
-1301,虑,7.313,0.000,2,0,fdy,3,fd,false,,,滤:3fd 摅:jfdy
+1301,虑,7.313,0.000,2,0,fdy\,4,fd,false,,,滤:3fd 摅:jfdy
 1302,贡,7.251,0.000,2,0,5b8,3,5b,false,,,"赣:ds5 戆:""e0s5"
 1303,晃,7.251,0.000,1,0,ey-l,4,ey,false,,,幌:dey
 1304,典,7.240,0.062,4,2,e28,3,e28,false,,,碘:de2 腆:9e2 觍:e28n
@@ -1307,8 +1307,8 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1306,罔,7.194,0.000,6,0,nh2v,4,nh2,false,,,惘:ynh2 魍:/cn 網:lnhT
 1307,焉,7.173,0.734,3,1,-ffs-y\,7,-ff,false,,,嫣:z-f 蔫:h-f 鄢:-ffs
 1308,卵,7.147,7.147,1,1,/v/\q\,6,dq\,false,,,孵:d/yv
-1309,隐,7.126,0.000,1,0,'gp-y,5,'g,false,,,瘾:='
-1310,惢,7.101,0.000,2,0,,0,,false,,,蕊:hy3 蘂:hy3m
+1309,隐,7.126,0.000,1,0,'gp-y\,6,'g,false,,,瘾:='
+1310,惢,7.101,0.000,2,0,,0,,false,,,蕊:hy\ 蘂:hy\3
 1311,弱,7.028,0.010,5,1,ps22,4,dps,false,,,溺:3ps2 搦:jps 蒻:hps2
 1312,姑,6.920,0.000,1,0,z0o,3,z0,false,,,菇:hz0
 1313,海,6.853,0.000,1,0,3f'-i,5,3f,false,,,嗨:o3f
@@ -1345,7 +1345,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1344,蜀,5.426,0.016,12,1,nhgod,5,nhg,false,,,镯:vnhg 蠲:dnh 躅:ddnh
 1345,睪,5.400,0.000,7,0,nht8j,5,nht8,false,,,睾:/nht 釋:/8mn 譯:inhtT
 1346,严,5.302,0.000,2,0,-h2r,4,-h2,false,,,俨:a-h 酽:d-h2
-1347,契,5.282,0.000,8,0,3ipk,4,3ip,false,,,楔:m3i 锲:v3i 葜:h3ip
+1347,契,5.282,0.000,8,0,3ipk,4,3ip,false,,,楔:m3i 锲:v3i 葜:h3i
 1348,鲜,5.230,0.000,2,0,gdhj,4,dh,false,,,癣:=gd 藓:hgd
 1349,磨,5.214,0.000,3,0,mdro,4,mdr,false,,,蘑:hm 耱:2mm 饝:dmdr
 1350,丽,5.178,1.504,9,3,-nu\,4,-nu,false,-nu\,1.00,俪:a-nu 骊:w-- 郦:-nu\
@@ -1353,9 +1353,9 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1352,助,5.085,0.000,3,0,9-`,3,9-`,false,,,锄:v9- 鋤:v9-T 耡:2m9
 1353,叹,5.064,0.000,2,0,o4,2,o4,false,,,亟:vio 殛:-wv
 1354,囟,5.049,0.000,6,0,/6x,3,/6x,false,,,媲:z/6 蓖:h/6 篦:f/6
-1355,豦,5.008,0.000,7,0,,0,,false,,,遽:cfd 噱:ofdy 醵:dfdy
+1355,豦,5.008,0.000,7,0,fdyd,4,fdyd,false,,,遽:cfd 噱:ofdy 醵:dfdy
 1356,耴,5.002,0.000,2,0,'dv,3,'dv=,false,,,辄:70' 輒:70'T
-1357,季,4.997,0.000,2,0,\vi-,4,\vi,false,,,悸:y\ 鯚:d\v
+1357,季,4.997,0.000,2,0,\vi-,4,\vi,false,,,悸:y\v 鯚:d\v
 1358,𣎆,4.971,1.685,3,2,,0,,false,,,瀛:32v 嬴:2vo9 贏:2vo9`
 1359,制,4.899,4.899,2,2,f0n8,4,d8,false,,,掣:f0n8 製:f0n82
 1360,含,4.873,2.501,5,2,a\vo,4,a\vo,false,,,颔:a\vor 晗:ea\ 焓:8aa\
@@ -1363,7 +1363,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1362,𤿺,4.842,0.000,1,0,,0,,false,,,簸:fh3
 1363,豊,4.827,0.021,9,2,e2-oh,5,e2-oh,false,,,體:nde 澧:3e2 醴:lde2
 1364,囊,4.822,0.000,3,0,-oinoo-h-la,11,-oi,false,,,囔:o-o 馕:d-oi 攮:1oi
-1365,悉,4.775,0.000,3,0,/8my,4,/8my,false,,,蟋:d/8m 窸:u8/8 鏭:v/8m
+1365,悉,4.775,0.000,3,0,/8my\,5,/8my,false,,,蟋:d/8m 窸:u8/8 鏭:v/8m
 1366,𣬉,4.744,0.000,5,0,,0,,false,,,媲:z/6 蓖:h/6 篦:f/6
 1367,均,4.723,3.199,2,1,tg2,3,tg,false,,,鋆:tg2 筠:ftg
 1368,鼻,4.713,3.716,6,4,/b6h,4,/b6,false,/b6h,1.00,鼾:/b6h 擤:j/b 濞:3/b6
@@ -1421,7 +1421,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1420,冀,3.488,0.000,2,0,j76h-8,6,j76,false,,,骥:dj7 驥:w-jT
 1421,昱,3.483,0.000,1,0,"e""",2,"e""=",false,,,"煜:de"""
 1422,泰,3.473,0.000,1,0,3/\i2a,6,3/\i,false,,,傣:a3/
-1423,鍂,3.462,0.000,1,0,,0,,false,,,鑫:v3=
+1423,鍂,3.462,0.000,1,0,vv,2,vv=,false,,,鑫:v3=
 1424,休,3.431,0.346,7,2,am,2,am=,false,,,咻:oam 庥:0am 鸺:am/
 1425,刷,3.364,0.000,2,0,pni8,4,pn,false,,,唰:opn 涮:3pn
 1426,䜭,3.323,3.323,1,1,,0,,false,,,壑:fn-8
@@ -1448,7 +1448,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1447,卞,2.801,0.000,5,0,2f,2,2f=,false,,,汴:32f= 苄:h2f= 忭:y2f
 1448,否,2.723,0.000,1,0,ri\o,4,ri,false,,,痞:=ri
 1449,科,2.656,0.000,1,0,\\\0,4,\\\,false,,,蝌:d\\\
-1450,志,2.636,0.005,4,1,0-y,3,0-y,false,,,痣:=0- 誌:d0-y 鋕:v0-y
+1450,志,2.636,0.005,4,1,0-y\,4,0-y,false,,,痣:=0- 誌:d0-y 鋕:v0-y
 1451,昫,2.625,2.625,1,1,,0,,false,,,煦:egoy
 1452,四,2.610,0.000,2,0,6l,2,6l,true,,,泗:36l 驷:w-6
 1453,𠁤,2.599,0.000,1,0,,0,,false,,,醺:d/-i
@@ -1482,14 +1482,14 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1481,夒,2.067,0.000,1,0,,0,,false,,,夔:8-f
 1482,楙,2.031,2.031,1,1,,0,,false,,,懋:mms
 1483,隻,2.015,0.000,13,0,a214,4,a214,false,,,蠖:dha2 鹱:/dh 镬:vha
-1484,蒦,2.015,0.036,13,1,,0,,false,,,蠖:dha2 鹱:/dh 镬:vha
+1484,蒦,2.015,0.036,13,1,ha214,5,ha214,false,,,蠖:dha2 鹱:/dh 镬:vha
 1485,霜,1.984,0.005,3,1,4dmb,4,4dm,false,,,孀:z4d 鸘:4dmbT 驦:d4dm
 1486,泊,1.979,0.000,1,0,3/e,3,3/e=,false,,,箔:f3/
 1487,晋,1.974,0.868,3,2,-8he,4,-8he,false,,,缙:l-8 戬:-8he7 鄑:-8he'
 1488,𲂻,1.964,1.959,2,1,,0,,false,,,罂:b82f 赑:b83=
 1489,矩,1.953,1.953,1,1,fk5p,4,d5p,false,,,榘:fk5p
 1490,幾,1.943,0.000,6,0,7avq2a,6,7av,false,,,畿:vjv 饑:givqT 鐖:vvq
-1491,党,1.938,0.000,3,0,ynol,4,ynol,false,,,傥:ayno 谠:iyn 鎲:vynol
+1491,党,1.938,0.000,3,0,ynol,4,ynol,false,,,傥:ayno 谠:iyn 鎲:vynolT
 1492,毕,1.876,0.000,4,0,770,3,770,false,,,跸:d770 哔:o770 荜:h77
 1493,弘,1.871,0.000,2,0,psq,3,psq,false,,,泓:3psq 紭:dpsq
 1494,栾,1.866,0.000,1,0,2/i8m,5,2/i8m,false,,,滦:32/i
@@ -1525,7 +1525,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1524,荣,1.499,0.000,2,0,hnm,3,hnm,false,,,嵘:dhnm 蝾:odhnm
 1525,韱,1.488,0.000,4,0,7a3zd-,6,7a3,false,,,谶:i7a3 籤:f7a3 纖:d7a3
 1526,沝,1.488,0.000,1,0,,0,,false,,,淼:iva3
-1527,盧,1.483,0.160,8,1,fd6nh,5,fd6n,false,,,胪:9fd 顱:fd6 蘆:hfd
+1527,盧,1.483,0.160,8,1,fd6nh,5,fd6nh,false,,,胪:9fd 顱:fd6 蘆:hfd
 1528,举,1.442,0.000,1,0,y-8j,4,y-8j,false,,,榉:my-
 1529,莹,1.421,0.000,1,0,hn1\,4,hn1,false,,,滢:3hn1
 1530,粲,1.411,0.000,1,0,-w48m,5,-w48,false,,,璨:1-w
@@ -1571,7 +1571,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1570,猪,0.961,0.300,2,1,kt/e,4,kt,false,,,潴:3kt 橥:kt/
 1571,焱,0.951,0.000,1,0,8a3,3,8a3,false,,,飚:`x8
 1572,𫹍,0.951,0.000,1,0,,0,,false,,,屐:p//
-1573,萠,0.946,0.946,1,1,,0,,false,,,蒯:h99
+1573,萠,0.946,0.946,1,1,h99,3,h99=,false,,,蒯:h99
 1574,𠤏,0.946,0.946,1,1,,0,,false,,,鸨:70/d
 1575,转,0.941,0.000,1,0,70jr2\,6,dj,false,,,啭:o70
 1576,灵,0.935,0.000,1,0,p-8a,4,p-,false,,,棂:mp-8
@@ -1579,7 +1579,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1578,戾,0.920,0.000,4,0,\pkd,4,\pk,false,,,唳:o\p 捩:j\pk 綟:l\pT
 1579,颢,0.920,0.000,1,0,e2oyrb8,7,e2oyr,false,,,灏:3e2o
 1580,買,0.910,0.000,10,0,nhb8,4,nhb,false,,,續:l0-T 讀:i0-T 藚:h0-
-1581,恝,0.910,0.000,1,0,3ipy,4,3ipy,false,,,瘛:=3
+1581,恝,0.910,0.000,1,0,3ipy\,5,3ipy,false,,,瘛:=3
 1582,𠩺,0.889,0.889,2,2,,0,,false,,,嫠:-mf 釐:-mfx
 1583,敞,0.884,0.884,1,1,ynofx,5,ynof,false,,,氅:ynofx
 1584,鹵,0.873,0.744,7,3,fnx-,4,fnxT,true,fnx-,1.00,卣:fnxT 鹼:fnx-aT 鹽:pdffT
@@ -1591,20 +1591,20 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1590,內,0.858,0.000,3,0,n/\,3,n/,false,,,肭:9n/ 納:dn/ 枘:mn/
 1591,邪,0.848,0.000,1,0,7i/',4,7i/',false,,,琊:17
 1592,雪,0.848,0.000,1,0,4dp-,4,4dp,false,,,鳕:gd4
-1593,密,0.842,0.000,1,0,uy/iu,5,uy/,false,,,嘧:ouy
+1593,密,0.842,0.000,1,0,uy\/iu,6,uy\,false,,,嘧:ouy
 1594,𢇇,0.832,0.000,2,0,,0,,false,,,關:uvqT 聯:'dv
 1595,虒,0.822,0.155,8,2,sfdl,4,sfdl,false,,,篪:fsf 鷉:sfdT 䴘:sfd
 1596,皅,0.811,0.000,1,0,,0,,false,,,葩:h/e
 1597,流,0.801,0.801,1,1,32qy,4,32q,false,,,鎏:32qy
 1598,匪,0.791,0.000,2,0,7zd,3,7z,false,,,榧:m7z 篚:f7z
 1599,睢,0.786,0.000,1,0,ba21,4,ba2,false,,,濉:3ba
-1600,衍,0.775,0.775,1,1,/a2i3,5,/a2i3,false,,,愆:/a2sy
-1601,闷,0.775,0.000,1,0,uy,2,uy=,false,,,焖:duy
+1600,衍,0.775,0.775,1,1,/a2i3,5,/a2i3,false,,,愆:/a2s\
+1601,闷,0.775,0.000,1,0,uy\,3,uy\=,false,,,焖:duy
 1602,毒,0.760,0.196,2,1,1'-i,4,1',false,,,碡:d1' 纛:1'-
 1603,边,0.744,0.000,1,0,c`,2,c`,false,,,笾:fc`
 1604,侖,0.744,0.000,5,0,a-d,3,a-d=,false,,,論:da-d 輪:70a-T 菕:ha-d
 1605,殄,0.739,0.739,1,1,-wa/3,5,-wa/3,false,,,餮:-wa/
-1606,雔,0.729,0.713,5,2,a212,4,a212,false,,,雠:a212i 雙:a2124 㩳:ja212
+1606,雔,0.729,0.713,5,2,a212,4,a212,false,,,雠:Oa 雙:a2124 㩳:ja212
 1607,沼,0.729,0.000,1,0,3po,3,3po,false,,,菬:h3po
 1608,叵,0.723,0.000,2,0,7o,2,7o=,false,,,笸:f7o 钷:v7o
 1609,粥,0.703,0.703,1,1,ps8mps,6,d8mp,false,,,鬻:ps8mp
@@ -1673,7 +1673,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1672,律,0.501,0.000,1,0,/ap3i,5,/ap,false,,,葎:h/ap
 1673,蔑,0.496,0.000,2,0,hnhrd\,6,hnh,false,,,蠛:dhnh 韈:hdhn
 1674,尌,0.496,0.000,1,0,,0,,false,,,澍:3cdh0
-1675,來,0.491,0.450,12,10,Omaa,4,Oma,false,maas,0.80,麴:dg8m 麥:maas 麨:maasi
+1675,來,0.491,0.450,12,10,Omaa,4,Oma,false,maas,0.80,麴:dg8m 麥:maas 麨:maasy
 1676,黹,0.486,0.486,3,3,8h8ni8,6,8h8ni,false,8h8ni8,1.00,黼:8h8 黻:8h8n 黺:8h8sp
 1677,羌,0.481,0.005,2,1,hjv,3,hjv,false,,,蜣:dhjv 羗:hjvq
 1678,赣,0.470,0.470,1,1,"""e0s5b8",7,ds5,false,,,"戆:""e0s5"
@@ -1690,7 +1690,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1689,㼌,0.429,0.000,2,0,,0,,false,,,窳:u8// 蓏:h//
 1690,除,0.429,0.000,2,0,'a-m,4,'a-,false,,,滁:3'a 篨:f'a
 1691,归,0.429,0.000,1,0,8p-,3,8p-,false,,,岿:iu8p
-1692,忍,0.424,0.000,1,0,p\y,3,p\y,false,,,認:ip\T
+1692,忍,0.424,0.000,1,0,p\y\,4,p\y,false,,,認:ip\T
 1693,㷉,0.424,0.000,1,0,,0,,false,,,鳚:dp2
 1694,𦥯,0.408,0.408,3,3,,0,,false,ynxx,1.00,覺:ynx 礐:ynxxr 鷽:ynxxT
 1695,繁,0.403,0.000,1,0,f'-ifxl,7,f'-,false,,,蘩:hf'
@@ -1709,13 +1709,13 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1708,𢆸,0.341,0.000,1,0,,0,,false,,,繼:dwq
 1709,齒,0.336,0.243,17,15,ud,2,ud=T,true,ud,1.00,齾:fd-T 齡:udT 齮:udkT
 1710,邛,0.336,0.000,1,0,5',2,5',false,,,筇:f5'
-1711,呂,0.326,0.310,2,1,o/o,3,o/o,false,,,膂:o/o 閭:uo/T
-1712,麥,0.320,0.320,7,7,maas,4,maas,false,maas,1.00,麴:dg8m 麨:maasi 麯:maase
+1711,呂,0.326,0.310,2,1,o/oT,4,o/oT,false,,,膂:o/o 閭:uo/T
+1712,麥,0.320,0.320,7,7,maas,4,maas,false,maas,1.00,麴:dg8m 麨:maasy 麯:maase
 1713,盆,0.320,0.000,1,0,8pnh,4,8pn,false,,,湓:38pn
 1714,媷,0.320,0.000,1,0,,0,,false,,,薅:hzr
 1715,槀,0.305,0.000,1,0,,0,,false,,,藁:h2on
 1716,𦍒,0.300,0.000,2,0,,0,,false,,,達:ckh 繨:lckT
-1717,羍,0.300,0.000,2,0,,0,,false,,,達:ckh 繨:lckT
+1717,羍,0.300,0.000,2,0,khj,3,khj,false,,,達:ckh 繨:lckT
 1718,陟,0.295,0.295,1,1,'ff/i/,6,'f,false,,,骘:'ff
 1719,羴,0.295,0.000,1,0,hj3,3,hj3,false,,,羼:phj
 1720,局,0.295,0.000,3,0,pvo,3,pvo,false,,,锔:vpv 跼:dpvo 駶:w-pvoT
@@ -1738,7 +1738,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1737,飞,0.238,0.119,1,1,va,2,va,false,,,飛:vaT
 1738,㨨,0.233,0.000,1,0,,0,,false,,,籀:fj/
 1739,黽,0.227,0.016,12,1,oev,3,oevT,true,,,鼂:e-oT 鼈:8nisvT 鼇:0-csvT
-1740,忌,0.227,0.005,2,1,pvy,3,pvy,false,,,跽:ddpv 鵋:pvy/T
+1740,忌,0.227,0.005,2,1,pvy\,4,pvy,false,,,跽:ddpv 鵋:pvy\T
 1741,甤,0.227,0.000,1,0,,0,,false,,,蕤:hyd
 1742,𫔭,0.227,0.000,1,0,,0,,false,,,锎:vu-h
 1743,仝,0.222,0.000,1,0,a5,2,a5,false,,,砼:roa5
@@ -1763,10 +1763,10 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1762,𰗣,0.165,0.165,1,1,,0,,false,,,雜:\-/
 1763,𭴘,0.160,0.160,2,2,,0,,false,,,盡:p0- 賮:p0-y
 1764,拿,0.160,0.000,1,0,a-o/j,5,a-o/,false,,,镎:va-
-1765,患,0.155,0.000,2,0,ooiy,4,ooi,false,,,漶:3oo 瞣:boo
+1765,患,0.155,0.000,2,0,ooiy\,5,ooi,false,,,漶:3oo 瞣:boo
 1766,卻,0.155,0.000,1,0,8aoq,4,8aoq,false,,,腳:98a
 1767,拔,0.150,0.000,1,0,jx4\,4,jx,false,,,菝:hjx
-1768,從,0.145,0.000,5,0,//iaafa,7,//isa,false,,,縱:d/a 蹤:d/a3 蓯:h/a3
+1768,從,0.145,0.000,5,0,//iaafa,7,//iaa,false,,,縱:d/a 蹤:d/a3 蓯:h/a3
 1769,條,0.145,0.000,4,0,aism,4,aism,false,,,篠:fais 鰷:dai 蓧:haism
 1770,幵,0.145,0.021,4,1,,0,,false,,,硏:djj 麉:jj7 銒:vjj
 1771,毚,0.145,0.026,4,1,/vo77gol\,9,/vo,false,,,纔:lgoT 酁:go7 镵:vgo7
@@ -1774,7 +1774,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1773,𠮥,0.145,0.026,4,1,,0,,false,,,纔:lgoT 酁:go7 镵:vgo7
 1774,质,0.145,0.000,2,0,s0b8,4,s0,false,,,踬:dds0 锧:vs0b
 1775,匿,0.145,0.145,1,1,7hxo,4,7h,false,,,慝:7hx
-1776,臱,0.145,0.000,1,0,,0,,false,,,邊:c/b
+1776,臱,0.145,0.000,1,0,/bu8c,5,/bu,false,,,邊:c/b
 1777,雐,0.145,0.145,1,1,,0,,false,,,虧:d2s
 1778,䏌,0.145,0.000,1,0,,0,,false,,,佾:a89
 1779,豈,0.145,0.067,3,1,iu-oh,5,iu-oh,false,,,顗:iu-o 螘:odiu 磑:roiu-
@@ -1787,7 +1787,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1786,緼,0.129,0.000,1,0,lenhT,5,lenhT,false,,,藴:hleT
 1787,贊,0.124,0.026,7,1,f2l2b8T,7,f2lT,false,,,讚:if2l2T 酇:f2l2T 纘:lf2T
 1788,浪,0.124,0.000,1,0,3\wd,4,3\w,false,,,蒗:h3\
-1789,阞,0.124,0.000,1,0,,0,,false,,,泐:3'`
+1789,阞,0.124,0.000,1,0,'`,2,'`,false,,,泐:3'`
 1790,𠃧,0.119,0.119,1,1,,0,,false,,,飛:vaT
 1791,底,0.119,0.000,1,0,0/v7\,5,0/v,false,,,菧:h0/
 1792,蒿,0.119,0.000,1,0,h2ono,5,h2o,false,,,嚆:oh2
@@ -1800,7 +1800,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1799,㿽,0.109,0.000,1,0,,0,,false,,,諡:i8-T
 1800,遺,0.109,0.000,1,0,coi-b8T,7,coT,false,,,讉:dco
 1801,貳,0.109,0.000,1,0,7\2b8T,6,7\2T,false,,,膩:97\T
-1802,穩,0.109,0.109,1,1,\/yp-5y,7,\/yp,false,,,䦟:utaT
+1802,穩,0.109,0.109,1,1,\/yp-5y\,8,\/yp,false,,,䦟:utaT
 1803,𭾁,0.103,0.000,1,0,,0,,false,,,簋:fwd
 1804,婁,0.098,0.000,10,0,iv2iv-iv/-,10,iv2iv,false,,,謱:do-o 簍:fo- 蔞:ho-o
 1805,連,0.098,0.000,3,0,c70T,4,c7T,false,,,蓮:hc7T 轋:70cT 鏈:vcT
@@ -1857,9 +1857,9 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1856,𦔻,0.057,0.057,1,1,,0,,false,,,聖:'do/
 1857,剡,0.057,0.000,1,0,8a28,4,8a28,false,,,罽:nhr8
 1858,湡,0.057,0.000,1,0,,0,,false,,,蕅:h3en
-1859,𤇾,0.057,0.041,8,5,,0,,false,8a2n,1.00,禜:8a2n 耮:2m8a 藀:h8a2
+1859,𤇾,0.057,0.041,8,5,,0,,false,8a2n,1.00,禜:8a2n 耮:2m8a 藀:h8a2n
 1860,𠓜,0.052,0.000,5,0,,0,,false,,,蹣:ddh-n 脼:9-ni 陝:'k/
-1861,忒,0.052,0.000,2,0,7\y,3,7\y,false,,,脦:97\y 铽:v7\
+1861,忒,0.052,0.000,2,0,7\y\,4,7\y,false,,,脦:97\y 铽:v7\
 1862,眞,0.052,0.000,1,0,7vb8,4,7v,false,,,鎭:v7v
 1863,閏,0.052,0.000,1,0,u1T,3,u1=T,false,,,膶:9u1T
 1864,雉,0.052,0.000,1,0,fka21,5,fka,false,,,薙:hfk
@@ -1868,14 +1868,14 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1867,箴,0.052,0.000,1,0,frd-o,5,fr,false,,,鱵:dfr
 1868,丣,0.052,0.000,4,0,,0,,false,,,駵:w-2vT 驑:w-2v/T 羀:nxx
 1869,肅,0.047,0.010,4,1,p0/i-'r-,8,p0/i,false,,,驌:dp0/i 簫:fp0/ 鷫:p0/i-T
-1870,愛,0.047,0.000,3,0,/ynys,5,/yny,false,,,靉:4d2q/ 鑀:v/yn 薆:h/yny
+1870,愛,0.047,0.000,3,0,/yny\s,6,/yny,false,,,靉:4d2q/ 鑀:v/yn 薆:h/yny
 1871,𢖻,0.047,0.000,3,0,,0,,false,,,靉:4d2q/ 鑀:v/yn 薆:h/yny
 1872,會,0.047,0.026,2,1,a-ny-e,6,a-nse,false,,,鄶:a-ny 禬:5a-n
 1873,兜,0.047,0.000,2,0,/iv2/w-/v,9,/iv,false,,,蔸:h/iv 篼:f/iv
 1874,外,0.047,0.000,1,0,wf,2,wf,false,,,迯:cwf
 1875,姦,0.047,0.000,1,0,z3,2,z3,false,,,葌:hz3
 1876,奻,0.047,0.000,1,0,,0,,false,,,葌:hz3
-1877,訓,0.047,0.000,1,0,i/2T,4,i/2T,false,,,瞓:bi/T
+1877,訓,0.047,0.000,1,0,i/2T,4,i/2T,false,,,瞓:biT
 1878,𥄎,0.047,0.000,1,0,,0,,false,,,闅:ubfT
 1879,羑,0.047,0.000,1,0,ht/v\,5,ht/v,false,,,镈:v0\90
 1880,𪑛,0.047,0.000,1,0,,0,,false,,,黴:/aiu-
@@ -1909,7 +1909,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1908,抱,0.036,0.000,1,0,jg`d,4,jg`,false,,,菢:hjg
 1909,葬,0.036,0.000,1,0,h-w7h,5,h-w,false,,,髒:ndh
 1910,扣,0.036,0.000,1,0,jo,2,jo=,false,,,筘:fjo
-1911,筄,0.036,0.000,1,0,,0,,false,,,艞:dfl
+1911,筄,0.036,0.000,1,0,fl88,4,fl8,false,,,艞:dfl
 1912,把,0.036,0.000,1,0,j`di,4,j`,false,,,筢:fj`
 1913,過,0.036,0.000,3,0,cnvno,5,cnv,false,,,簻:fcn 膼:9cn 薖:hcn
 1914,聑,0.031,0.000,3,0,,0,,false,,,顳:'d3 鑷:v'd3 聶:'d3=
@@ -1917,7 +1917,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1916,茂,0.031,0.005,2,1,hrd,3,hr,false,,,臓:9hr 蒧:hrdf
 1917,約,0.031,0.000,2,0,lwT,3,lwT,false,,,葯:hlT 箹:flT
 1918,亞,0.031,0.000,1,0,hh,2,hhT,true,,,錏:vhhT
-1919,雈,0.031,0.031,1,1,,0,,false,,,舊:ha21eT
+1919,雈,0.031,0.031,1,1,i2i/i\3i-,9,i2i/i,false,,,舊:ha21eT
 1920,⻀,0.031,0.031,1,1,h,1,,true,,,舊:ha21eT
 1921,爽,0.031,0.000,1,0,kx3x,4,kx,false,,,騻:dkx
 1922,花,0.031,0.000,1,0,ha7,3,ha,false,,,糀:8mha
@@ -1927,11 +1927,11 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1926,豚,0.031,0.000,1,0,9yd,3,9yd,false,,,遯:c9
 1927,跼,0.031,0.000,1,0,ddpvo,5,dpvo,false,,,刭:v\58
 1928,閒,0.031,0.016,4,2,u9T,3,u9=T,false,,,礀:du9 鷳:u9/T 覵:u9bT
-1929,酓,0.031,0.031,2,2,,0,,false,,,盦:a\vl 韽:a\vld
+1929,酓,0.031,0.031,2,2,a\vld,5,a\vld,false,,,盦:a\vl 韽:a\vse
 1930,聶,0.026,0.016,2,1,'d3,3,'d3=,false,,,顳:'d3 鑷:v'd3
 1931,華,0.026,0.000,2,0,h-ih2,5,h-ih,false,,,驊:dh-i 譁:ih-iT
 1932,突,0.026,0.016,2,1,u8kd,4,u8k,false,,,鶟:u8kdT 葖:hu8k
-1933,慮,0.026,0.000,2,0,fd6y,4,fd6y,false,,,藘:hfd6 鑢:vfd6
+1933,慮,0.026,0.000,2,0,fd6y\,5,fd6y,false,,,藘:hfd6 鑢:vfd6
 1934,刺,0.026,0.000,2,0,mn8,3,mn,false,,,莿:hmn 箣:fmn
 1935,覗,0.026,0.000,1,0,v-obl,5,v-ob,false,,,諥:i/-eT
 1936,殿,0.026,0.026,1,1,ph-8`4,6,ph-,false,,,臋:ph-8`
@@ -1949,7 +1949,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1948,毅,0.026,0.000,1,0,"""l3i`4",6,"""l",false,,,"藙:h""l"
 1949,寫,0.026,0.000,1,0,uedgy\,6,uedg,false,,,藛:hue
 1950,弭,0.026,0.000,1,0,ps'd,4,ps',false,,,葞:hps'
-1951,蔵,0.026,0.000,1,0,,0,,false,,,臓:9hr
+1951,蔵,0.026,0.000,1,0,hrdpd,5,hrdp,false,,,臓:9hr
 1952,䖭,0.026,0.000,1,0,,0,,false,,,螣:982ao
 1953,吝,0.026,0.000,1,0,2xo,3,2xo,false,,,麐:7d2
 1954,溪,0.026,0.026,1,1,3/yvqk,6,3/yv,false,,,鸂:3/yvqT
@@ -1962,8 +1962,8 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 1961,䙴,0.026,0.000,2,0,,0,,false,,,遷:c-d 韆:dc-
 1962,䙲,0.026,0.000,2,0,,0,,false,,,遷:c-d 韆:dc-
 1963,諸,0.026,0.000,2,0,it/eT,5,it/T,false,,,藷:hitT 蠩:dit
-1964,衞,0.026,0.026,2,2,,0,,false,,,讏:/a22p 躛:/a2sa
-1965,𮧮,0.026,0.000,2,0,,0,,false,,,讏:/a22p 躛:/a2sa
+1964,衞,0.026,0.026,2,2,,0,,false,,,讏:/a22p 躛:/a22po
+1965,𮧮,0.026,0.000,2,0,,0,,false,,,讏:/a22p 躛:/a22po
 1966,嗇,0.021,0.000,3,0,taa6o,5,taa,false,,,薔:hta 艢:2dt 繬:ltaT
 1967,歷,0.021,0.000,2,0,r\2ff,5,r\2,false,,,讈:dr\ 藶:hr\
 1968,黨,0.021,0.000,2,0,ynonh3\,7,ynon,false,,,矘:byn 讜:iynoT
@@ -2017,9 +2017,9 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2016,䩭,0.016,0.000,1,0,,0,,false,,,羇:nhhd
 2017,糜,0.016,0.000,1,0,md8m,4,md8,false,,,醾:dmd8
 2018,洼,0.016,0.000,1,0,3tt,3,3tt,false,,,窪:u83
-2019,遬,0.016,0.000,1,0,,0,,false,,,藗:hcm
+2019,遬,0.016,0.000,1,0,cmoga,5,cmog,false,,,藗:hcm
 2020,盇,0.016,0.000,1,0,kuh,3,kuh,false,,,葢:hku
-2021,蕇,0.016,0.016,1,1,,0,,false,,,鄿:hooe
+2021,蕇,0.016,0.016,1,1,hooei-,6,hooei,false,,,鄿:hooe
 2022,禿,0.016,0.016,1,1,\l,2,\l,false,,,頹:\lr
 2023,𤔔,0.016,0.016,1,1,,0,,false,,,辭:/yq
 2024,𱏻,0.016,0.000,1,0,,0,,false,,,辭:/yq
@@ -2033,9 +2033,9 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2032,蓬,0.016,0.000,1,0,hcs3i,5,hcs,false,,,纄:dhc
 2033,畁,0.016,0.000,1,0,,0,,false,,,腗:96d
 2034,㠩,0.016,0.000,1,0,,0,,false,,,詤:dva
-2035,蚉,0.016,0.016,1,1,,0,,false,,,螤:dea
+2035,蚉,0.016,0.016,1,1,2xod,4,2xod,false,,,螤:dea
 2036,㬰,0.016,0.000,1,0,,0,,false,,,螤:dea
-2037,應,0.016,0.000,1,0,0aa21y,6,0aa21,false,,,軈:d0a
+2037,應,0.016,0.000,1,0,0aa21y\,7,0aa21,false,,,軈:d0a
 2038,汇,0.016,0.000,1,0,37,2,37=,false,,,㧟:j37
 2039,螤,0.016,0.000,1,0,2xodea,6,dea,false,,,袌:2lag
 2040,畱,0.016,0.000,3,0,,0,,false,,,驑:w-2v/T 羀:nxx 籒:fj2
@@ -2052,11 +2052,11 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2051,當,0.010,0.000,2,0,yno6,4,yno6,false,,,簹:fyn 礑:royn
 2052,勞,0.010,0.000,2,0,8a2n`,5,8a2n`,false,,,耮:2m8a 蟧:od8a
 2053,烏,0.010,0.000,2,0,/iv2v\3\,8,/iv2,false,,,螐:d/s 鰞:d/sp
-2054,寧,0.010,0.000,2,0,uynh-i,6,uynh,false,,,聹:'duy 矃:buy
+2054,寧,0.010,0.000,2,0,uyuh-i,6,uyuh,false,,,聹:'duy 矃:buy
 2055,寍,0.010,0.000,2,0,,0,,false,,,聹:'duy 矃:buy
 2056,雙,0.010,0.000,2,0,a2124,5,a2124,false,,,㩳:ja212 艭:2da2
 2057,述,0.010,0.005,2,1,cm\,3,cm\,false,,,鶐:cm\/T 蒁:hcm\
-2058,閵,0.010,0.000,2,0,,0,,false,,,轥:70huT 藺:hua2T
+2058,閵,0.010,0.000,2,0,ua21T,5,ua2T,false,,,轥:70huT 藺:hua2T
 2059,𣥖,0.010,0.000,2,0,,0,,false,,,蕋:hff3 譅:dp\2
 2060,禦,0.010,0.000,2,0,/af07q5,7,/af0,false,,,蘌:h/af0 籞:f/a
 2061,憂,0.010,0.000,1,0,-/iv2\v2\\s,11,-/i,false,,,耰:2mr9
@@ -2110,7 +2110,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2109,苶,0.010,0.000,1,0,hay,3,hay,false,,,蜪:dgf
 2110,搆,0.010,0.000,1,0,j-h-nt,6,j-h,false,,,簼:fj-
 2111,棋,0.010,0.000,1,0,mh38,4,mh3,false,,,簯:fmh
-2112,龥,0.010,0.000,1,0,,0,,false,,,籲:fa-o3
+2112,龥,0.010,0.000,1,0,a-o3nhrb8T,10,a-os8T,false,,,籲:fa-o3
 2113,寶,0.010,0.000,1,0,u1f0ub8T,8,u1fT,false,,,軉:du1
 2114,𡩧,0.010,0.000,1,0,,0,,false,,,軉:du1
 2115,珤,0.010,0.000,1,0,,0,,false,,,軉:du1
@@ -2164,7 +2164,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2163,別,0.005,0.000,1,0,o/v8,4,o/v8,false,,,莂:hog
 2164,𠮠,0.005,0.000,1,0,,0,,false,,,莂:hog
 2165,龜,0.005,0.000,1,0,gn7fpxp-2,9,gn7,false,,,龝:\gn
-2166,橤,0.005,0.000,1,0,,0,,false,,,蘂:hy3m
+2166,橤,0.005,0.000,1,0,,0,,false,,,蘂:hy\3
 2167,畚,0.005,0.000,1,0,qk6,3,qk6,false,,,輽:70qT
 2168,䡛,0.005,0.000,1,0,,0,,false,,,轟:703=T
 2169,藺,0.005,0.000,1,0,hua21T,6,hua2T,false,,,轥:70huT
@@ -2177,7 +2177,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2176,汙,0.005,0.005,1,1,3jd,3,3jd=,false,,,盓:3jd
 2177,沐,0.005,0.000,1,0,3m,2,3m=,false,,,霂:4d3m
 2178,洞,0.005,0.000,1,0,3n-o,4,3n-,false,,,霘:4d3n
-2179,駦,0.005,0.000,1,0,,0,,false,,,騰:982T
+2179,駦,0.005,0.000,1,0,82aw-T,6,82awT,false,,,騰:982T
 2180,𩰋,0.005,0.005,1,1,,0,,false,,,鬧:i12
 2181,鬥,0.005,0.005,1,1,i2i3i-i,7,i2i3i,false,,,鬧:i12
 2182,擇,0.005,0.000,1,0,jnht8j,6,jnht,false,,,籜:fjn
@@ -2192,12 +2192,12 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2191,䚯,0.005,0.000,1,0,,0,,false,,,罰:nhiT
 2192,侵,0.005,0.000,1,0,ap-n4,5,ap-,false,,,葠:hap
 2193,网,0.005,0.005,1,1,nxx,3,nx,false,,,羀:nxx
-2194,悲,0.005,0.000,1,0,zdy,3,zdy,false,,,蕜:hzdy
+2194,悲,0.005,0.000,1,0,zdy\,4,zdy,false,,,蕜:hzd
 2195,稜,0.005,0.000,1,0,\t8s,4,\t8,false,,,薐:h\t
 2196,稗,0.005,0.000,1,0,\/e/0,5,\/e,false,,,薭:h\/
 2197,亀,0.005,0.000,1,0,,0,,false,,,穐:\ge
 2198,𮃣,0.005,0.000,1,0,,0,,false,,,蘓:h\gdT
-2199,稊,0.005,0.000,1,0,,0,,false,,,蕛:h\8p
+2199,稊,0.005,0.000,1,0,\8psi/,6,\8p,false,,,蕛:h\8p
 2200,𧛱,0.005,0.000,1,0,,0,,false,,,藵:haom
 2201,近,0.005,0.000,1,0,csr,3,cs,false,,,菦:hcsr
 2202,徒,0.005,0.000,1,0,/atd,4,dtd,false,,,蓗:h/at
@@ -2208,12 +2208,12 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2207,飧,0.005,0.000,1,0,wgi,3,wg,false,,,蕵:hwg
 2208,劉,0.005,0.000,1,0,/v2i/\2i\/-2,12,/v2i,false,,,藰:h/v/q
 2209,𨥫,0.005,0.000,1,0,,0,,false,,,藰:h/v/q
-2210,怨,0.005,0.000,1,0,wwy,3,wwy,false,,,葾:hwwy
-2211,稾,0.005,0.000,1,0,,0,,false,,,藳:h2ono
+2210,怨,0.005,0.000,1,0,wwy\,4,wwy,false,,,葾:hwwy
+2211,稾,0.005,0.000,1,0,2ono\,5,2ono\,false,,,藳:h2ono
 2212,席,0.005,0.000,1,0,0h-ni,5,0h-,false,,,蓆:h0h-
 2213,座,0.005,0.000,1,0,0taa,4,0t,false,,,蓙:h0t
 2214,煩,0.005,0.000,1,0,8arb8T,6,8arT,false,,,薠:h8ar
-2215,熒,0.005,0.000,1,0,8a2n8a,6,8a2n8,false,,,藀:h8a2
+2215,熒,0.005,0.000,1,0,8a2n8a,6,8a2n8,false,,,藀:h8a2n
 2216,瀸,0.005,0.000,1,0,,0,,false,,,虃:h37
 2217,泡,0.005,0.000,1,0,3g`d,4,3g`,false,,,萢:h3g
 2218,滈,0.005,0.000,1,0,,0,,false,,,薃:h32o
@@ -2221,7 +2221,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2220,津,0.005,0.000,1,0,3p3i,4,3p3,false,,,葏:h3p3
 2221,冠,0.005,0.000,1,0,n2l0\,5,n2l,false,,,蒄:hn2l
 2222,粛,0.005,0.000,1,0,p0/8mi,6,p0/8,false,,,簘:fp0/8
-2223,慰,0.005,0.000,1,0,p50\y,5,p5,false,,,藯:hp50
+2223,慰,0.005,0.000,1,0,p50\y\,6,p5,false,,,藯:hp50
 2224,挐,0.005,0.000,1,0,,0,,false,,,蒘:hzo/
 2225,頃,0.005,0.000,1,0,7rb8T,5,7rT,false,,,蹞:d7r
 2226,穎,0.005,0.000,1,0,7\rb8T,6,7\rT,false,,,蘔:h7\
@@ -2264,7 +2264,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2263,穷,0.005,0.000,1,0,u8`,3,u8`,false,,,䓖:hu8`
 2264,誩,0.000,0.000,0,0,,0,,false,,,
 2265,売,0.000,0.000,0,0,,0,,false,,,
-2266,惡,0.000,0.000,0,0,hhyT,4,hhyT,false,,,
+2266,惡,0.000,0.000,0,0,hhy\T,5,hhyT,false,,,
 2267,賈,0.000,0.000,0,0,-db8T,5,-dbT,false,,,
 2268,厊,0.000,0.000,0,0,,0,,false,,,
 2269,厏,0.000,0.000,0,0,,0,,false,,,
@@ -2272,11 +2272,11 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2271,對,0.000,0.000,0,0,8hht0\,6,8hht,false,,,
 2272,閻,0.000,0.000,0,0,ugedT,5,ugT,false,,,
 2273,界,0.000,0.000,0,0,6a/i,4,6a,false,,,
-2274,忠,0.000,0.000,0,0,oiy,3,oiy,false,,,
+2274,忠,0.000,0.000,0,0,oiy\,4,oiy,false,,,
 2275,㇄,0.000,0.000,0,0,,0,,false,,,
 2276,毀,0.000,0.000,0,0,edt`4,5,edt,false,,,
 2277,誰,0.000,0.000,0,0,ia21T,5,ia2T,false,,,
-2278,讎,0.000,0.000,0,0,,0,,false,,,
+2278,讎,0.000,0.000,0,0,a21ia21,7,dia,false,,,
 2279,升,0.000,0.000,0,0,/h,2,/h,false,,,
 2280,𠯑,0.000,0.000,0,0,,0,,false,,,
 2281,㐮,0.000,0.000,0,0,,0,,false,,,
@@ -2287,7 +2287,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2286,𠬢,0.000,0.000,0,0,,0,,false,,,
 2287,𦰩,0.000,0.000,0,0,,0,,false,,,
 2288,斮,0.000,0.000,0,0,,0,,false,,,
-2289,瑟,0.000,0.000,0,0,12y/,4,12y,false,,,
+2289,瑟,0.000,0.000,0,0,12y\/,5,12y,false,,,
 2290,燾,0.000,0.000,0,0,075-o0\y\,9,075,false,,,
 2291,敷,0.000,0.000,0,0,0\9cfx,6,0\9c,false,,,
 2292,賴,0.000,0.000,0,0,mopb8,5,dpb,false,,,
@@ -2328,7 +2328,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2327,逮,0.000,0.000,0,0,cp-i2a,6,cp-,false,,,
 2328,奭,0.000,0.000,0,0,kre2,4,kre,false,,,
 2329,䪞,0.000,0.000,0,0,,0,,false,,,
-2330,韯,0.000,0.000,0,0,,0,,false,,,
+2330,韯,0.000,0.000,0,0,7a0zd-,6,7a0,false,,,
 2331,頡,0.000,0.000,0,0,cdrb8T,6,cdrT,false,,,
 2332,截,0.000,0.000,0,0,07aa21,6,07aa,false,,,
 2333,夨,0.000,0.000,0,0,,0,,false,,,
@@ -2345,12 +2345,12 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2344,覽,0.000,0.000,0,0,pdf-dbl,7,pdf-,false,,,
 2345,𰯲,0.000,0.000,0,0,,0,,false,,,
 2346,亓,0.000,0.000,0,0,-h,2,-h,false,,,
-2347,騳,0.000,0.000,0,0,,0,,false,,,
+2347,騳,0.000,0.000,0,0,w-2T,4,w-2=T,false,,,
 2348,驫,0.000,0.000,0,0,,0,,false,,,
 2349,槖,0.000,0.000,0,0,,0,,false,,,
 2350,鞠,0.000,0.000,0,0,hdg8m,5,dg8,false,,,
 2351,㔻,0.000,0.000,0,0,,0,,false,,,
-2352,業,0.000,0.000,0,0,8hh-m,5,8hh-m,false,,,
+2352,業,0.000,0.000,0,0,8hh-m,5,8hh-,false,,,
 2353,𦍎,0.000,0.000,0,0,,0,,false,,,
 2354,岸,0.000,0.000,0,0,iurj,4,iur,false,,,
 2355,集,0.000,0.000,0,0,a21m,4,a2,false,,,
@@ -2385,7 +2385,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2384,戱,0.000,0.000,0,0,,0,,false,,,
 2385,䖏,0.000,0.000,0,0,,0,,false,,,
 2386,桒,0.000,0.000,0,0,,0,,false,,,
-2387,省,0.000,0.000,0,0,i8/b,4,i8/,false,,,
+2387,省,0.000,0.000,0,0,y/b,3,y/b,false,,,
 2388,毟,0.000,0.000,0,0,,0,,false,,,
 2389,時,0.000,0.000,0,0,et0\,4,et0,false,,,
 2390,曇,0.000,0.000,0,0,e4d2q,5,e4,false,,,
@@ -2396,7 +2396,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2395,疉,0.000,0.000,0,0,,0,,false,,,
 2396,疊,0.000,0.000,0,0,63n9-,5,63n,false,,,
 2397,罡,0.000,0.000,0,0,nh-ff,5,nh-,false,,,
-2398,崽,0.000,0.000,0,0,iu6y,4,iu6,false,,,
+2398,崽,0.000,0.000,0,0,iu6y\,5,iu6,false,,,
 2399,𡻎,0.000,0.000,0,0,,0,,false,,,
 2400,圜,0.000,0.000,0,0,6nh2ola,7,6n,false,,,
 2401,𬀷,0.000,0.000,0,0,,0,,false,,,
@@ -2452,7 +2452,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2451,寒,0.000,0.000,0,0,u-h-8\\,7,u-h-8,false,,,
 2452,褰,0.000,0.000,0,0,u-h-82la,8,u-sla,false,,,
 2453,寄,0.000,0.000,0,0,uk-io,5,uk,false,,,
-2454,憲,0.000,0.000,0,0,u3inhy,6,u3in,false,,,
+2454,憲,0.000,0.000,0,0,u3inhy\,7,u3in,false,,,
 2455,𡩜,0.000,0.000,0,0,,0,,false,,,
 2456,窂,0.000,0.000,0,0,,0,,false,,,
 2457,窊,0.000,0.000,0,0,u8//q\,6,u8//q,false,,,
@@ -2493,8 +2493,8 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2492,薦,0.000,0.000,0,0,h0p2s-y\,8,h0p,false,,,
 2493,鞘,0.000,0.000,0,0,hdy9,4,hdy,false,,,
 2494,悹,0.000,0.000,0,0,,0,,false,,,
-2495,鹝,0.000,0.000,0,0,,0,,false,,,
-2496,貰,0.000,0.000,0,0,,0,,false,,,
+2495,鹝,0.000,0.000,0,0,-onhi/d,7,-onsd,false,,,
+2496,貰,0.000,0.000,0,0,h7b8T,5,h7bT,false,,,
 2497,贳,0.000,0.000,0,0,h7b8,4,h7b,false,,,
 2498,问,0.000,0.000,0,0,uo,2,uo,false,,,
 2499,㦮,0.000,0.000,0,0,,0,,false,,,
@@ -2527,7 +2527,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2526,𡌦,0.000,0.000,0,0,,0,,false,,,
 2527,苦,0.000,0.000,0,0,h0o,3,h0,false,,,
 2528,蓮,0.000,0.000,0,0,hc70T,5,hc7T,false,,,
-2529,蓲,0.000,0.000,0,0,,0,,false,,,
+2529,蓲,0.000,0.000,0,0,h7o3,4,h7o,false,,,
 2530,萌,0.000,0.000,0,0,he9,3,he9,false,,,
 2531,觀,0.000,0.000,0,0,hooa21bl,8,dbl,false,,,
 2532,𦭶,0.000,0.000,0,0,,0,,false,,,
@@ -2536,7 +2536,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2535,棻,0.000,0.000,0,0,h8pm,4,h8pm,false,,,
 2536,芬,0.000,0.000,0,0,h8p,3,h8p,false,,,
 2537,荀,0.000,0.000,0,0,hge,3,hge,false,,,
-2538,葱,0.000,0.000,0,0,hg//\y,6,hg/,false,,,
+2538,葱,0.000,0.000,0,0,hg//\y\,7,hg/,false,,,
 2539,莑,0.000,0.000,0,0,,0,,false,,,
 2540,芳,0.000,0.000,0,0,hc,2,hc,false,,,
 2541,蓉,0.000,0.000,0,0,hu8ao,5,hu8,false,,,
@@ -2585,7 +2585,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2584,枋,0.000,0.000,0,0,mc,2,mc=,false,,,
 2585,旃,0.000,0.000,0,0,cfn2,4,cfn,false,,,
 2586,㫄,0.000,0.000,0,0,,0,,false,,,
-2587,袲,0.000,0.000,0,0,,0,,false,,,
+2587,袲,0.000,0.000,0,0,2wwla,5,2ww,false,,,
 2588,廢,0.000,0.000,0,0,0vijaps`4,9,0vi,false,,,
 2589,親,0.000,0.000,0,0,"""mbl",4,"""mb",false,,,
 2590,旖,0.000,0.000,0,0,cfk-io,6,cfk,false,,,
@@ -2595,8 +2595,8 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2594,煔,0.000,0.000,0,0,,0,,false,,,
 2595,榮,0.000,0.000,0,0,8a2nm,5,8a2nm,false,,,
 2596,焭,0.000,0.000,0,0,,0,,false,,,
-2597,甯,0.000,0.000,0,0,uynj,4,uyn,false,,,
-2598,賔,0.000,0.000,0,0,,0,,false,,,
+2597,甯,0.000,0.000,0,0,uyuj,4,uyu,false,,,
+2598,賔,0.000,0.000,0,0,uvi-/b8T,8,uvi-T,false,,,
 2599,房,0.000,0.000,0,0,\pc,3,\pc,false,,,
 2600,彝,0.000,0.000,0,0,w-8mlh,6,w-8,false,,,
 2601,暨,0.000,0.000,0,0,vp-\rwe-,8,vp-\,false,,,
@@ -2627,7 +2627,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2626,盎,0.000,0.000,0,0,nknh,4,nkn,false,,,
 2627,発,0.000,0.000,0,0,,0,,false,,,
 2628,𢌬,0.000,0.000,0,0,,0,,false,,,
-2629,聽,0.000,0.000,0,0,'d/t0nh-y,9,'d/t,false,,,
+2629,聽,0.000,0.000,0,0,'d/t0nh-y\,10,'d/t,false,,,
 2630,𠩵,0.000,0.000,0,0,,0,,false,,,
 2631,𣈅,0.000,0.000,0,0,,0,,false,,,
 2632,㰹,0.000,0.000,0,0,,0,,false,,,
@@ -2650,17 +2650,17 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2649,盤,0.000,0.000,0,0,2d`4nh,6,2d`4n,false,,,
 2650,教,0.000,0.000,0,0,t/vi-fx,7,dfx,false,,,
 2651,炙,0.000,0.000,0,0,w\8a,4,w\8,false,,,
-2652,褭,0.000,0.000,0,0,,0,,false,,,
+2652,褭,0.000,0.000,0,0,2w-laT,6,2w-lT,false,,,
 2653,広,0.000,0.000,0,0,,0,,false,,,
 2654,逆,0.000,0.000,0,0,chui,4,chu,false,,,
-2655,慈,0.000,0.000,0,0,hvq2y,5,hvq,false,,,
+2655,慈,0.000,0.000,0,0,hvq2y\,6,hvq,false,,,
 2656,縈,0.000,0.000,0,0,8a2nl,5,8a2nl,false,,,
 2657,宫,0.000,0.000,0,0,uoo,3,uoo,false,,,
 2658,剥,0.000,0.000,0,0,p-i2a8,6,p-i2,false,,,
 2659,𦓔,0.000,0.000,0,0,,0,,false,,,
 2660,척,0.000,0.000,0,0,,0,,false,,,
 2661,𠌵,0.000,0.000,0,0,,0,,false,,,
-2662,鴈,0.000,0.000,0,0,,0,,false,,,
+2662,鴈,0.000,0.000,0,0,ra/dT,5,ra/dT,false,,,
 2663,冇,0.000,0.000,0,0,,0,,false,,,
 2664,佳,0.000,0.000,0,0,att,3,at,false,,,
 2665,淵,0.000,0.000,0,0,3/i-'r-,7,3/i-,false,,,
@@ -2673,7 +2673,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2672,贛,0.000,0.000,0,0,"""e0s5b8T",8,"""e0sT",false,,,
 2673,彬,0.000,0.000,0,0,mm/3,4,mm/,false,,,
 2674,𢿨,0.000,0.000,0,0,,0,,false,,,
-2675,覞,0.000,0.000,0,0,,0,,false,,,
+2675,覞,0.000,0.000,0,0,bl2,3,bl2,false,,,
 2676,暘,0.000,0.000,0,0,ee-g//,6,ee-,false,,,
 2677,迪,0.000,0.000,0,0,c6d,3,c6,false,,,
 2678,儵,0.000,0.000,0,0,,0,,false,,,
@@ -2682,7 +2682,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2681,脈,0.000,0.000,0,0,9s/v\/,6,9s/,false,,,
 2682,脉,0.000,0.000,0,0,9\wa,4,9\,false,,,
 2683,霤,0.000,0.000,0,0,4d/v\p6,7,4d/v,false,,,
-2684,竛,0.000,0.000,0,0,,0,,false,,,
+2684,竛,0.000,0.000,0,0,"""qd",3,"""qd",false,,,
 2685,㴖,0.000,0.000,0,0,,0,,false,,,
 2686,洪,0.000,0.000,0,0,3h-8,4,3h-8,false,,,
 2687,淋,0.000,0.000,0,0,3mm,3,3m,false,,,
@@ -2696,7 +2696,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2695,珎,0.000,0.000,0,0,,0,,false,,,
 2696,鶴,0.000,0.000,0,0,na21/dT,7,na2T,false,,,
 2697,𢏝,0.000,0.000,0,0,,0,,false,,,
-2698,隱,0.000,0.000,0,0,'/yp-5y,7,'/y,false,,,
+2698,隱,0.000,0.000,0,0,'/yp-5y\,8,'/y,false,,,
 2699,𦣝,0.000,0.000,0,0,7-2v,4,7-,true,,,
 2700,敔,0.000,0.000,0,0,rpofx,5,rpof,false,,,
 2701,臸,0.000,0.000,0,0,,0,,false,,,
@@ -2711,12 +2711,12 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2710,㻂,0.000,0.000,0,0,,0,,false,,,
 2711,扶,0.000,0.000,0,0,j2a,3,j2a,false,,,
 2712,捕,0.000,0.000,0,0,j0\9,4,j0\,false,,,
-2713,抄,0.000,0.000,0,0,ji8/,4,ji8,false,,,
+2713,抄,0.000,0.000,0,0,jy/,3,jy/,false,,,
 2714,提,0.000,0.000,0,0,je-fa,5,je,false,,,
 2715,揖,0.000,0.000,0,0,jo'd,4,jo',false,,,
 2716,揭,0.000,0.000,0,0,jegva,5,jeg,false,,,
 2717,抽,0.000,0.000,0,0,j6d,3,j6,false,,,
-2718,鴶,0.000,0.000,0,0,,0,,false,,,
+2718,鴶,0.000,0.000,0,0,cd/dT,5,cd/T,false,,,
 2719,嘉,0.000,0.000,0,0,cdh`o,5,cdh`,false,,,
 2720,括,0.000,0.000,0,0,jid,3,ji,false,,,
 2721,熱,0.000,0.000,0,0,tlt9d\y\,8,tl,false,,,
@@ -2730,7 +2730,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2729,𪄿,0.000,0.000,0,0,,0,,false,,,
 2730,靳,0.000,0.000,0,0,hdsr,4,hds,false,,,
 2731,黊,0.000,0.000,0,0,,0,,false,,,
-2732,黈,0.000,0.000,0,0,,0,,false,,,
+2732,黈,0.000,0.000,0,0,h-6d8\1,7,h-6d8,false,,,
 2733,杜,0.000,0.000,0,0,mt,2,mt,false,,,
 2734,樞,0.000,0.000,0,0,m7o3,4,m7o3,false,,,
 2735,枝,0.000,0.000,0,0,m04,3,m04,false,,,
@@ -2741,7 +2741,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2740,枕,0.000,0.000,0,0,mnl,3,mnl,false,,,
 2741,軒,0.000,0.000,0,0,70jT,4,70j=T,false,,,
 2742,繫,0.000,0.000,0,0,70u`4lT,7,70u`4T,false,,,
-2743,鷊,0.000,0.000,0,0,,0,,false,,,
+2743,鷊,0.000,0.000,0,0,-onhi/dT,8,-onsdT,false,,,
 2744,頭,0.000,0.000,0,0,-ohrb8,6,-ohr,false,,,
 2745,瓢,0.000,0.000,0,0,-d5//q\,7,-d5/,false,,,
 2746,棘,0.000,0.000,0,0,mn2,3,dmn,false,,,
@@ -2753,7 +2753,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2752,翳,0.000,0.000,0,0,7fk`41d,7,7fk`4,false,,,
 2753,磋,0.000,0.000,0,0,roht/5,6,dht/,false,,,
 2754,𡗥,0.000,0.000,0,0,,0,,false,,,
-2755,飱,0.000,0.000,0,0,,0,,false,,,
+2755,飱,0.000,0.000,0,0,-wgi,4,-wgi,false,,,
 2756,露,0.000,0.000,0,0,4d3so,5,4d3,false,,,
 2757,𦲸,0.000,0.000,0,0,,0,,false,,,
 2758,雅,0.000,0.000,0,0,7i/a21,6,7i/,false,,,
@@ -2763,14 +2763,14 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2762,眯,0.000,0.000,0,0,b8m,3,b8m,false,,,
 2763,睽,0.000,0.000,0,0,bvija-k,7,bvi,false,,,
 2764,閬,0.000,0.000,0,0,u\wdT,5,u\wT,false,,,
-2765,悶,0.000,0.000,0,0,uyT,3,uy=T,false,,,
+2765,悶,0.000,0.000,0,0,uy\T,4,uy\=T,false,,,
 2766,昨,0.000,0.000,0,0,efi2,4,efi,false,,,
 2767,壘,0.000,0.000,0,0,63t,3,63t,false,,,
 2768,櫐,0.000,0.000,0,0,,0,,false,,,
 2769,躅,0.000,0.000,0,0,ddnhgod,7,ddnh,false,,,
 2770,囂,0.000,0.000,0,0,oorb8ooT,8,oorT,false,,,
 2771,𰕣,0.000,0.000,0,0,,0,,false,,,
-2772,鄲,0.000,0.000,0,0,,0,,false,,,
+2772,鄲,0.000,0.000,0,0,ooei-',6,ooes',false,,,
 2773,唯,0.000,0.000,0,0,oa21,4,oa2,false,,,
 2774,吟,0.000,0.000,0,0,oa\v,4,oa\,false,,,
 2775,罽,0.000,0.000,0,0,nhr8a28,7,nhr8,false,,,
@@ -2796,7 +2796,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2795,穐,0.000,0.000,0,0,\geve,5,\ge,false,,,
 2796,棃,0.000,0.000,0,0,,0,,false,,,
 2797,稨,0.000,0.000,0,0,,0,,false,,,
-2798,秇,0.000,0.000,0,0,,0,,false,,,
+2798,秇,0.000,0.000,0,0,\9d\,4,\9d,false,,,
 2799,𤋱,0.000,0.000,0,0,,0,,false,,,
 2800,勳,0.000,0.000,0,0,/-iv\/2i-\3\`,13,/-iv,false,,,
 2801,仙,0.000,0.000,0,0,aiu,3,aiu,false,,,
@@ -2805,7 +2805,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2804,歸,0.000,0.000,0,0,/iv7-ffv2nni,12,d7-,false,,,
 2805,孽,0.000,0.000,0,0,"h/ipp""0vi-",10,h/ip,false,,,
 2806,仍,0.000,0.000,0,0,as/,3,as,false,,,
-2807,芿,0.000,0.000,0,0,,0,,false,,,
+2807,芿,0.000,0.000,0,0,has/,4,has,false,,,
 2808,徂,0.000,0.000,0,0,/a9-,4,/a9,false,,,
 2809,徐,0.000,0.000,0,0,/aa-m,5,/aa,false,,,
 2810,銜,0.000,0.000,0,0,/av2i,5,dv2,false,,,
@@ -2817,11 +2817,11 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2816,斂,0.000,0.000,0,0,a-ooaafx,8,a-ooa,false,,,
 2817,歛,0.000,0.000,0,0,,0,,false,,,
 2818,夎,0.000,0.000,0,0,,0,,false,,,
-2819,莝,0.000,0.000,0,0,,0,,false,,,
+2819,莝,0.000,0.000,0,0,htaa,4,htaa,false,,,
 2820,俎,0.000,0.000,0,0,aa9-,4,aa9,false,,,
 2821,亂,0.000,0.000,0,0,/yqnq4v,7,/yqn,false,,,
 2822,領,0.000,0.000,0,0,qdrb8T,6,qdT,false,,,
-2823,魝,0.000,0.000,0,0,,0,,false,,,
+2823,魝,0.000,0.000,0,0,gd8T,4,gd8=T,false,,,
 2824,鮮,0.000,0.000,0,0,gdhjT,5,gdhT,false,,,
 2825,擎,0.000,0.000,0,0,hgofx/j,7,hgof,false,,,
 2826,旾,0.000,0.000,0,0,,0,,false,,,
@@ -2830,10 +2830,10 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2829,胙,0.000,0.000,0,0,9fi2,4,9fi,false,,,
 2830,騰,0.000,0.000,0,0,982aw-T,7,982T,false,,,
 2831,縢,0.000,0.000,0,0,982al,5,982al,false,,,
-2832,邜,0.000,0.000,0,0,,0,,false,,,
+2832,邜,0.000,0.000,0,0,w',2,w',false,,,
 2833,䛟,0.000,0.000,0,0,,0,,false,,,
 2834,許,0.000,0.000,0,0,if0T,4,ifT,false,,,
-2835,謢,0.000,0.000,0,0,,0,,false,,,
+2835,謢,0.000,0.000,0,0,ia214,5,ia214,false,,,
 2836,諼,0.000,0.000,0,0,i/y-x4T,7,i/y-T,false,,,
 2837,記,0.000,0.000,0,0,ipvT,4,ipT,false,,,
 2838,欒,0.000,0.000,0,0,,0,,false,,,
@@ -2849,7 +2849,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2848,兖,0.000,0.000,0,0,28ql,4,28q,false,,,
 2849,塵,0.000,0.000,0,0,7dt,3,7dt,false,,,
 2850,裔,0.000,0.000,0,0,2lan8o,6,2lan,false,,,
-2851,忘,0.000,0.000,0,0,2vy,3,2vy,false,,,
+2851,忘,0.000,0.000,0,0,2vy\,4,2vy,false,,,
 2852,蔽,0.000,0.000,0,0,h8ni8fx,7,h8ni,false,,,
 2853,燔,0.000,0.000,0,0,8a/8m6,6,8a/8,false,,,
 2854,灼,0.000,0.000,0,0,8aw,3,8aw=,false,,,
@@ -2879,7 +2879,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2878,搴,0.000,0.000,0,0,u-h-8/j,7,u-hsj,false,,,
 2879,富,0.000,0.000,0,0,u-o6,4,u-o,false,,,
 2880,寮,0.000,0.000,0,0,uk8ey,5,uk8,false,,,
-2881,蜜,0.000,0.000,0,0,uy/od,5,uy/o,false,,,
+2881,蜜,0.000,0.000,0,0,uy\/od,6,uy\/o,false,,,
 2882,字,0.000,0.000,0,0,uvi-,4,uv,false,,,
 2883,福,0.000,0.000,0,0,5-o6,4,5-,false,,,
 2884,祖,0.000,0.000,0,0,59-,3,59,false,,,
@@ -2914,7 +2914,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2913,隊,0.000,0.000,0,0,'8yd,4,'8,false,,,
 2914,紅,0.000,0.000,0,0,l5T,3,l5T,false,,,
 2915,紂,0.000,0.000,0,0,l0\T,4,l0\=T,false,,,
-2916,紗,0.000,0.000,0,0,li8/T,5,liT,false,,,
+2916,紗,0.000,0.000,0,0,ly/T,4,lyT,false,,,
 2917,縵,0.000,0.000,0,0,lenh4T,6,lenT,false,,,
 2918,縕,0.000,0.000,0,0,l6anhT,6,d6a,false,,,
 2919,紛,0.000,0.000,0,0,l8pT,4,l8T,false,,,
@@ -2924,11 +2924,11 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2923,所,0.000,0.000,0,0,\psr,4,\p,false,,,
 2924,𠧢,0.000,0.000,0,0,,0,,false,,,
 2925,喟,0.000,0.000,0,0,o69,3,o69,false,,,
-2926,頣,0.000,0.000,0,0,,0,,false,,,
+2926,頣,0.000,0.000,0,0,pdrb8T,6,pdrT,false,,,
 2927,𠧪,0.000,0.000,0,0,,0,,false,,,
 2928,𥈠,0.000,0.000,0,0,,0,,false,,,
 2929,虞,0.000,0.000,0,0,fdvko,5,fdv,false,,,
-2930,虤,0.000,0.000,0,0,,0,,false,,,
+2930,虤,0.000,0.000,0,0,fdl2,4,fdl2,false,,,
 2931,𫊣,0.000,0.000,0,0,,0,,false,,,
 2932,弊,0.000,0.000,0,0,8ni8fxh,7,8ni8,false,,,
 2933,𢧵,0.000,0.000,0,0,,0,,false,,,
@@ -2944,7 +2944,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2943,融,0.000,0.000,0,0,-onhiod,7,-on,false,,,
 2944,睍,0.000,0.000,0,0,bbl,3,bbl,false,,,
 2945,晨,0.000,0.000,0,0,er2va,5,er,false,,,
-2946,愁,0.000,0.000,0,0,\8ay,4,\8ay,false,,,
+2946,愁,0.000,0.000,0,0,\8ay\,5,\8ay,false,,,
 2947,𠒆,0.000,0.000,0,0,,0,,false,,,
 2948,唇,0.000,0.000,0,0,r2vao,5,r2,false,,,
 2949,芰,0.000,0.000,0,0,h04,3,h04,false,,,
@@ -2953,7 +2953,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2952,隷,0.000,0.000,0,0,,0,,false,,,
 2953,打,0.000,0.000,0,0,j-i,3,j-,false,,,
 2954,卦,0.000,0.000,0,0,ttf,3,ttf,false,,,
-2955,恚,0.000,0.000,0,0,tty,3,tty,false,,,
+2955,恚,0.000,0.000,0,0,tty\,4,tty,false,,,
 2956,趙,0.000,0.000,0,0,tdy9,4,tdy9,false,,,
 2957,担,0.000,0.000,0,0,je-,3,je-,false,,,
 2958,播,0.000,0.000,0,0,j/8m6,5,j/8,false,,,
@@ -2964,7 +2964,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2963,聊,0.000,0.000,0,0,'d/v/q,6,'d/,false,,,
 2964,鞋,0.000,0.000,0,0,hdtt,4,dtt,false,,,
 2965,靴,0.000,0.000,0,0,hda7,4,hda7,false,,,
-2966,恶,0.000,0.000,0,0,-8hy,4,-8h,false,,,
+2966,恶,0.000,0.000,0,0,-8hy\,5,-8h,false,,,
 2967,梗,0.000,0.000,0,0,m-ex,4,m-ex,false,,,
 2968,楞,0.000,0.000,0,0,mnhc,4,mnh,false,,,
 2969,𤴡,0.000,0.000,0,0,,0,,false,,,
@@ -2985,7 +2985,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 2984,戸,0.000,0.000,0,0,,0,,false,,,
 2985,霅,0.000,0.000,0,0,4di,3,4di=,false,,,
 2986,炱,0.000,0.000,0,0,qo8a,4,qo8,false,,,
-2987,惹,0.000,0.000,0,0,hxoy,4,hxo,false,,,
+2987,惹,0.000,0.000,0,0,hxoy\,5,hxo,false,,,
 2988,蠆,0.000,0.000,0,0,henqod,6,henqo,false,,,
 2989,蘇,0.000,0.000,0,0,hgd\T,5,hgd\T,false,,,
 2990,芴,0.000,0.000,0,0,hg//,4,hg//,false,,,
@@ -3002,7 +3002,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3001,芮,0.000,0.000,0,0,hna,3,hna,false,,,
 3002,笄,0.000,0.000,0,0,f-h,3,f-h=,false,,,
 3003,篾,0.000,0.000,0,0,fnhrd\,6,fnhr,false,,,
-3004,筳,0.000,0.000,0,0,,0,,false,,,
+3004,筳,0.000,0.000,0,0,f4/t,4,f4/,false,,,
 3005,版,0.000,0.000,0,0,/i7s4,5,/i7,false,,,
 3006,貸,0.000,0.000,0,0,a7\b8T,6,a7\bT,false,,,
 3007,斧,0.000,0.000,0,0,8xsr,4,8xs,false,,,
@@ -3013,14 +3013,14 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3012,𢌳,0.000,0.000,0,0,,0,,false,,,
 3013,夔,0.000,0.000,0,0,8-ff/b`d8s,10,8-f,false,,,
 3014,𤰩,0.000,0.000,0,0,,0,,false,,,
-3015,鄧,0.000,0.000,0,0,vija-oh',8,vijs',false,,,
+3015,鄧,0.000,0.000,0,0,vija-oh',8,vish',false,,,
 3016,𢇍,0.000,0.000,0,0,,0,,false,,,
 3017,嘗,0.000,0.000,0,0,yno7e,5,yno7,false,,,
 3018,阚,0.000,0.000,0,0,uv'dfx,6,uv',false,,,
 3019,晒,0.000,0.000,0,0,e-d,3,e-d,false,,,
 3020,贈,0.000,0.000,0,0,b88ny-eT,8,b88T,false,,,
 3021,閜,0.000,0.000,0,0,,0,,false,,,
-3022,詍,0.000,0.000,0,0,,0,,false,,,
+3022,詍,0.000,0.000,0,0,ih7,3,ih7=,false,,,
 3023,㖾,0.000,0.000,0,0,,0,,false,,,
 3024,凸,0.000,0.000,0,0,i-iv-,5,i-iv,false,,,
 3025,崖,0.000,0.000,0,0,iurtt,5,iurt,false,,,
@@ -3041,10 +3041,10 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3040,絜,0.000,0.000,0,0,3ipl,4,3ipl,false,,,
 3041,乳,0.000,0.000,0,0,/yvi7,5,/yv,false,,,
 3042,鑊,0.000,0.000,0,0,vha214T,7,vhaT,false,,,
-3043,鎼,0.000,0.000,0,0,,0,,false,,,
+3043,鎼,0.000,0.000,0,0,vfd/j,5,vfd/j,false,,,
 3044,𧆠,0.000,0.000,0,0,,0,,false,,,
 3045,㕥,0.000,0.000,0,0,,0,,false,,,
-3046,龕,0.000,0.000,0,0,,0,,false,,,
+3046,龕,0.000,0.000,0,0,a-oxdT,6,a-oxT,false,,,
 3047,貪,0.000,0.000,0,0,a\vb8T,6,a\vbT,false,,,
 3048,頓,0.000,0.000,0,0,-uvrb8T,7,-uT,false,,,
 3049,訩,0.000,0.000,0,0,,0,,false,,,
@@ -3102,7 +3102,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3101,岷,0.000,0.000,0,0,iupv7,5,dpv7,false,,,
 3102,𡾱,0.000,0.000,0,0,,0,,false,,,
 3103,祟,0.000,0.000,0,0,uiu5,4,uiu,false,,,
-3104,顚,0.000,0.000,0,0,,0,,false,,,
+3104,顚,0.000,0.000,0,0,7vb8rb8T,8,7vbT,false,,,
 3105,獄,0.000,0.000,0,0,kikdT,5,kikT,false,,,
 3106,狺,0.000,0.000,0,0,ki,2,ki=,false,,,
 3107,嶍,0.000,0.000,0,0,,0,,false,,,
@@ -3111,7 +3111,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3110,巻,0.000,0.000,0,0,,0,,false,,,
 3111,書,0.000,0.000,0,0,p02e,4,p02e,false,,,
 3112,圖,0.000,0.000,0,0,6o06o,5,6o0,false,,,
-3113,貟,0.000,0.000,0,0,,0,,false,,,
+3113,貟,0.000,0.000,0,0,qb8T,4,qbT,false,,,
 3114,䥑,0.000,0.000,0,0,,0,,false,,,
 3115,𨭎,0.000,0.000,0,0,,0,,false,,,
 3116,𨧀,0.000,0.000,0,0,,0,,false,,,
@@ -3153,7 +3153,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3152,𣐝,0.000,0.000,0,0,,0,,false,,,
 3153,榴,0.000,0.000,0,0,m/v\p6,6,m/v\,false,,,
 3154,軲,0.000,0.000,0,0,,0,,false,,,
-3155,軨,0.000,0.000,0,0,,0,,false,,,
+3155,軨,0.000,0.000,0,0,70qdT,5,70qdT,false,,,
 3156,軟,0.000,0.000,0,0,70gaT,5,70gT,false,,,
 3157,輅,0.000,0.000,0,0,,0,,false,,,
 3158,殘,0.000,0.000,0,0,-w7a2,5,-w7a2,false,,,
@@ -3181,7 +3181,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3180,禄,0.000,0.000,0,0,5p-i2a,6,5p-,false,,,
 3181,屛,0.000,0.000,0,0,,0,,false,,,
 3182,限,0.000,0.000,0,0,'wd,3,'w,false,,,
-3183,怠,0.000,0.000,0,0,qoy,3,qoy,false,,,
+3183,怠,0.000,0.000,0,0,qoy\,4,qoy,false,,,
 3184,斷,0.000,0.000,0,0,wqvq2sr,7,wq,false,,,
 3185,䋣,0.000,0.000,0,0,,0,,false,,,
 3186,載,0.000,0.000,0,0,07a70T,6,07T,false,,,
@@ -3199,7 +3199,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3198,毁,0.000,0.000,0,0,ed5`4,5,ed,false,,,
 3199,冑,0.000,0.000,0,0,6dn2,4,6dn,false,,,
 3200,𤰈,0.000,0.000,0,0,,0,,false,,,
-3201,蒍,0.000,0.000,0,0,,0,,false,,,
+3201,蒍,0.000,0.000,0,0,h\/wv\3\,8,h\/w,false,,,
 3202,备,0.000,0.000,0,0,s6,2,s6,false,,,
 3203,賞,0.000,0.000,0,0,ynob8T,6,ynobT,false,,,
 3204,賜,0.000,0.000,0,0,b8eg//T,7,b8eT,false,,,
@@ -3211,7 +3211,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3210,𠨧,0.000,0.000,0,0,,0,,false,,,
 3211,攀,0.000,0.000,0,0,mxxmk/j,7,mxx,false,,,
 3212,𠆩,0.000,0.000,0,0,,0,,false,,,
-3213,雥,0.000,0.000,0,0,,0,,false,,,
+3213,雥,0.000,0.000,0,0,a213,4,a213,false,,,
 3214,역,0.000,0.000,0,0,,0,,false,,,
 3215,效,0.000,0.000,0,0,8dfx,4,8df,false,,,
 3216,竝,0.000,0.000,0,0,"""2",2,"""2",false,,,
@@ -3241,7 +3241,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3240,冨,0.000,0.000,0,0,,0,,false,,,
 3241,冐,0.000,0.000,0,0,,0,,false,,,
 3242,眷,0.000,0.000,0,0,82ab,4,82ab,false,,,
-3243,銛,0.000,0.000,0,0,,0,,false,,,
+3243,銛,0.000,0.000,0,0,vidT,4,vidT,false,,,
 3244,形,0.000,0.000,0,0,-h/3,4,d/,false,,,
 3245,𦔮,0.000,0.000,0,0,,0,,false,,,
 3246,杰,0.000,0.000,0,0,my\,3,my,false,,,
@@ -3271,11 +3271,11 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3270,尣,0.000,0.000,0,0,,0,,false,,,
 3271,𠂟,0.000,0.000,0,0,,0,,false,,,
 3272,𭃤,0.000,0.000,0,0,,0,,false,,,
-3273,衆,0.000,0.000,0,0,,0,,false,,,
+3273,衆,0.000,0.000,0,0,/nh/i/3\,8,/nh/,false,,,
 3274,貇,0.000,0.000,0,0,,0,,false,,,
 3275,岩,0.000,0.000,0,0,iuro,4,iuro,false,,,
 3276,勼,0.000,0.000,0,0,,0,,false,,,
-3277,恙,0.000,0.000,0,0,hty,3,hty=,false,,,
+3277,恙,0.000,0.000,0,0,hty\,4,hty,false,,,
 3278,迅,0.000,0.000,0,0,cv0,3,cv,false,,,
 3279,𠵛,0.000,0.000,0,0,,0,,false,,,
 3280,𰮤,0.000,0.000,0,0,,0,,false,,,
@@ -3293,7 +3293,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3292,躳,0.000,0.000,0,0,,0,,false,,,
 3293,矦,0.000,0.000,0,0,,0,,false,,,
 3294,猄,0.000,0.000,0,0,,0,,false,,,
-3295,鼡,0.000,0.000,0,0,,0,,false,,,
+3295,鼡,0.000,0.000,0,0,y`2i,4,y`,false,,,
 3296,𠂡,0.000,0.000,0,0,,0,,false,,,
 3297,汞,0.000,0.000,0,0,5iva,4,5i,false,,,
 3298,強,0.000,0.000,0,0,psqod,5,dqod,false,,,
@@ -3312,7 +3312,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3311,舋,0.000,0.000,0,0,yn-on9-,7,yn-s-,false,,,
 3312,언,0.000,0.000,0,0,,0,,false,,,
 3313,技,0.000,0.000,0,0,j04,3,j0,false,,,
-3314,聴,0.000,0.000,0,0,'d0nhy,6,'d0,false,,,
+3314,聴,0.000,0.000,0,0,'d0nhy\,7,'d0,false,,,
 3315,庫,0.000,0.000,0,0,070T,4,070T,false,,,
 3316,𠮟,0.000,0.000,0,0,,0,,false,,,
 3317,熈,0.000,0.000,0,0,,0,,false,,,
@@ -3328,9 +3328,9 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3327,些,0.000,0.000,0,0,ff72,4,ff,false,,,
 3328,奰,0.000,0.000,0,0,,0,,false,,,
 3329,積,0.000,0.000,0,0,\1b8,4,\1b,false,,,
-3330,愈,0.000,0.000,0,0,a-98y,5,a-9,false,,,
+3330,愈,0.000,0.000,0,0,a-98y\,6,a-9,false,,,
 3331,計,0.000,0.000,0,0,i0T,3,i0T,false,,,
-3332,臠,0.000,0.000,0,0,,0,,false,,,
+3332,臠,0.000,0.000,0,0,lilnaa,6,liln,false,,,
 3333,羣,0.000,0.000,0,0,,0,,false,,,
 3334,𠔥,0.000,0.000,0,0,,0,,false,,,
 3335,旑,0.000,0.000,0,0,,0,,false,,,
@@ -3340,7 +3340,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3339,贑,0.000,0.000,0,0,,0,,false,,,
 3340,龖,0.000,0.000,0,0,,0,,false,,,
 3341,〇,0.000,0.000,0,0,,0,,false,,,
-3342,慶,0.000,0.000,0,0,0p2vys,6,0p2,false,,,
+3342,慶,0.000,0.000,0,0,0p2vy\s,7,0p2,false,,,
 3343,羡,0.000,0.000,0,0,ht2ga,5,ht2,false,,,
 3344,判,0.000,0.000,0,0,8j8,3,8j8,false,,,
 3345,券,0.000,0.000,0,0,82ap,4,82a,false,,,
@@ -3367,7 +3367,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3366,䝱,0.000,0.000,0,0,,0,,false,,,
 3367,翌,0.000,0.000,0,0,"1d""",3,"1d""",false,,,
 3368,靜,0.000,0.000,0,0,19/yp0,6,19/,false,,,
-3369,靘,0.000,0.000,0,0,,0,,false,,,
+3369,靘,0.000,0.000,0,0,19g`di,6,19g`,false,,,
 3370,亐,0.000,0.000,0,0,,0,,false,,,
 3371,栽,0.000,0.000,0,0,07am,4,07am,false,,,
 3372,戴,0.000,0.000,0,0,07a6h-8,7,07a6,false,,,
@@ -3391,7 +3391,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3390,厺,0.000,0.000,0,0,,0,,false,,,
 3391,浝,0.000,0.000,0,0,,0,,false,,,
 3392,霖,0.000,0.000,0,0,4dmm,4,4dmm,false,,,
-3393,鬵,0.000,0.000,0,0,,0,,false,,,
+3393,鬵,0.000,0.000,0,0,7/v2-onhi,9,7/v,false,,,
 3394,𣏋,0.000,0.000,0,0,,0,,false,,,
 3395,弃,0.000,0.000,0,0,2qh,3,2qh,false,,,
 3396,𢎀,0.000,0.000,0,0,,0,,false,,,
@@ -3417,7 +3417,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3416,顥,0.000,0.000,0,0,e2oyrb8T,8,e2oyrT,false,,,
 3417,畔,0.000,0.000,0,0,68j,3,68j,false,,,
 3418,虹,0.000,0.000,0,0,od5,3,od5,false,,,
-3419,蟺,0.000,0.000,0,0,,0,,false,,,
+3419,蟺,0.000,0.000,0,0,od26oe-,7,od26,false,,,
 3420,蛇,0.000,0.000,0,0,odu7,4,du7,false,,,
 3421,艶,0.000,0.000,0,0,e2-ohg`di,9,e2-o,false,,,
 3422,浧,0.000,0.000,0,0,,0,,false,,,
@@ -3462,7 +3462,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3461,宊,0.000,0.000,0,0,,0,,false,,,
 3462,寂,0.000,0.000,0,0,uf-y4,5,uf-,false,,,
 3463,牢,0.000,0.000,0,0,uf0,3,uf0,false,,,
-3464,窐,0.000,0.000,0,0,,0,,false,,,
+3464,窐,0.000,0.000,0,0,u8tt,4,u8tt,false,,,
 3465,𥥍,0.000,0.000,0,0,,0,,false,,,
 3466,窅,0.000,0.000,0,0,u8b,3,u8b,false,,,
 3467,窟,0.000,0.000,0,0,u8puiu,6,u8p,false,,,
@@ -3488,7 +3488,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3487,㲽,0.000,0.000,0,0,,0,,false,,,
 3488,翜,0.000,0.000,0,0,1dkaa,5,1dk,false,,,
 3489,懤,0.000,0.000,0,0,,0,,false,,,
-3490,懿,0.000,0.000,0,0,0-n-oh2gay,10,d2g,false,,,
+3490,懿,0.000,0.000,0,0,0-n-oh2gay\,11,d2g,false,,,
 3491,怯,0.000,0.000,0,0,ytq,3,ytq,false,,,
 3492,刼,0.000,0.000,0,0,,0,,false,,,
 3493,笨,0.000,0.000,0,0,fm-,3,fm-,false,,,
@@ -3525,7 +3525,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3524,戺,0.000,0.000,0,0,,0,,false,,,
 3525,扅,0.000,0.000,0,0,,0,,false,,,
 3526,社,0.000,0.000,0,0,5t,2,5t,false,,,
-3527,芺,0.000,0.000,0,0,,0,,false,,,
+3527,芺,0.000,0.000,0,0,h/k,3,h/k=,false,,,
 3528,託,0.000,0.000,0,0,i/7T,4,d/7,false,,,
 3529,衋,0.000,0.000,0,0,p3ire2/nh,9,p3i,false,,,
 3530,⺻,0.000,0.000,0,0,,0,,false,,,
@@ -3533,7 +3533,7 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3532,㠭,0.000,0.000,0,0,,0,,false,,,
 3533,𡱂,0.000,0.000,0,0,,0,,false,,,
 3534,茄,0.000,0.000,0,0,h`o,3,h`o,false,,,
-3535,贔,0.000,0.000,0,0,,0,,false,,,
+3535,贔,0.000,0.000,0,0,b83T,4,b83=T,false,,,
 3536,𢕪,0.000,0.000,0,0,,0,,false,,,
 3537,𡱝,0.000,0.000,0,0,,0,,false,,,
 3538,𩰲,0.000,0.000,0,0,,0,,false,,,
@@ -3572,9 +3572,9 @@ rank,component,per_million,leading_per_million,char_count,leading_char_count,cod
 3571,璽,0.000,0.000,0,0,-8nix3x1\,9,-8nix,false,,,
 3572,繩,0.000,0.000,0,0,loevT,5,loeT,false,,,
 3573,従,0.000,0.000,0,0,,0,,false,,,
-3574,頝,0.000,0.000,0,0,,0,,false,,,
+3574,頝,0.000,0.000,0,0,8drb8T,6,8drT,false,,,
 3575,薰,0.000,0.000,0,0,h/-iv\/2i-\3\,13,h/-i,false,,,
-3576,戀,0.000,0.000,0,0,lily,4,lily,false,,,
+3576,戀,0.000,0.000,0,0,lily\,5,lily,false,,,
 3577,䇔,0.000,0.000,0,0,,0,,false,,,
 3578,紡,0.000,0.000,0,0,lcT,3,lc=T,false,,,
 3579,絶,0.000,0.000,0,0,lg`diT,6,lg`T,false,,,

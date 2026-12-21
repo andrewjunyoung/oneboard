@@ -1,8 +1,9 @@
 .blurb {
-  max-width: 720px;
-  font-size: 15px;
-  line-height: 1.5;
-  margin: 8px 0;
+  max-width: 680px;
+  color: var(--text-2);
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0 0 16px;
 }
 
 .blurb p {
@@ -25,15 +26,10 @@
 }
 
 .learn h3 {
-  font-size: 13px;
-  margin: 20px 0 2px;
-}
-
-.note {
-  color: var(--text-2);
-  font-size: 12px;
-  margin: 0 0 6px;
-  max-width: 720px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 48px 0 12px;
 }
 
 .learn ul {
@@ -42,7 +38,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 2px 16px;
+  gap: 0 24px;
 }
 
 .learn ul.wide {
@@ -51,21 +47,25 @@
 
 .learn li {
   display: flex;
-  gap: 8px;
+  gap: 12px;
   align-items: baseline;
-  padding: 2px 0;
-  border-bottom: 1px solid var(--grid);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--panel-line);
 }
 
 .learn kbd {
-  font: 13px ui-monospace, monospace;
-  min-width: 48px;
-  color: var(--text-1);
+  font: 600 13px ui-monospace, monospace;
+  min-width: 56px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(var(--gold-rgb), 0.12);
+  color: var(--gold-bright);
+  text-align: center;
 }
 
 .example {
-  color: var(--text-2);
-  font-size: 12px;
+  color: var(--text-3);
+  font-size: 13px;
   margin-left: auto;
   white-space: nowrap;
 }
@@ -80,4 +80,29 @@
     white-space: normal;
     text-align: right;
   }
+}
+
+.advanced {
+  margin-top: 48px;
+  padding: 4px 24px;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 20px;
+}
+
+.advanced[open] {
+  padding-bottom: 28px;
+}
+
+.advanced summary {
+  padding: 16px 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+
+.advanced h3 {
+  margin-top: 24px;
+  font-size: 16px;
 }

@@ -1,12 +1,14 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { JSX } from "react";
 import KeyboardView from "../keyboard/KeyboardView";
 import type { KeyFace } from "../keyboard/KeyboardView";
 import { LAYOUT_KEYS } from "../keyboard/layout";
+import { classes } from "../keyboard/classes";
+import { usePhysicalKeys } from "../keyboard/physicalKeys";
 import { useModifiers } from "../keyboard/useModifiers";
 import type { Modifier } from "../keyboard/useModifiers";
-import { buildTree, entriesByLength, isTypeable, measureOf, nodeAt } from "./keyTree";
-import type { Measure, TreeNode } from "./keyTree";
+import { buildTree, entriesByLength, isTypeable, nodeAt } from "./keyTree";
+import type { TreeNode } from "./keyTree";
 import type { KeyCap, OracleData } from "./oracleData";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,7 +18,7 @@ import "../keyboard/Keyboard.css";
 import keyboardStyles from "./OracleKeyboard.module.css";
 import styles from "./KeyTreeExplorer.module.css";
 
-const RAMP = ["#0d366b", "#184f95", "#256abf", "#3987e5", "#6da7ec", "#9ec5f4", "#cde2fb"];
+const RAMP = ["#2a2110", "#4a3a17", "#6e5722", "#93752f", "#b6944a", "#d4b877", "#efdcae"];
 
 const channels = (color: string): number[] => [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16));
 
@@ -41,7 +43,6 @@ function inkFor(color: string): string {
 
 const MAX_DECOMPOSITIONS = 20;
 
-const MEASURES: Measure[] = ["weighted", "equal"];
 
 function rankByFrequency(frequencies: Record<string, number>): Map<string, number> {
   const ordered = Object.entries(frequencies)
@@ -60,11 +61,8 @@ interface OracleKeyboardProps {
   shapes: Record<string, string>;
   ranks: Map<string, number>;
   path: string[];
-  measure: Measure;
   onPathChange: (path: string[]) => void;
 }
-
-const EDITABLE = "input, textarea, select, [contenteditable]";
 
 const keyLabel = (key: string): string => (key === " " ? "space" : key);
 
@@ -80,7 +78,6 @@ function OracleKeyboard({
   shapes,
   ranks,
   path,
-  measure,
   onPathChange,
 }: OracleKeyboardProps): JSX.Element {
   const strings = useStrings().keyTree;
@@ -98,51 +95,52 @@ function OracleKeyboard({
   const kidAt = (code: number): TreeNode | undefined => node.kids.get(keyAt(code));
 
   const visible = LAYOUT_KEYS.flatMap(code => [keyAt(code, false), keyAt(code, true)]);
-  const max = Math.max(0, ...visible.map(key => node.kids.get(key)).map(kid => (kid ? measureOf(kid, measure) : 0)));
+  const max = Math.max(0, ...visible.map(key => node.kids.get(key)).map(kid => (kid?.weight ?? 0)));
   const placed = new Set(visible);
   const unplaced = [...tree.kids.keys()].filter(key => !placed.has(key));
 
-  const descend = (key: string): void => {
-    if (node.kids.get(key)?.kids.size) onPathChange([...path, key]);
+  const descend = (key: string): boolean => {
+    if (!node.kids.get(key)?.kids.size) return false;
+    onPathChange([...path, key]);
+    return true;
   };
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.target instanceof Element && event.target.closest(EDITABLE)) return;
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
-      if (event.key === "Backspace" && path.length) {
-        event.preventDefault();
-        onPathChange(path.slice(0, -1));
-      } else if (event.key === "Escape") {
-        onPathChange([]);
-      } else if (event.key.length === 1 && nodeAt(tree, path).kids.get(event.key)?.kids.size) {
-        event.preventDefault();
-        onPathChange([...path, event.key]);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [tree, path, onPathChange]);
+  const pressed = usePhysicalKeys({
+    onKey: (code, event) => {
+      if (event.ctrlKey || event.altKey) return false;
+      return descend(keyAt(code, event.shiftKey || shiftLatched));
+    },
+    onSpace: () => descend(" "),
+    onBackspace: () => {
+      if (!path.length) return false;
+      onPathChange(path.slice(0, -1));
+      return true;
+    },
+    onEscape: () => {
+      onPathChange([]);
+      return false;
+    },
+  });
 
   const face = (code: number): KeyFace => {
     const key = keyAt(code);
     const kid = kidAt(code);
     if (!key) return { content: null };
-    const fill = kid && max ? rampAt(measureOf(kid, measure) / max) : undefined;
+    const fill = kid && max ? rampAt(kid.weight / max) : undefined;
     const output = kid ? kid.chars[0] ?? kid.sample[0] : "";
     const rank = output ? ranks.get(output) : undefined;
-    const keyClasses = [
+    const keyClasses = classes(
       keyboardStyles.key,
       !kid && keyboardStyles.unused,
       kid?.kids.size && keyboardStyles.branch,
-    ];
+    );
     return {
-      className: keyClasses.filter(Boolean).join(" "),
+      className: keyClasses,
       style: fill ? { backgroundColor: fill, color: inkFor(fill) } : undefined,
       content: (
-        <div className={keyboardStyles.face}>
-          <span className={keyboardStyles.cap}>{keyLabel(key)}</span>
-          <span className={keyboardStyles.shape}>{shapes[key] ?? ""}</span>
+        <div className="key-face">
+          <span className="key-cap">{keyLabel(key)}</span>
+          <span className="key-shape">{shapes[key] ?? ""}</span>
           <span className={kid?.chars.length ? keyboardStyles.exact : keyboardStyles.deeper}>{output}</span>
           {rank !== undefined && <span className={keyboardStyles.rank}>{rank.toLocaleString()}</span>}
         </div>
@@ -179,6 +177,7 @@ function OracleKeyboard({
       <KeyboardView
         face={face}
         modifiers={{ ...modifiers, shift: shifted }}
+        pressed={pressed}
         options={options}
         onKeyClick={code => descend(keyAt(code))}
         onKeyHover={setHovered}
@@ -200,7 +199,6 @@ export default function KeyTreeExplorer({ data }: KeyTreeExplorerProps): JSX.Ele
   const strings = useStrings().keyTree;
   const [query, setQuery] = useState("");
   const [path, setPath] = useState<string[]>([]);
-  const [measure, setMeasure] = useState<Measure>("weighted");
 
   const entries = useMemo(() => entriesByLength(data), [data]);
   const tree = useMemo(() => buildTree(entries, data.frequencies), [entries, data]);
@@ -220,10 +218,7 @@ export default function KeyTreeExplorer({ data }: KeyTreeExplorerProps): JSX.Ele
 
   return (
     <section className={styles.explorer}>
-      <h2>
-        {strings.title}{" "}
-        <span>{strings.detail}</span>
-      </h2>
+      <h2>{strings.title}</h2>
       <Input
         className="mb-2 h-10 text-lg md:text-lg"
         type="text"
@@ -242,27 +237,12 @@ export default function KeyTreeExplorer({ data }: KeyTreeExplorerProps): JSX.Ele
           </div>
         ))}
       </div>
-      <p className={styles.hint}>{strings.hint}</p>
-      <div className="mb-1 flex gap-1" role="group" aria-label={strings.colourMeasure}>
-        {MEASURES.map(value => (
-          <Button
-            key={value}
-            variant={measure === value ? "secondary" : "outline"}
-            size="sm"
-            aria-pressed={measure === value}
-            onClick={() => setMeasure(value)}
-          >
-            {strings[value]}
-          </Button>
-        ))}
-      </div>
       <OracleKeyboard
         tree={tree}
         caps={data.caps}
         shapes={data.shapes}
         ranks={ranks}
         path={path}
-        measure={measure}
         onPathChange={onPathChange}
       />
     </section>

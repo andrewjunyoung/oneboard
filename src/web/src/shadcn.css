@@ -6,28 +6,28 @@
 
 :root {
   --radius: 0.5rem;
-  --background: #050a18;
-  --foreground: #e4e4e7;
-  --card: #0f172a;
-  --card-foreground: #e4e4e7;
-  --popover: #0f172a;
-  --popover-foreground: #e4e4e7;
-  --primary: #818cf8;
-  --primary-foreground: #050a18;
-  --secondary: #1e293b;
-  --secondary-foreground: #e4e4e7;
-  --muted: #1e293b;
-  --muted-foreground: #a1a1aa;
-  --accent: #1e293b;
-  --accent-foreground: #e4e4e7;
+  --background: var(--ink);
+  --foreground: var(--vellum);
+  --card: var(--ink-raised);
+  --card-foreground: var(--vellum);
+  --popover: var(--ink-raised);
+  --popover-foreground: var(--vellum);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink);
+  --secondary: #16181f;
+  --secondary-foreground: var(--vellum);
+  --muted: #16181f;
+  --muted-foreground: var(--vellum-2);
+  --accent: #16181f;
+  --accent-foreground: var(--vellum);
   --destructive: #f87171;
-  --border: #263248;
-  --input: #263248;
-  --ring: #818cf8;
+  --border: var(--ink-line);
+  --input: var(--ink-line);
+  --ring: var(--gold);
 }
 
 @theme inline {
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: var(--font-ui);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
